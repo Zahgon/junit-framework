@@ -7,18 +7,15 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static java.util.stream.Collectors.joining;
 import static org.junit.platform.engine.FilterResult.excluded;
 import static org.junit.platform.engine.FilterResult.included;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.FilterResult;
 
@@ -33,46 +30,41 @@ import org.junit.platform.engine.FilterResult;
  */
 class ExcludePackageNameFilter implements PackageNameFilter {
 
-	private final List<String> packageNames;
-	private final String patternDescription;
+    private final List<String> packageNames;
 
-	ExcludePackageNameFilter(String... packageNames) {
-		Preconditions.notEmpty(packageNames, "packageNames must not be null or empty");
-		Preconditions.containsNoNullElements(packageNames, "packageNames must not contain null elements");
-		this.packageNames = Arrays.asList(packageNames);
-		this.patternDescription = Arrays.stream(packageNames).collect(joining("' OR '", "'", "'"));
-	}
+    private final String patternDescription;
 
-	@Override
-	public FilterResult apply(String packageName) {
-		return findMatchingName(packageName) //
-				.map(matchedName -> excluded(formatExclusionReason(packageName, matchedName))) //
-				.orElseGet(() -> included(formatInclusionReason(packageName)));
-	}
+    ExcludePackageNameFilter(String... packageNames) {
+        Preconditions.notEmpty(packageNames, "packageNames must not be null or empty");
+        Preconditions.containsNoNullElements(packageNames, "packageNames must not contain null elements");
+        this.packageNames = Arrays.asList(packageNames);
+        this.patternDescription = Arrays.stream(packageNames).collect(joining("' OR '", "'", "'"));
+    }
 
-	private String formatInclusionReason(String packageName) {
-		return "Package name [%s] does not match any excluded names: %s".formatted(packageName,
-			this.patternDescription);
-	}
+    @Override
+    public FilterResult apply(String packageName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String formatExclusionReason(String packageName, String matchedName) {
-		return "Package name [%s] matches excluded name: '%s'".formatted(packageName, matchedName);
-	}
+    private String formatInclusionReason(String packageName) {
+        return "Package name [%s] does not match any excluded names: %s".formatted(packageName, this.patternDescription);
+    }
 
-	@Override
-	public Predicate<String> toPredicate() {
-		return packageName -> findMatchingName(packageName).isEmpty();
-	}
+    private String formatExclusionReason(String packageName, String matchedName) {
+        return "Package name [%s] matches excluded name: '%s'".formatted(packageName, matchedName);
+    }
 
-	private Optional<String> findMatchingName(String packageName) {
-		return this.packageNames.stream().filter(
-			name -> name.equals(packageName) || packageName.startsWith(name + ".")).findAny();
-	}
+    @Override
+    public Predicate<String> toPredicate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "%s that excludes packages whose names are either equal to or start with one of the following: %s".formatted(
-			getClass().getSimpleName(), this.patternDescription);
-	}
+    private Optional<String> findMatchingName(String packageName) {
+        return this.packageNames.stream().filter(name -> name.equals(packageName) || packageName.startsWith(name + ".")).findAny();
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

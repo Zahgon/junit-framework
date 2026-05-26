@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.lang.reflect.Constructor;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
 import org.junit.jupiter.api.extension.ReflectiveInvocationContext;
@@ -24,37 +21,38 @@ import org.junit.platform.commons.util.ReflectionUtils;
 
 class ConstructorInvocation<T> implements Invocation<T>, ReflectiveInvocationContext<Constructor<T>> {
 
-	private final Constructor<T> constructor;
-	private final @Nullable Object[] arguments;
+    private final Constructor<T> constructor;
 
-	ConstructorInvocation(Constructor<T> constructor, @Nullable Object[] arguments) {
-		this.constructor = constructor;
-		this.arguments = arguments;
-	}
+    @Nullable
+    private final Object[] arguments;
 
-	@Override
-	public Class<?> getTargetClass() {
-		return this.constructor.getDeclaringClass();
-	}
+    ConstructorInvocation(Constructor<T> constructor, @Nullable Object[] arguments) {
+        this.constructor = constructor;
+        this.arguments = arguments;
+    }
 
-	@Override
-	public Constructor<T> getExecutable() {
-		return this.constructor;
-	}
+    @Override
+    public Class<?> getTargetClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Object> getArguments() {
-		return unmodifiableList(Arrays.asList(this.arguments));
-	}
+    @Override
+    public Constructor<T> getExecutable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getTarget() {
-		return Optional.empty();
-	}
+    @Override
+    public List<Object> getArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T proceed() {
-		return ReflectionUtils.newInstance(this.constructor, this.arguments);
-	}
+    @Override
+    public Optional<Object> getTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public T proceed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

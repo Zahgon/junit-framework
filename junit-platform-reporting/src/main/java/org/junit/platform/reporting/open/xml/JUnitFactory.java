@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.open.xml;
 
 import org.junit.platform.engine.TestDescriptor;
@@ -16,20 +15,20 @@ import org.opentest4j.reporting.schema.Namespace;
 
 class JUnitFactory {
 
-	static Namespace NAMESPACE = Namespace.of("https://schemas.junit.org/open-test-reporting");
+    static Namespace NAMESPACE = Namespace.of("https://schemas.junit.org/open-test-reporting");
 
-	private JUnitFactory() {
-	}
+    private JUnitFactory() {
+    }
 
-	static Factory<UniqueId> uniqueId(String uniqueId) {
-		return context -> new UniqueId(context, uniqueId);
-	}
+    static Factory<UniqueId> uniqueId(String uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Factory<LegacyReportingName> legacyReportingName(String legacyReportingName) {
-		return context -> new LegacyReportingName(context, legacyReportingName);
-	}
+    static Factory<LegacyReportingName> legacyReportingName(String legacyReportingName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Factory<Type> type(TestDescriptor.Type type) {
-		return context -> new Type(context, type);
-	}
+    static Factory<Type> type(TestDescriptor.Type type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

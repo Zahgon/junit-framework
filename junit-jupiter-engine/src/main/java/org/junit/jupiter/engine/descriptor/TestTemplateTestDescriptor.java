@@ -7,18 +7,15 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.engine.descriptor.ExtensionUtils.populateNewExtensionRegistryFromExtendWithAnnotation;
-
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -40,128 +37,93 @@ import org.junit.platform.engine.UniqueId;
 @API(status = INTERNAL, since = "5.0")
 public class TestTemplateTestDescriptor extends MethodBasedTestDescriptor implements Filterable {
 
-	public static final String SEGMENT_TYPE = "test-template";
-	private final DynamicDescendantFilter dynamicDescendantFilter;
+    public static final String SEGMENT_TYPE = "test-template";
 
-	public TestTemplateTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method templateMethod,
-			Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
-		super(uniqueId, testClass, templateMethod, enclosingInstanceTypes, configuration);
-		this.dynamicDescendantFilter = new DynamicDescendantFilter();
-	}
+    private final DynamicDescendantFilter dynamicDescendantFilter;
 
-	private TestTemplateTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method templateMethod,
-			JupiterConfiguration configuration, DynamicDescendantFilter dynamicDescendantFilter) {
-		super(uniqueId, displayName, testClass, templateMethod, configuration);
-		this.dynamicDescendantFilter = dynamicDescendantFilter;
-	}
+    public TestTemplateTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method templateMethod, Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
+        super(uniqueId, testClass, templateMethod, enclosingInstanceTypes, configuration);
+        this.dynamicDescendantFilter = new DynamicDescendantFilter();
+    }
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    private TestTemplateTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method templateMethod, JupiterConfiguration configuration, DynamicDescendantFilter dynamicDescendantFilter) {
+        super(uniqueId, displayName, testClass, templateMethod, configuration);
+        this.dynamicDescendantFilter = dynamicDescendantFilter;
+    }
 
-	@Override
-	protected TestTemplateTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new TestTemplateTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), getDisplayName(),
-			getTestClass(), getTestMethod(), this.configuration,
-			this.dynamicDescendantFilter.copy(uniqueIdTransformer));
-	}
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected TestTemplateTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Filterable ----------------------------------------------------------
+    // --- Filterable ----------------------------------------------------------
+    @Override
+    public DynamicDescendantFilter getDynamicDescendantFilter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public DynamicDescendantFilter getDynamicDescendantFilter() {
-		return dynamicDescendantFilter;
-	}
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    @Override
+    public boolean mayRegisterTests() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Type getType() {
-		return Type.CONTAINER;
-	}
+    // --- Node ----------------------------------------------------------------
+    @Override
+    public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean mayRegisterTests() {
-		return true;
-	}
+    @Override
+    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Node ----------------------------------------------------------------
+    private class TestTemplateExecutor extends TemplateExecutor<TestTemplateInvocationContextProvider, TestTemplateInvocationContext> {
 
-	@Override
-	public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
-		MutableExtensionRegistry registry = populateNewExtensionRegistryFromExtendWithAnnotation(
-			context.getExtensionRegistry(), getTestMethod());
+        TestTemplateExecutor() {
+            super(TestTemplateTestDescriptor.this, TestTemplateInvocationContextProvider.class);
+        }
 
-		// The test instance should be properly maintained by the enclosing class's ExtensionContext.
-		TestInstances testInstances = context.getExtensionContext().getTestInstances().orElse(null);
+        @Override
+        boolean supports(TestTemplateInvocationContextProvider provider, ExtensionContext extensionContext) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		ExtensionContext extensionContext = new TestTemplateExtensionContext(context.getExtensionContext(),
-			context.getExecutionListener(), this, context.getConfiguration(), registry,
-			context.getLauncherStoreFacade(), testInstances);
+        @Override
+        protected String getNoRegisteredProviderErrorMessage() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		// @formatter:off
-		return context.extend()
-				.withExtensionRegistry(registry)
-				.withExtensionContext(extensionContext)
-				.build();
-		// @formatter:on
-	}
+        @Override
+        Stream<? extends TestTemplateInvocationContext> provideContexts(TestTemplateInvocationContextProvider provider, ExtensionContext extensionContext) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context,
-			DynamicTestExecutor dynamicTestExecutor) throws Exception {
+        @Override
+        boolean mayReturnZeroContexts(TestTemplateInvocationContextProvider provider, ExtensionContext extensionContext) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		new TestTemplateExecutor().execute(context, dynamicTestExecutor);
-		return context;
-	}
+        @Override
+        protected String getZeroContextsProvidedErrorMessage(TestTemplateInvocationContextProvider provider) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private class TestTemplateExecutor
-			extends TemplateExecutor<TestTemplateInvocationContextProvider, TestTemplateInvocationContext> {
+        @Override
+        UniqueId createInvocationUniqueId(UniqueId parentUniqueId, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		TestTemplateExecutor() {
-			super(TestTemplateTestDescriptor.this, TestTemplateInvocationContextProvider.class);
-		}
-
-		@Override
-		boolean supports(TestTemplateInvocationContextProvider provider, ExtensionContext extensionContext) {
-			return provider.supportsTestTemplate(extensionContext);
-		}
-
-		@Override
-		protected String getNoRegisteredProviderErrorMessage() {
-			return "You must register at least one %s that supports @%s method [%s]".formatted(
-				TestTemplateInvocationContextProvider.class.getSimpleName(), TestTemplate.class.getSimpleName(),
-				getTestMethod());
-		}
-
-		@Override
-		Stream<? extends TestTemplateInvocationContext> provideContexts(TestTemplateInvocationContextProvider provider,
-				ExtensionContext extensionContext) {
-			return provider.provideTestTemplateInvocationContexts(extensionContext);
-		}
-
-		@Override
-		boolean mayReturnZeroContexts(TestTemplateInvocationContextProvider provider,
-				ExtensionContext extensionContext) {
-			return provider.mayReturnZeroTestTemplateInvocationContexts(extensionContext);
-		}
-
-		@Override
-		protected String getZeroContextsProvidedErrorMessage(TestTemplateInvocationContextProvider provider) {
-			return """
-					Provider [%s] did not provide any invocation contexts, but was expected to do so. \
-					You may override mayReturnZeroTestTemplateInvocationContexts() to allow this.""".formatted(
-				provider.getClass().getSimpleName());
-		}
-
-		@Override
-		UniqueId createInvocationUniqueId(UniqueId parentUniqueId, int index) {
-			return parentUniqueId.append(TestTemplateInvocationTestDescriptor.SEGMENT_TYPE, "#" + index);
-		}
-
-		@Override
-		TestDescriptor createInvocationTestDescriptor(UniqueId uniqueId,
-				TestTemplateInvocationContext invocationContext, int index) {
-			return new TestTemplateInvocationTestDescriptor(uniqueId, getTestClass(), getTestMethod(),
-				invocationContext, index, TestTemplateTestDescriptor.this.configuration);
-		}
-	}
+        @Override
+        TestDescriptor createInvocationTestDescriptor(UniqueId uniqueId, TestTemplateInvocationContext invocationContext, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Collections.emptySet;
@@ -17,14 +16,12 @@ import static org.junit.jupiter.engine.descriptor.CallbackSupport.invokeAfterCal
 import static org.junit.jupiter.engine.descriptor.CallbackSupport.invokeBeforeCallbacks;
 import static org.junit.jupiter.engine.extension.MutableExtensionRegistry.createRegistryFrom;
 import static org.junit.jupiter.engine.support.JupiterThrowableCollectorFactory.createThrowableCollector;
-
 import java.util.List;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.AfterClassTemplateInvocationCallback;
@@ -45,158 +42,109 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
  * @since 5.13
  */
 @API(status = INTERNAL, since = "5.13")
-public class ClassTemplateInvocationTestDescriptor extends JupiterTestDescriptor
-		implements TestClassAware, ResourceLockAware {
+public class ClassTemplateInvocationTestDescriptor extends JupiterTestDescriptor implements TestClassAware, ResourceLockAware {
 
-	public static final String SEGMENT_TYPE = "class-template-invocation";
+    public static final String SEGMENT_TYPE = "class-template-invocation";
 
-	private final ClassTemplateTestDescriptor parent;
+    private final ClassTemplateTestDescriptor parent;
 
-	private @Nullable ClassTemplateInvocationContext invocationContext;
+    @Nullable
+    private ClassTemplateInvocationContext invocationContext;
 
-	private final int index;
+    private final int index;
 
-	public ClassTemplateInvocationTestDescriptor(UniqueId uniqueId, ClassTemplateTestDescriptor parent,
-			ClassTemplateInvocationContext invocationContext, int index, @Nullable TestSource source,
-			JupiterConfiguration configuration) {
-		super(uniqueId, invocationContext.getDisplayName(index), source, configuration);
-		this.parent = parent;
-		this.invocationContext = invocationContext;
-		this.index = index;
-	}
+    public ClassTemplateInvocationTestDescriptor(UniqueId uniqueId, ClassTemplateTestDescriptor parent, ClassTemplateInvocationContext invocationContext, int index, @Nullable TestSource source, JupiterConfiguration configuration) {
+        super(uniqueId, invocationContext.getDisplayName(index), source, configuration);
+        this.parent = parent;
+        this.invocationContext = invocationContext;
+        this.index = index;
+    }
 
-	public int getIndex() {
-		return index;
-	}
+    public int getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected ClassTemplateInvocationTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected ClassTemplateInvocationTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new ClassTemplateInvocationTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), parent,
-			requiredInvocationContext(), this.index, getSource().orElse(null), this.configuration);
-	}
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    @Override
+    protected String getLegacyReportingBaseName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Type getType() {
-		return Type.CONTAINER;
-	}
+    @Override
+    protected OptionalInt getLegacyReportingIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected String getLegacyReportingBaseName() {
-		return getTestClass().getName();
-	}
+    // --- TestClassAware ------------------------------------------------------
+    @Override
+    public Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected OptionalInt getLegacyReportingIndex() {
-		return OptionalInt.of(index);
-	}
+    @Override
+    public List<Class<?>> getEnclosingTestClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestClassAware ------------------------------------------------------
+    // --- ResourceLockAware ---------------------------------------------------
+    @Override
+    public ExclusiveResourceCollector getExclusiveResourceCollector() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Class<?> getTestClass() {
-		return parent.getTestClass();
-	}
+    @Override
+    public Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> getResourceLocksProviderEvaluator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> getEnclosingTestClasses() {
-		return parent.getEnclosingTestClasses();
-	}
+    // --- Node ----------------------------------------------------------------
+    @Override
+    public Set<ExclusiveResource> getExclusiveResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- ResourceLockAware ---------------------------------------------------
+    @Override
+    public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ExclusiveResourceCollector getExclusiveResourceCollector() {
-		return parent.getExclusiveResourceCollector();
-	}
+    @Override
+    public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> getResourceLocksProviderEvaluator() {
-		return parent.getResourceLocksProviderEvaluator();
-	}
+    @Override
+    public JupiterEngineExecutionContext before(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Node ----------------------------------------------------------------
+    @Override
+    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<ExclusiveResource> getExclusiveResources() {
-		// Resources are already collected and returned by the enclosing ClassTemplateTestDescriptor
-		return emptySet();
-	}
+    @Override
+    public void after(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
-		MutableExtensionRegistry registry = context.getExtensionRegistry();
-		List<Extension> additionalExtensions = requiredInvocationContext().getAdditionalExtensions();
-		if (!additionalExtensions.isEmpty()) {
-			MutableExtensionRegistry childRegistry = createRegistryFrom(registry, Stream.empty());
-			additionalExtensions.forEach(
-				extension -> childRegistry.registerExtension(extension, requiredInvocationContext()));
-			registry = childRegistry;
-		}
-		ExtensionContext extensionContext = new ClassTemplateInvocationExtensionContext(context.getExtensionContext(),
-			context.getExecutionListener(), this, context.getConfiguration(), registry,
-			context.getLauncherStoreFacade());
-		ThrowableCollector throwableCollector = createThrowableCollector();
-		throwableCollector.execute(() -> requiredInvocationContext().prepareInvocation(extensionContext));
-		return context.extend() //
-				.withExtensionRegistry(registry) //
-				.withExtensionContext(extensionContext) //
-				.withThrowableCollector(throwableCollector) //
-				.build();
-	}
+    @Override
+    public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
-		context.getThrowableCollector().assertEmpty();
-		return SkipResult.doNotSkip();
-	}
-
-	@Override
-	public JupiterEngineExecutionContext before(JupiterEngineExecutionContext context) throws Exception {
-		invokeBeforeCallbacks(BeforeClassTemplateInvocationCallback.class, context,
-			BeforeClassTemplateInvocationCallback::beforeClassTemplateInvocation);
-		context.getThrowableCollector().assertEmpty();
-		return context;
-	}
-
-	@Override
-	public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context,
-			DynamicTestExecutor dynamicTestExecutor) throws Exception {
-		Visitor visitor = context.getExecutionListener()::dynamicTestRegistered;
-		getChildren().forEach(child -> child.accept(visitor));
-		return context;
-	}
-
-	@Override
-	public void after(JupiterEngineExecutionContext context) throws Exception {
-
-		ThrowableCollector throwableCollector = context.getThrowableCollector();
-		Throwable previousThrowable = throwableCollector.getThrowable();
-
-		invokeAfterCallbacks(AfterClassTemplateInvocationCallback.class, context,
-			AfterClassTemplateInvocationCallback::afterClassTemplateInvocation);
-
-		// If the previous Throwable was not null when this method was called,
-		// that means an exception was already thrown either before or during
-		// the execution of this Node. If an exception was already thrown, any
-		// later exceptions were added as suppressed exceptions to that original
-		// exception unless a more severe exception occurred in the meantime.
-		if (previousThrowable != throwableCollector.getThrowable()) {
-			throwableCollector.assertEmpty();
-		}
-	}
-
-	@Override
-	public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
-		// forget invocationContext so it can be garbage collected
-		this.invocationContext = null;
-		super.cleanUp(context);
-	}
-
-	private ClassTemplateInvocationContext requiredInvocationContext() {
-		return requireNonNull(this.invocationContext);
-	}
+    private ClassTemplateInvocationContext requiredInvocationContext() {
+        return requireNonNull(this.invocationContext);
+    }
 }

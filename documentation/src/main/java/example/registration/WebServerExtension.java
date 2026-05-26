@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package example.registration;
 
 import org.junit.jupiter.api.extension.BeforeAllCallback;
@@ -15,29 +14,27 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 public class WebServerExtension implements BeforeAllCallback {
 
-	@Override
-	public void beforeAll(ExtensionContext context) {
-		/* no-op for demo */
-	}
+    @Override
+    public void beforeAll(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public String getServerUrl() {
-		return "https://example.org:8181";
-	}
+    public String getServerUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Builder builder() {
-		return new Builder();
-	}
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static class Builder {
+    public static class Builder {
 
-		public Builder enableSecurity(boolean b) {
-			return this;
-		}
+        public Builder enableSecurity(boolean b) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public WebServerExtension build() {
-			return new WebServerExtension();
-		}
-
-	}
-
+        public WebServerExtension build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

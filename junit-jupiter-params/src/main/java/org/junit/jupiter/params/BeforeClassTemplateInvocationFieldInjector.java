@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import org.junit.jupiter.api.extension.BeforeClassTemplateInvocationCallback;
@@ -15,25 +14,23 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 
 class BeforeClassTemplateInvocationFieldInjector implements BeforeClassTemplateInvocationCallback {
 
-	private final ResolverFacade resolverFacade;
-	private final EvaluatedArgumentSet arguments;
-	private final int invocationIndex;
-	private final ResolutionCache resolutionCache;
+    private final ResolverFacade resolverFacade;
 
-	BeforeClassTemplateInvocationFieldInjector(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments,
-			int invocationIndex, ResolutionCache resolutionCache) {
-		this.resolverFacade = resolverFacade;
-		this.arguments = arguments;
-		this.invocationIndex = invocationIndex;
-		this.resolutionCache = resolutionCache;
-	}
+    private final EvaluatedArgumentSet arguments;
 
-	@Override
-	public void beforeClassTemplateInvocation(ExtensionContext extensionContext) {
-		extensionContext.getTestInstance() //
-				.ifPresent(testInstance -> this.resolverFacade //
-						.resolveAndInjectFields(testInstance, extensionContext, this.arguments, this.invocationIndex,
-							this.resolutionCache));
-	}
+    private final int invocationIndex;
 
+    private final ResolutionCache resolutionCache;
+
+    BeforeClassTemplateInvocationFieldInjector(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
+        this.resolverFacade = resolverFacade;
+        this.arguments = arguments;
+        this.invocationIndex = invocationIndex;
+        this.resolutionCache = resolutionCache;
+    }
+
+    @Override
+    public void beforeClassTemplateInvocation(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules.adapter;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.migrationsupport.rules.member.TestRuleAnnotatedMember;
 import org.junit.rules.ExternalResource;
@@ -22,18 +20,17 @@ import org.junit.rules.ExternalResource;
 @API(status = INTERNAL, since = "5.0")
 public class ExternalResourceAdapter extends AbstractTestRuleAdapter {
 
-	public ExternalResourceAdapter(TestRuleAnnotatedMember annotatedMember) {
-		super(annotatedMember, ExternalResource.class);
-	}
+    public ExternalResourceAdapter(TestRuleAnnotatedMember annotatedMember) {
+        super(annotatedMember, ExternalResource.class);
+    }
 
-	@Override
-	public void before() {
-		executeMethod("before");
-	}
+    @Override
+    public void before() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void after() {
-		executeMethod("after");
-	}
-
+    @Override
+    public void after() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

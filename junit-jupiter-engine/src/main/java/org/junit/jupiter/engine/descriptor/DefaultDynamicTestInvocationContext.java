@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import org.junit.jupiter.api.extension.DynamicTestInvocationContext;
@@ -20,9 +19,8 @@ import org.junit.jupiter.api.function.Executable;
  */
 record DefaultDynamicTestInvocationContext(Executable executable) implements DynamicTestInvocationContext {
 
-	@Override
-	public Executable getExecutable() {
-		return this.executable;
-	}
-
+    @Override
+    public Executable getExecutable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

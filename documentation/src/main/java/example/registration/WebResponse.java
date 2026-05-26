@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package example.registration;
 
 public class WebResponse {
 
-	public int getResponseStatus() {
-		return 200;
-	}
-
+    public int getResponseStatus() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

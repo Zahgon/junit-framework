@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.output;
 
 import java.util.Optional;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.StringUtils;
 import org.junit.platform.engine.TestExecutionResult;
@@ -26,80 +24,80 @@ import org.junit.platform.launcher.TestIdentifier;
  */
 class TreeNode {
 
-	private final String caption;
-	private final long creation;
-	long duration;
+    private final String caption;
 
-	private @Nullable String reason;
+    private final long creation;
 
-	private @Nullable TestIdentifier identifier;
+    long duration;
 
-	private @Nullable TestExecutionResult result;
+    @Nullable
+    private String reason;
 
-	final Queue<ReportEntry> reports = new ConcurrentLinkedQueue<>();
-	final Queue<FileEntry> files = new ConcurrentLinkedQueue<>();
-	final Queue<TreeNode> children = new ConcurrentLinkedQueue<>();
-	boolean visible;
+    @Nullable
+    private TestIdentifier identifier;
 
-	TreeNode(String caption) {
-		this.caption = caption;
-		this.creation = System.currentTimeMillis();
-		this.visible = false;
-	}
+    @Nullable
+    private TestExecutionResult result;
 
-	TreeNode(TestIdentifier identifier) {
-		this(createCaption(identifier.getDisplayName()));
-		this.identifier = identifier;
-		this.visible = true;
-	}
+    final Queue<ReportEntry> reports = new ConcurrentLinkedQueue<>();
 
-	TreeNode(TestIdentifier identifier, String reason) {
-		this(identifier);
-		this.reason = reason;
-	}
+    final Queue<FileEntry> files = new ConcurrentLinkedQueue<>();
 
-	TreeNode addChild(TreeNode node) {
-		children.add(node);
-		return this;
-	}
+    final Queue<TreeNode> children = new ConcurrentLinkedQueue<>();
 
-	TreeNode addReportEntry(ReportEntry reportEntry) {
-		reports.add(reportEntry);
-		return this;
-	}
+    boolean visible;
 
-	TreeNode addFileEntry(FileEntry file) {
-		files.add(file);
-		return this;
-	}
+    TreeNode(String caption) {
+        this.caption = caption;
+        this.creation = System.currentTimeMillis();
+        this.visible = false;
+    }
 
-	TreeNode setResult(TestExecutionResult result) {
-		this.result = result;
-		this.duration = System.currentTimeMillis() - creation;
-		return this;
-	}
+    TreeNode(TestIdentifier identifier) {
+        this(createCaption(identifier.getDisplayName()));
+        this.identifier = identifier;
+        this.visible = true;
+    }
 
-	public String caption() {
-		return caption;
-	}
+    TreeNode(TestIdentifier identifier, String reason) {
+        this(identifier);
+        this.reason = reason;
+    }
 
-	Optional<String> reason() {
-		return Optional.ofNullable(reason);
-	}
+    TreeNode addChild(TreeNode node) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<TestExecutionResult> result() {
-		return Optional.ofNullable(result);
-	}
+    TreeNode addReportEntry(ReportEntry reportEntry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<TestIdentifier> identifier() {
-		return Optional.ofNullable(identifier);
-	}
+    TreeNode addFileEntry(FileEntry file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("DataFlowIssue")
-	static String createCaption(String displayName) {
-		boolean normal = displayName.length() <= 80;
-		String caption = normal ? displayName : displayName.substring(0, 80) + "...";
-		String whites = StringUtils.replaceWhitespaceCharacters(caption, " ");
-		return StringUtils.replaceIsoControlCharacters(whites, ".");
-	}
+    TreeNode setResult(TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String caption() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    Optional<String> reason() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    Optional<TestExecutionResult> result() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    Optional<TestIdentifier> identifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    static String createCaption(String displayName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

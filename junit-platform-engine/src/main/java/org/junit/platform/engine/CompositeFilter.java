@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import static java.util.stream.Collectors.joining;
 import static org.junit.platform.engine.FilterResult.included;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.function.Predicate;
-
 import org.junit.platform.commons.util.Preconditions;
 
 /**
@@ -28,62 +25,47 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class CompositeFilter<T> implements Filter<T> {
 
-	@SuppressWarnings("rawtypes")
-	private static final Filter ALWAYS_INCLUDED_FILTER = new Filter() {
-		@Override
-		public FilterResult apply(Object obj) {
-			return ALWAYS_INCLUDED_RESULT;
-		}
+    @SuppressWarnings("rawtypes")
+    private static final Filter ALWAYS_INCLUDED_FILTER = new Filter() {
 
-		@Override
-		public Predicate toPredicate() {
-			return obj -> true;
-		}
-	};
+        @Override
+        public FilterResult apply(Object obj) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private static final FilterResult ALWAYS_INCLUDED_RESULT = included("Always included");
-	private static final FilterResult INCLUDED_BY_ALL_FILTERS = included("Element was included by all filters.");
+        @Override
+        public Predicate toPredicate() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-	@SuppressWarnings("unchecked")
-	static <T> Filter<T> alwaysIncluded() {
-		return ALWAYS_INCLUDED_FILTER;
-	}
+    private static final FilterResult ALWAYS_INCLUDED_RESULT = included("Always included");
 
-	private final Collection<Filter<T>> filters;
+    private static final FilterResult INCLUDED_BY_ALL_FILTERS = included("Element was included by all filters.");
 
-	CompositeFilter(Collection<? extends Filter<T>> filters) {
-		this.filters = new ArrayList<>(Preconditions.notEmpty(filters, "filters must not be empty"));
-	}
+    @SuppressWarnings("unchecked")
+    static <T> Filter<T> alwaysIncluded() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public FilterResult apply(T element) {
-		// @formatter:off
-		return filters.stream()
-				.map(filter -> filter.apply(element))
-				.filter(FilterResult::excluded)
-				.findFirst()
-				.orElse(INCLUDED_BY_ALL_FILTERS);
-		// @formatter:on
-	}
+    private final Collection<Filter<T>> filters;
 
-	@Override
-	public Predicate<T> toPredicate() {
-		// @formatter:off
-		return filters.stream()
-				.map(Filter::toPredicate)
-				.reduce(Predicate::and)
-				.get(); // it's safe to call get() here because the constructor ensures filters is not empty
-		// @formatter:on
-	}
+    CompositeFilter(Collection<? extends Filter<T>> filters) {
+        this.filters = new ArrayList<>(Preconditions.notEmpty(filters, "filters must not be empty"));
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return filters.stream()
-				.map(Object::toString)
-				.map("(%s)"::formatted)
-				.collect(joining(" and "));
-		// @formatter:on
-	}
+    @Override
+    public FilterResult apply(T element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Predicate<T> toPredicate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

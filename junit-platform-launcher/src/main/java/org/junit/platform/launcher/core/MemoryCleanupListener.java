@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import org.junit.platform.engine.EngineExecutionListener;
@@ -20,29 +19,27 @@ import org.junit.platform.launcher.TestPlan;
  */
 class MemoryCleanupListener extends DelegatingEngineExecutionListener {
 
-	private final TestPlan testPlan;
+    private final TestPlan testPlan;
 
-	MemoryCleanupListener(EngineExecutionListener delegate, TestPlan testPlan) {
-		super(delegate);
-		this.testPlan = testPlan;
-	}
+    MemoryCleanupListener(EngineExecutionListener delegate, TestPlan testPlan) {
+        super(delegate);
+        this.testPlan = testPlan;
+    }
 
-	@Override
-	public void executionSkipped(TestDescriptor testDescriptor, String reason) {
-		super.executionSkipped(testDescriptor, reason);
-		cleanUp(testDescriptor);
-	}
+    @Override
+    public void executionSkipped(TestDescriptor testDescriptor, String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult testExecutionResult) {
-		super.executionFinished(testDescriptor, testExecutionResult);
-		cleanUp(testDescriptor);
-	}
+    @Override
+    public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult testExecutionResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void cleanUp(TestDescriptor testDescriptor) {
-		testPlan.removeInternal(testDescriptor.getUniqueId());
-		if (!testDescriptor.isRoot()) {
-			testDescriptor.removeFromHierarchy();
-		}
-	}
+    private void cleanUp(TestDescriptor testDescriptor) {
+        testPlan.removeInternal(testDescriptor.getUniqueId());
+        if (!testDescriptor.isRoot()) {
+            testDescriptor.removeFromHierarchy();
+        }
+    }
 }

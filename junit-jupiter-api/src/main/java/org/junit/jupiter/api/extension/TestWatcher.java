@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.extension;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -69,56 +66,55 @@ import org.jspecify.annotations.Nullable;
 @API(status = STABLE, since = "5.7")
 public interface TestWatcher extends Extension {
 
-	/**
-	 * Invoked after a disabled test has been skipped.
-	 *
-	 * <p>The default implementation does nothing. Concrete implementations can
-	 * override this method as appropriate.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param reason the reason the test is disabled; never {@code null} but
-	 * potentially <em>empty</em>
-	 */
-	default void testDisabled(ExtensionContext context, Optional<String> reason) {
-		/* no-op */
-	}
+    /**
+     * Invoked after a disabled test has been skipped.
+     *
+     * <p>The default implementation does nothing. Concrete implementations can
+     * override this method as appropriate.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param reason the reason the test is disabled; never {@code null} but
+     * potentially <em>empty</em>
+     */
+    default void testDisabled(ExtensionContext context, Optional<String> reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Invoked after a test has completed successfully.
-	 *
-	 * <p>The default implementation does nothing. Concrete implementations can
-	 * override this method as appropriate.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 */
-	default void testSuccessful(ExtensionContext context) {
-		/* no-op */
-	}
+    /**
+     * Invoked after a test has completed successfully.
+     *
+     * <p>The default implementation does nothing. Concrete implementations can
+     * override this method as appropriate.
+     *
+     * @param context the current extension context; never {@code null}
+     */
+    default void testSuccessful(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Invoked after a test has been aborted.
-	 *
-	 * <p>The default implementation does nothing. Concrete implementations can
-	 * override this method as appropriate.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param cause the throwable responsible for the test being aborted; may be {@code null}
-	 */
-	default void testAborted(ExtensionContext context, @Nullable Throwable cause) {
-		/* no-op */
-	}
+    /**
+     * Invoked after a test has been aborted.
+     *
+     * <p>The default implementation does nothing. Concrete implementations can
+     * override this method as appropriate.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param cause the throwable responsible for the test being aborted; may be {@code null}
+     */
+    default void testAborted(ExtensionContext context, @Nullable Throwable cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Invoked after a test has failed.
-	 *
-	 * <p>The default implementation does nothing. Concrete implementations can
-	 * override this method as appropriate.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param cause the throwable that caused test failure; may be {@code null}
-	 */
-	default void testFailed(ExtensionContext context, @Nullable Throwable cause) {
-		/* no-op */
-	}
-
+    /**
+     * Invoked after a test has failed.
+     *
+     * <p>The default implementation does nothing. Concrete implementations can
+     * override this method as appropriate.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param cause the throwable that caused test failure; may be {@code null}
+     */
+    default void testFailed(ExtensionContext context, @Nullable Throwable cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

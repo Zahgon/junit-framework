@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import java.util.Optional;
 import java.util.OptionalInt;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DynamicNode;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -29,55 +27,38 @@ import org.junit.platform.engine.UniqueId;
  */
 abstract class DynamicNodeTestDescriptor extends JupiterTestDescriptor {
 
-	protected final int index;
-	private final Optional<ExecutionMode> executionMode;
+    protected final int index;
 
-	DynamicNodeTestDescriptor(UniqueId uniqueId, int index, DynamicNode dynamicNode, @Nullable TestSource testSource,
-			JupiterConfiguration configuration) {
-		super(uniqueId, dynamicNode.getDisplayName(), testSource, configuration);
-		this.index = index;
-		this.executionMode = dynamicNode.getExecutionMode().map(JupiterTestDescriptor::toExecutionMode);
-	}
+    private final Optional<ExecutionMode> executionMode;
 
-	@Override
-	Optional<ExecutionMode> getExplicitExecutionMode() {
-		return executionMode;
-	}
+    DynamicNodeTestDescriptor(UniqueId uniqueId, int index, DynamicNode dynamicNode, @Nullable TestSource testSource, JupiterConfiguration configuration) {
+        super(uniqueId, dynamicNode.getDisplayName(), testSource, configuration);
+        this.index = index;
+        this.executionMode = dynamicNode.getExecutionMode().map(JupiterTestDescriptor::toExecutionMode);
+    }
 
-	@Override
-	protected final String getLegacyReportingBaseName() {
-		// @formatter:off
-		return getParent()
-				.map(it -> {
-					if (it instanceof JupiterTestDescriptor parent) {
-						return parent.getLegacyReportingBaseName();
-					}
-					return it.getLegacyReportingName();
-				})
-				.orElseGet(this::getDisplayName);
-		// @formatter:on
-	}
+    @Override
+    Optional<ExecutionMode> getExplicitExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected OptionalInt getLegacyReportingIndex() {
-		return OptionalInt.of(index);
-	}
+    @Override
+    protected final String getLegacyReportingBaseName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
-		ExtensionContext extensionContext = new DynamicExtensionContext(context.getExtensionContext(),
-			context.getExecutionListener(), this, context.getConfiguration(), context.getExtensionRegistry(),
-			context.getLauncherStoreFacade());
-		// @formatter:off
-		return context.extend()
-				.withExtensionContext(extensionContext)
-				.build();
-		// @formatter:on
-	}
+    @Override
+    protected OptionalInt getLegacyReportingIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
-		return SkipResult.doNotSkip();
-	}
+    @Override
+    public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

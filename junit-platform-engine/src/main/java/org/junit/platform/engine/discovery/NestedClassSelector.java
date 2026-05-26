@@ -7,20 +7,17 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static java.util.stream.Collectors.joining;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
@@ -53,134 +50,118 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.6")
 public final class NestedClassSelector implements DiscoverySelector {
 
-	private final @Nullable ClassLoader classLoader;
+    @Nullable
+    private final ClassLoader classLoader;
 
-	private final List<ClassSelector> enclosingClassSelectors;
-	private final ClassSelector nestedClassSelector;
+    private final List<ClassSelector> enclosingClassSelectors;
 
-	NestedClassSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName) {
-		this.classLoader = classLoader;
-		this.enclosingClassSelectors = enclosingClassNames.stream() //
-				.map(className -> new ClassSelector(classLoader, className)) //
-				.toList();
-		this.nestedClassSelector = new ClassSelector(classLoader, nestedClassName);
-	}
+    private final ClassSelector nestedClassSelector;
 
-	NestedClassSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass) {
-		this.classLoader = nestedClass.getClassLoader();
-		this.enclosingClassSelectors = enclosingClasses.stream().map(ClassSelector::new).toList();
-		this.nestedClassSelector = new ClassSelector(nestedClass);
-	}
+    NestedClassSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName) {
+        this.classLoader = classLoader;
+        this.enclosingClassSelectors = //
+        enclosingClassNames.stream().map(//
+        className -> new ClassSelector(classLoader, className)).toList();
+        this.nestedClassSelector = new ClassSelector(classLoader, nestedClassName);
+    }
 
-	/**
-	 * Get the {@link ClassLoader} used to load the selected nested class.
-	 *
-	 * @return the {@code ClassLoader}; potentially {@code null}
-	 * @since 1.10
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public @Nullable ClassLoader getClassLoader() {
-		return this.classLoader;
-	}
+    NestedClassSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass) {
+        this.classLoader = nestedClass.getClassLoader();
+        this.enclosingClassSelectors = enclosingClasses.stream().map(ClassSelector::new).toList();
+        this.nestedClassSelector = new ClassSelector(nestedClass);
+    }
 
-	/**
-	 * Get the names of the classes enclosing the selected nested class.
-	 */
-	public List<String> getEnclosingClassNames() {
-		return this.enclosingClassSelectors.stream().map(ClassSelector::getClassName).toList();
-	}
+    /**
+     * Get the {@link ClassLoader} used to load the selected nested class.
+     *
+     * @return the {@code ClassLoader}; potentially {@code null}
+     * @since 1.10
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    @Nullable
+    public ClassLoader getClassLoader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the list of {@link Class} enclosing the selected nested
-	 * {@link Class}.
-	 *
-	 * <p>If the {@link Class} were not provided, but only the name of the
-	 * nested class and its enclosing classes, this method attempts to lazily
-	 * load the list of enclosing {@link Class} and throws a
-	 * {@link PreconditionViolationException} if the classes cannot be loaded.
-	 */
-	public List<Class<?>> getEnclosingClasses() {
-		return this.enclosingClassSelectors.stream().<Class<?>> map(ClassSelector::getJavaClass).toList();
-	}
+    /**
+     * Get the names of the classes enclosing the selected nested class.
+     */
+    public List<String> getEnclosingClassNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the name of the selected nested class.
-	 */
-	public String getNestedClassName() {
-		return this.nestedClassSelector.getClassName();
-	}
+    /**
+     * Get the list of {@link Class} enclosing the selected nested
+     * {@link Class}.
+     *
+     * <p>If the {@link Class} were not provided, but only the name of the
+     * nested class and its enclosing classes, this method attempts to lazily
+     * load the list of enclosing {@link Class} and throws a
+     * {@link PreconditionViolationException} if the classes cannot be loaded.
+     */
+    public List<Class<?>> getEnclosingClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected nested {@link Class}.
-	 *
-	 * <p>If the {@link Class} were not provided, but only the name of the
-	 * nested class and its enclosing classes, this method attempts to lazily
-	 * load the nested {@link Class} and throws a
-	 * {@link PreconditionViolationException} if the class cannot be loaded.
-	 */
-	public Class<?> getNestedClass() {
-		return this.nestedClassSelector.getJavaClass();
-	}
+    /**
+     * Get the name of the selected nested class.
+     */
+    public String getNestedClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		NestedClassSelector that = (NestedClassSelector) o;
-		return this.enclosingClassSelectors.equals(that.enclosingClassSelectors)
-				&& this.nestedClassSelector.equals(that.nestedClassSelector);
-	}
+    /**
+     * Get the selected nested {@link Class}.
+     *
+     * <p>If the {@link Class} were not provided, but only the name of the
+     * nested class and its enclosing classes, this method attempts to lazily
+     * load the nested {@link Class} and throws a
+     * {@link PreconditionViolationException} if the class cannot be loaded.
+     */
+    public Class<?> getNestedClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.enclosingClassSelectors, this.nestedClassSelector);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this) //
-				.append("enclosingClassNames", getEnclosingClassNames()) //
-				.append("nestedClassName", getNestedClassName()) //
-				.append("classLoader", getClassLoader()) //
-				.toString();
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		String allClassNames = Stream.concat(enclosingClassSelectors.stream(), Stream.of(nestedClassSelector)) //
-				.map(ClassSelector::getClassName) //
-				.collect(joining("/"));
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, allClassNames));
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for
-	 * {@link NestedClassSelector NestedClassSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		static final String PREFIX = "nested-class";
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for
+     * {@link NestedClassSelector NestedClassSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		public IdentifierParser() {
-		}
+        static final String PREFIX = "nested-class";
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public Optional<NestedClassSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			List<String> parts = Arrays.asList(identifier.getValue().split("/"));
-			return Optional.of(
-				DiscoverySelectors.selectNestedClass(parts.subList(0, parts.size() - 1), parts.get(parts.size() - 1)));
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
-
+        @Override
+        public Optional<NestedClassSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

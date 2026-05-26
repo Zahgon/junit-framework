@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.execution;
 
 import static java.util.Collections.emptyList;
@@ -17,7 +16,6 @@ import static java.util.stream.Collectors.toMap;
 import static java.util.stream.Stream.concat;
 import static org.junit.platform.engine.TestExecutionResult.failed;
 import static org.junit.platform.engine.TestExecutionResult.successful;
-
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,7 +32,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
-
 import org.junit.platform.engine.TestDescriptor;
 import org.junit.platform.engine.TestExecutionResult;
 import org.junit.runner.Description;
@@ -47,239 +44,180 @@ import org.opentest4j.MultipleFailuresError;
  */
 class TestRun {
 
-	private final RunnerTestDescriptor runnerTestDescriptor;
-	private final Set<TestDescriptor> runnerDescendants;
-	private final Map<Description, VintageDescriptors> descriptionToDescriptors;
-	private final Map<TestDescriptor, List<TestExecutionResult>> executionResults = new LinkedHashMap<>();
-	private final Set<TestDescriptor> skippedDescriptors = new LinkedHashSet<>();
-	private final Set<TestDescriptor> startedDescriptors = new HashSet<>();
-	private final Map<TestDescriptor, EventType> inProgressDescriptors = new LinkedHashMap<>();
-	private final Set<TestDescriptor> finishedDescriptors = new LinkedHashSet<>();
-	private final ThreadLocal<Deque<VintageTestDescriptor>> inProgressDescriptorsByStartingThread = ThreadLocal.withInitial(
-		ArrayDeque::new);
+    private final RunnerTestDescriptor runnerTestDescriptor;
 
-	TestRun(RunnerTestDescriptor runnerTestDescriptor) {
-		this.runnerTestDescriptor = runnerTestDescriptor;
-		runnerDescendants = new LinkedHashSet<>(runnerTestDescriptor.getDescendants());
-		// @formatter:off
-		descriptionToDescriptors = concat(Stream.of(runnerTestDescriptor), runnerDescendants.stream())
-				.map(VintageTestDescriptor.class::cast)
-				.collect(toMap(VintageTestDescriptor::getDescription, VintageDescriptors::new, VintageDescriptors::merge, HashMap::new));
-		// @formatter:on
-	}
+    private final Set<TestDescriptor> runnerDescendants;
 
-	void registerDynamicTest(VintageTestDescriptor testDescriptor) {
-		descriptionToDescriptors.computeIfAbsent(testDescriptor.getDescription(), __ -> new VintageDescriptors()).add(
-			testDescriptor);
-		runnerDescendants.add(testDescriptor);
-	}
+    private final Map<Description, VintageDescriptors> descriptionToDescriptors;
 
-	RunnerTestDescriptor getRunnerTestDescriptor() {
-		return runnerTestDescriptor;
-	}
+    private final Map<TestDescriptor, List<TestExecutionResult>> executionResults = new LinkedHashMap<>();
 
-	Collection<TestDescriptor> getInProgressTestDescriptorsWithSyntheticStartEvents() {
-		List<TestDescriptor> result = inProgressDescriptors.entrySet().stream() //
-				.filter(entry -> entry.getValue().equals(EventType.SYNTHETIC)) //
-				.map(Entry::getKey) //
-				.collect(toCollection(ArrayList::new));
-		Collections.reverse(result);
-		return result;
-	}
+    private final Set<TestDescriptor> skippedDescriptors = new LinkedHashSet<>();
 
-	Collection<TestDescriptor> getInProgressTestDescriptors() {
-		List<TestDescriptor> result = new ArrayList<>(inProgressDescriptors.keySet());
-		Collections.reverse(result);
-		return result;
-	}
+    private final Set<TestDescriptor> startedDescriptors = new HashSet<>();
 
-	boolean isDescendantOfRunnerTestDescriptor(TestDescriptor testDescriptor) {
-		return runnerDescendants.contains(testDescriptor);
-	}
+    private final Map<TestDescriptor, EventType> inProgressDescriptors = new LinkedHashMap<>();
 
-	boolean hasSyntheticStartEvent(TestDescriptor testDescriptor) {
-		return inProgressDescriptors.get(testDescriptor) == EventType.SYNTHETIC;
-	}
+    private final Set<TestDescriptor> finishedDescriptors = new LinkedHashSet<>();
 
-	Optional<VintageTestDescriptor> lookupNextTestDescriptor(Description description) {
-		return lookupUnambiguouslyOrApplyFallback(description, VintageDescriptors::getNextUnstarted);
-	}
+    private final ThreadLocal<Deque<VintageTestDescriptor>> inProgressDescriptorsByStartingThread = ThreadLocal.withInitial(ArrayDeque::new);
 
-	Optional<VintageTestDescriptor> lookupCurrentTestDescriptor(Description description) {
-		return lookupUnambiguouslyOrApplyFallback(description, __ -> {
-			VintageTestDescriptor lastStarted = inProgressDescriptorsByStartingThread.get().peekLast();
-			if (lastStarted != null && description.equals(lastStarted.getDescription())) {
-				return Optional.of(lastStarted);
-			}
-			return Optional.empty();
-		});
-	}
+    TestRun(RunnerTestDescriptor runnerTestDescriptor) {
+        this.runnerTestDescriptor = runnerTestDescriptor;
+        runnerDescendants = new LinkedHashSet<>(runnerTestDescriptor.getDescendants());
+        // @formatter:off
+        descriptionToDescriptors = concat(Stream.of(runnerTestDescriptor), runnerDescendants.stream()).map(VintageTestDescriptor.class::cast).collect(toMap(VintageTestDescriptor::getDescription, VintageDescriptors::new, VintageDescriptors::merge, HashMap::new));
+        // @formatter:on
+    }
 
-	private Optional<VintageTestDescriptor> lookupUnambiguouslyOrApplyFallback(Description description,
-			Function<VintageDescriptors, Optional<VintageTestDescriptor>> fallback) {
-		VintageDescriptors vintageDescriptors = descriptionToDescriptors.getOrDefault(description,
-			VintageDescriptors.NONE);
-		Optional<VintageTestDescriptor> result = vintageDescriptors.getUnambiguously(description);
-		if (result.isEmpty()) {
-			result = fallback.apply(vintageDescriptors);
-		}
-		return result;
-	}
+    void registerDynamicTest(VintageTestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void markSkipped(TestDescriptor testDescriptor) {
-		skippedDescriptors.add(testDescriptor);
-		if (testDescriptor instanceof VintageTestDescriptor vintageDescriptor) {
-			getVintageDescriptors(vintageDescriptor).incrementSkippedOrStarted();
-		}
-	}
+    RunnerTestDescriptor getRunnerTestDescriptor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isNotSkipped(TestDescriptor testDescriptor) {
-		return !isSkipped(testDescriptor);
-	}
+    Collection<TestDescriptor> getInProgressTestDescriptorsWithSyntheticStartEvents() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isSkipped(TestDescriptor testDescriptor) {
-		return skippedDescriptors.contains(testDescriptor);
-	}
+    Collection<TestDescriptor> getInProgressTestDescriptors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void markStarted(TestDescriptor testDescriptor, EventType eventType) {
-		inProgressDescriptors.put(testDescriptor, eventType);
-		startedDescriptors.add(testDescriptor);
-		if (testDescriptor instanceof VintageTestDescriptor vintageDescriptor) {
-			inProgressDescriptorsByStartingThread.get().addLast(vintageDescriptor);
-			getVintageDescriptors(vintageDescriptor).incrementSkippedOrStarted();
-		}
-	}
+    boolean isDescendantOfRunnerTestDescriptor(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private VintageDescriptors getVintageDescriptors(VintageTestDescriptor vintageDescriptor) {
-		return requireNonNull(descriptionToDescriptors.get(vintageDescriptor.getDescription()),
-			() -> "No descriptors for " + vintageDescriptor);
-	}
+    boolean hasSyntheticStartEvent(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isNotStarted(TestDescriptor testDescriptor) {
-		return !startedDescriptors.contains(testDescriptor);
-	}
+    Optional<VintageTestDescriptor> lookupNextTestDescriptor(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void markFinished(TestDescriptor testDescriptor) {
-		inProgressDescriptors.remove(testDescriptor);
-		finishedDescriptors.add(testDescriptor);
-		if (testDescriptor instanceof VintageTestDescriptor descriptor) {
-			inProgressDescriptorsByStartingThread.get().removeLastOccurrence(descriptor);
-		}
-	}
+    Optional<VintageTestDescriptor> lookupCurrentTestDescriptor(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isNotFinished(TestDescriptor testDescriptor) {
-		return !isFinished(testDescriptor);
-	}
+    private Optional<VintageTestDescriptor> lookupUnambiguouslyOrApplyFallback(Description description, Function<VintageDescriptors, Optional<VintageTestDescriptor>> fallback) {
+        VintageDescriptors vintageDescriptors = descriptionToDescriptors.getOrDefault(description, VintageDescriptors.NONE);
+        Optional<VintageTestDescriptor> result = vintageDescriptors.getUnambiguously(description);
+        if (result.isEmpty()) {
+            result = fallback.apply(vintageDescriptors);
+        }
+        return result;
+    }
 
-	boolean isFinished(TestDescriptor testDescriptor) {
-		return finishedDescriptors.contains(testDescriptor);
-	}
+    void markSkipped(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean areAllFinishedOrSkipped(Set<? extends TestDescriptor> testDescriptors) {
-		return testDescriptors.stream().allMatch(this::isFinishedOrSkipped);
-	}
+    boolean isNotSkipped(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isFinishedOrSkipped(TestDescriptor testDescriptor) {
-		return isFinished(testDescriptor) || isSkipped(testDescriptor);
-	}
+    boolean isSkipped(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void storeResult(TestDescriptor testDescriptor, TestExecutionResult result) {
-		List<TestExecutionResult> testExecutionResults = executionResults.computeIfAbsent(testDescriptor,
-			key -> new ArrayList<>());
-		testExecutionResults.add(result);
-	}
+    void markStarted(TestDescriptor testDescriptor, EventType eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	TestExecutionResult getStoredResultOrSuccessful(TestDescriptor testDescriptor) {
-		List<TestExecutionResult> testExecutionResults = executionResults.get(testDescriptor);
+    private VintageDescriptors getVintageDescriptors(VintageTestDescriptor vintageDescriptor) {
+        return requireNonNull(descriptionToDescriptors.get(vintageDescriptor.getDescription()), () -> "No descriptors for " + vintageDescriptor);
+    }
 
-		if (testExecutionResults == null) {
-			return successful();
-		}
-		if (testExecutionResults.size() == 1) {
-			return testExecutionResults.get(0);
-		}
-		// @formatter:off
-		List<Throwable> failures = testExecutionResults
-				.stream()
-				.map(TestExecutionResult::getThrowable)
-				.map(Optional::orElseThrow)
-				.toList();
-		// @formatter:on
-		MultipleFailuresError multipleFailuresError = new MultipleFailuresError("", failures);
-		failures.forEach(multipleFailuresError::addSuppressed);
-		return failed(multipleFailuresError);
-	}
+    boolean isNotStarted(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static class VintageDescriptors {
+    void markFinished(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private static final VintageDescriptors NONE = new VintageDescriptors(emptyList());
+    boolean isNotFinished(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private final List<VintageTestDescriptor> descriptors;
-		private int skippedOrStartedCount;
+    boolean isFinished(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		static VintageDescriptors merge(VintageDescriptors a, VintageDescriptors b) {
-			List<VintageTestDescriptor> mergedDescriptors = new ArrayList<>(
-				a.descriptors.size() + b.descriptors.size());
-			mergedDescriptors.addAll(a.descriptors);
-			mergedDescriptors.addAll(b.descriptors);
-			return new VintageDescriptors(mergedDescriptors);
-		}
+    boolean areAllFinishedOrSkipped(Set<? extends TestDescriptor> testDescriptors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		VintageDescriptors(VintageTestDescriptor vintageTestDescriptor) {
-			this();
-			add(vintageTestDescriptor);
-		}
+    boolean isFinishedOrSkipped(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		VintageDescriptors() {
-			this(new ArrayList<>(1));
-		}
+    void storeResult(TestDescriptor testDescriptor, TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		VintageDescriptors(List<VintageTestDescriptor> descriptors) {
-			this.descriptors = descriptors;
-		}
+    TestExecutionResult getStoredResultOrSuccessful(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		void add(VintageTestDescriptor descriptor) {
-			descriptors.add(descriptor);
-		}
+    private static class VintageDescriptors {
 
-		/**
-		 * Returns the {@link TestDescriptor} that represents the specified
-		 * {@link Description}.
-		 *
-		 * <p>There are edge cases where multiple {@link Description Descriptions}
-		 * with the same {@code uniqueId} exist, e.g. when using overloaded methods
-		 * to define {@linkplain org.junit.experimental.theories.Theory theories}.
-		 * In this case, we try to find the correct {@link TestDescriptor} by
-		 * checking for object identity on the {@link Description} it represents.
-		 *
-		 * @param description the {@code Description} to look up
-		 */
-		@SuppressWarnings("ReferenceEquality")
-		Optional<VintageTestDescriptor> getUnambiguously(Description description) {
-			if (descriptors.isEmpty()) {
-				return Optional.empty();
-			}
-			if (descriptors.size() == 1) {
-				return Optional.of(descriptors.get(0));
-			}
-			// @formatter:off
-			return descriptors.stream()
-					.filter(testDescriptor -> description == testDescriptor.getDescription())
-					.findFirst();
-			// @formatter:on
-		}
+        private static final VintageDescriptors NONE = new VintageDescriptors(emptyList());
 
-		private void incrementSkippedOrStarted() {
-			skippedOrStartedCount++;
-		}
+        private final List<VintageTestDescriptor> descriptors;
 
-		private Optional<VintageTestDescriptor> getNextUnstarted() {
-			if (skippedOrStartedCount < descriptors.size()) {
-				return Optional.of(descriptors.get(skippedOrStartedCount));
-			}
-			return Optional.empty();
-		}
+        private int skippedOrStartedCount;
 
-	}
+        static VintageDescriptors merge(VintageDescriptors a, VintageDescriptors b) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
+        VintageDescriptors(VintageTestDescriptor vintageTestDescriptor) {
+            this();
+            add(vintageTestDescriptor);
+        }
+
+        VintageDescriptors() {
+            this(new ArrayList<>(1));
+        }
+
+        VintageDescriptors(List<VintageTestDescriptor> descriptors) {
+            this.descriptors = descriptors;
+        }
+
+        void add(VintageTestDescriptor descriptor) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Returns the {@link TestDescriptor} that represents the specified
+         * {@link Description}.
+         *
+         * <p>There are edge cases where multiple {@link Description Descriptions}
+         * with the same {@code uniqueId} exist, e.g. when using overloaded methods
+         * to define {@linkplain org.junit.experimental.theories.Theory theories}.
+         * In this case, we try to find the correct {@link TestDescriptor} by
+         * checking for object identity on the {@link Description} it represents.
+         *
+         * @param description the {@code Description} to look up
+         */
+        @SuppressWarnings("ReferenceEquality")
+        Optional<VintageTestDescriptor> getUnambiguously(Description description) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private void incrementSkippedOrStarted() {
+            skippedOrStartedCount++;
+        }
+
+        private Optional<VintageTestDescriptor> getNextUnstarted() {
+            if (skippedOrStartedCount < descriptors.size()) {
+                return Optional.of(descriptors.get(skippedOrStartedCount));
+            }
+            return Optional.empty();
+        }
+    }
 }

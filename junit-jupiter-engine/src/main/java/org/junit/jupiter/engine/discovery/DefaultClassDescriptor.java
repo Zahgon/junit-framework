@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.discovery;
 
 import org.junit.jupiter.api.ClassDescriptor;
@@ -22,18 +21,17 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 class DefaultClassDescriptor extends AbstractAnnotatedDescriptorWrapper<Class<?>> implements ClassDescriptor {
 
-	DefaultClassDescriptor(ClassBasedTestDescriptor testDescriptor) {
-		super(testDescriptor, testDescriptor.getTestClass());
-	}
+    DefaultClassDescriptor(ClassBasedTestDescriptor testDescriptor) {
+        super(testDescriptor, testDescriptor.getTestClass());
+    }
 
-	@Override
-	public final Class<?> getTestClass() {
-		return getAnnotatedElement();
-	}
+    @Override
+    public final Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("class", getTestClass().toGenericString()).toString();
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

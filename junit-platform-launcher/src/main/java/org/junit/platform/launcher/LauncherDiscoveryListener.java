@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import org.apiguardian.api.API;
 import org.junit.platform.engine.EngineDiscoveryListener;
 import org.junit.platform.engine.UniqueId;
@@ -41,51 +39,54 @@ import org.junit.platform.engine.UniqueId;
 @API(status = STABLE, since = "1.11")
 public interface LauncherDiscoveryListener extends EngineDiscoveryListener {
 
-	/**
-	 * No-op implementation of {@code LauncherDiscoveryListener}
-	 */
-	LauncherDiscoveryListener NOOP = new LauncherDiscoveryListener() {
-	};
+    /**
+     * No-op implementation of {@code LauncherDiscoveryListener}
+     */
+    LauncherDiscoveryListener NOOP = new LauncherDiscoveryListener() {
+    };
 
-	/**
-	 * Called when test discovery is about to be started.
-	 *
-	 * @param request the request for which discovery is being started
-	 * @since 1.8
-	 */
-	@API(status = STABLE, since = "1.10")
-	default void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
-	}
+    /**
+     * Called when test discovery is about to be started.
+     *
+     * @param request the request for which discovery is being started
+     * @since 1.8
+     */
+    @API(status = STABLE, since = "1.10")
+    default void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Called when test discovery has finished.
-	 *
-	 * @param request the request for which discovery has finished
-	 * @since 1.8
-	 */
-	@API(status = STABLE, since = "1.10")
-	default void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
-	}
+    /**
+     * Called when test discovery has finished.
+     *
+     * @param request the request for which discovery has finished
+     * @since 1.8
+     */
+    @API(status = STABLE, since = "1.10")
+    default void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Called when test discovery is about to be started for an engine.
-	 *
-	 * @param engineId the unique ID of the engine descriptor
-	 */
-	default void engineDiscoveryStarted(UniqueId engineId) {
-	}
+    /**
+     * Called when test discovery is about to be started for an engine.
+     *
+     * @param engineId the unique ID of the engine descriptor
+     */
+    default void engineDiscoveryStarted(UniqueId engineId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Called when test discovery has finished for an engine.
-	 *
-	 * <p>Exceptions thrown by implementations of this method will cause the
-	 * complete test discovery to be aborted.
-	 *
-	 * @param engineId the unique ID of the engine descriptor
-	 * @param result the discovery result of the supplied engine
-	 * @see EngineDiscoveryResult
-	 */
-	default void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
-	}
-
+    /**
+     * Called when test discovery has finished for an engine.
+     *
+     * <p>Exceptions thrown by implementations of this method will cause the
+     * complete test discovery to be aborted.
+     *
+     * @param engineId the unique ID of the engine descriptor
+     * @param result the discovery result of the supplied engine
+     * @see EngineDiscoveryResult
+     */
+    default void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

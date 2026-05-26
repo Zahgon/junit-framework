@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.config;
 
 import static java.util.function.Predicate.not;
-
 import java.util.Optional;
 import java.util.function.Predicate;
-
 import org.junit.platform.engine.ConfigurationParameters;
 
 /**
@@ -22,26 +19,21 @@ import org.junit.platform.engine.ConfigurationParameters;
  */
 class FilteringConfigurationParameterConverter<T> implements ConfigurationParameterConverter<T> {
 
-	private final Predicate<? super String> predicate;
-	private final ConfigurationParameterConverter<T> delegate;
+    private final Predicate<? super String> predicate;
 
-	static <T> FilteringConfigurationParameterConverter<T> exclude(Predicate<? super String> exclusion,
-			ConfigurationParameterConverter<T> delegate) {
-		return new FilteringConfigurationParameterConverter<>(not(exclusion), delegate);
-	}
+    private final ConfigurationParameterConverter<T> delegate;
 
-	private FilteringConfigurationParameterConverter(Predicate<? super String> predicate,
-			ConfigurationParameterConverter<T> delegate) {
-		this.predicate = predicate;
-		this.delegate = delegate;
-	}
+    static <T> FilteringConfigurationParameterConverter<T> exclude(Predicate<? super String> exclusion, ConfigurationParameterConverter<T> delegate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<T> get(ConfigurationParameters configurationParameters, String key) {
-		return configurationParameters.get(key) //
-				.map(String::strip) //
-				.filter(predicate) //
-				.flatMap(__ -> delegate.get(configurationParameters, key));
-	}
+    private FilteringConfigurationParameterConverter(Predicate<? super String> predicate, ConfigurationParameterConverter<T> delegate) {
+        this.predicate = predicate;
+        this.delegate = delegate;
+    }
 
+    @Override
+    public Optional<T> get(ConfigurationParameters configurationParameters, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

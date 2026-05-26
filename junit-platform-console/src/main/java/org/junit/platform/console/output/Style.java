@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.output;
 
 import org.junit.platform.engine.TestExecutionResult;
@@ -18,18 +17,21 @@ import org.junit.platform.launcher.TestIdentifier;
  */
 enum Style {
 
-	NONE, SUCCESSFUL, ABORTED, FAILED, SKIPPED, CONTAINER, TEST, DYNAMIC, REPORTED;
+    NONE,
+    SUCCESSFUL,
+    ABORTED,
+    FAILED,
+    SKIPPED,
+    CONTAINER,
+    TEST,
+    DYNAMIC,
+    REPORTED;
 
-	static Style valueOf(TestExecutionResult result) {
-		return switch (result.getStatus()) {
-			case SUCCESSFUL -> Style.SUCCESSFUL;
-			case ABORTED -> Style.ABORTED;
-			case FAILED -> Style.FAILED;
-		};
-	}
+    static Style valueOf(TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Style valueOf(TestIdentifier testIdentifier) {
-		return testIdentifier.isContainer() ? CONTAINER : TEST;
-	}
-
+    static Style valueOf(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

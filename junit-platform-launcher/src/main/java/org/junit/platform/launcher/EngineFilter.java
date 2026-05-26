@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
 import static org.junit.platform.engine.FilterResult.includedIf;
-
 import java.util.Arrays;
 import java.util.List;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.Filter;
@@ -41,130 +38,110 @@ import org.junit.platform.engine.TestEngine;
 @API(status = STABLE, since = "1.0")
 public class EngineFilter implements Filter<TestEngine> {
 
-	/**
-	 * Create a new <em>include</em> {@code EngineFilter} based on the
-	 * supplied engine IDs.
-	 *
-	 * <p>Only {@code TestEngines} with matching engine IDs will be
-	 * <em>included</em> within the test discovery and execution.
-	 *
-	 * @param engineIds the list of engine IDs to match against; never {@code null}
-	 * or empty; individual IDs must also not be null or blank
-	 * @see #includeEngines(String...)
-	 */
-	public static EngineFilter includeEngines(String... engineIds) {
-		return includeEngines(Arrays.asList(engineIds));
-	}
+    /**
+     * Create a new <em>include</em> {@code EngineFilter} based on the
+     * supplied engine IDs.
+     *
+     * <p>Only {@code TestEngines} with matching engine IDs will be
+     * <em>included</em> within the test discovery and execution.
+     *
+     * @param engineIds the list of engine IDs to match against; never {@code null}
+     * or empty; individual IDs must also not be null or blank
+     * @see #includeEngines(String...)
+     */
+    public static EngineFilter includeEngines(String... engineIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new <em>include</em> {@code EngineFilter} based on the
-	 * supplied engine IDs.
-	 *
-	 * <p>Only {@code TestEngines} with matching engine IDs will be
-	 * <em>included</em> within the test discovery and execution.
-	 *
-	 * @param engineIds the list of engine IDs to match against; never {@code null}
-	 * or empty; individual IDs must also not be null or blank
-	 * @see #includeEngines(String...)
-	 */
-	public static EngineFilter includeEngines(List<String> engineIds) {
-		return new EngineFilter(engineIds, Type.INCLUDE);
-	}
+    /**
+     * Create a new <em>include</em> {@code EngineFilter} based on the
+     * supplied engine IDs.
+     *
+     * <p>Only {@code TestEngines} with matching engine IDs will be
+     * <em>included</em> within the test discovery and execution.
+     *
+     * @param engineIds the list of engine IDs to match against; never {@code null}
+     * or empty; individual IDs must also not be null or blank
+     * @see #includeEngines(String...)
+     */
+    public static EngineFilter includeEngines(List<String> engineIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new <em>exclude</em> {@code EngineFilter} based on the
-	 * supplied engine IDs.
-	 *
-	 * <p>{@code TestEngines} with matching engine IDs will be
-	 * <em>excluded</em> from test discovery and execution.
-	 *
-	 * @param engineIds the list of engine IDs to match against; never {@code null}
-	 * or empty; individual IDs must also not be null or blank
-	 * @see #excludeEngines(List)
-	 */
-	public static EngineFilter excludeEngines(String... engineIds) {
-		return excludeEngines(Arrays.asList(engineIds));
-	}
+    /**
+     * Create a new <em>exclude</em> {@code EngineFilter} based on the
+     * supplied engine IDs.
+     *
+     * <p>{@code TestEngines} with matching engine IDs will be
+     * <em>excluded</em> from test discovery and execution.
+     *
+     * @param engineIds the list of engine IDs to match against; never {@code null}
+     * or empty; individual IDs must also not be null or blank
+     * @see #excludeEngines(List)
+     */
+    public static EngineFilter excludeEngines(String... engineIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new <em>exclude</em> {@code EngineFilter} based on the
-	 * supplied engine IDs.
-	 *
-	 * <p>{@code TestEngines} with matching engine IDs will be
-	 * <em>excluded</em> from test discovery and execution.
-	 *
-	 * @param engineIds the list of engine IDs to match against; never {@code null}
-	 * or empty; individual IDs must also not be null or blank
-	 * @see #includeEngines(String...)
-	 */
-	public static EngineFilter excludeEngines(List<String> engineIds) {
-		return new EngineFilter(engineIds, Type.EXCLUDE);
-	}
+    /**
+     * Create a new <em>exclude</em> {@code EngineFilter} based on the
+     * supplied engine IDs.
+     *
+     * <p>{@code TestEngines} with matching engine IDs will be
+     * <em>excluded</em> from test discovery and execution.
+     *
+     * @param engineIds the list of engine IDs to match against; never {@code null}
+     * or empty; individual IDs must also not be null or blank
+     * @see #includeEngines(String...)
+     */
+    public static EngineFilter excludeEngines(List<String> engineIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final List<String> engineIds;
-	private final Type type;
+    private final List<String> engineIds;
 
-	private EngineFilter(List<String> engineIds, Type type) {
-		this.engineIds = validateAndTrim(engineIds);
-		this.type = type;
-	}
+    private final Type type;
 
-	@API(status = INTERNAL, since = "1.9")
-	public List<String> getEngineIds() {
-		return engineIds;
-	}
+    private EngineFilter(List<String> engineIds, Type type) {
+        this.engineIds = validateAndTrim(engineIds);
+        this.type = type;
+    }
 
-	@API(status = INTERNAL, since = "1.9")
-	public boolean isIncludeFilter() {
-		return type == Type.INCLUDE;
-	}
+    @API(status = INTERNAL, since = "1.9")
+    public List<String> getEngineIds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public FilterResult apply(TestEngine testEngine) {
-		Preconditions.notNull(testEngine, "TestEngine must not be null");
-		String engineId = testEngine.getId();
-		Preconditions.notBlank(engineId, "TestEngine ID must not be null or blank");
+    @API(status = INTERNAL, since = "1.9")
+    public boolean isIncludeFilter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (this.type == Type.INCLUDE) {
-			return includedIf(this.engineIds.stream().anyMatch(engineId::equals), //
-				() -> "Engine ID [%s] is in included list [%s]".formatted(engineId, this.engineIds), //
-				() -> "Engine ID [%s] is not in included list [%s]".formatted(engineId, this.engineIds));
-		}
-		else {
-			return includedIf(this.engineIds.stream().noneMatch(engineId::equals), //
-				() -> "Engine ID [%s] is not in excluded list [%s]".formatted(engineId, this.engineIds), //
-				() -> "Engine ID [%s] is in excluded list [%s]".formatted(engineId, this.engineIds));
-		}
-	}
+    @Override
+    public FilterResult apply(TestEngine testEngine) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "%s that %s engines with IDs %s".formatted(getClass().getSimpleName(), this.type.verb, this.engineIds);
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static List<String> validateAndTrim(List<String> engineIds) {
-		Preconditions.notEmpty(engineIds, "engine ID list must not be null or empty");
+    private static List<String> validateAndTrim(List<String> engineIds) {
+        Preconditions.notEmpty(engineIds, "engine ID list must not be null or empty");
+        // @formatter:off
+        return engineIds.stream().map(id -> Preconditions.notBlank(id, "engine ID must not be null or blank").strip()).distinct().toList();
+        // @formatter:on
+    }
 
-		// @formatter:off
-		return engineIds.stream()
-				.map(id -> Preconditions.notBlank(id, "engine ID must not be null or blank").strip())
-				.distinct()
-				.toList();
-		// @formatter:on
-	}
+    private enum Type {
 
-	private enum Type {
+        INCLUDE("includes"), EXCLUDE("excludes");
 
-		INCLUDE("includes"),
+        private final String verb;
 
-		EXCLUDE("excludes");
-
-		private final String verb;
-
-		Type(String verb) {
-			this.verb = verb;
-		}
-
-	}
-
+        Type(String verb) {
+            this.verb = verb;
+        }
+    }
 }

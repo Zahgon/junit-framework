@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -18,24 +17,19 @@ import org.junit.jupiter.params.support.ParameterDeclarations;
  * @since 5.13
  */
 @SuppressWarnings("removal")
-record DefaultParameterInfo(ParameterDeclarations declarations, ArgumentsAccessor arguments)
-		implements org.junit.jupiter.params.support.ParameterInfo {
+record DefaultParameterInfo(ParameterDeclarations declarations, ArgumentsAccessor arguments) implements org.junit.jupiter.params.support.ParameterInfo {
 
-	@Override
-	public ParameterDeclarations getDeclarations() {
-		return this.declarations;
-	}
+    @Override
+    public ParameterDeclarations getDeclarations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ArgumentsAccessor getArguments() {
-		return this.arguments;
-	}
+    @Override
+    public ArgumentsAccessor getArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void store(ExtensionContext context) {
-		context.getStore(org.junit.jupiter.params.ParameterInfo.NAMESPACE) //
-				.put(org.junit.jupiter.params.ParameterInfo.KEY, this);
-		context.getStore(org.junit.jupiter.params.support.ParameterInfo.NAMESPACE) //
-				.put(org.junit.jupiter.params.support.ParameterInfo.KEY, this);
-	}
-
+    void store(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

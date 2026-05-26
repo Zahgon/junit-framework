@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.extension;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
-
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.ClassTemplate;
 
@@ -58,60 +55,59 @@ import org.junit.jupiter.api.ClassTemplate;
 @API(status = EXPERIMENTAL, since = "6.0")
 public interface ClassTemplateInvocationContextProvider extends Extension {
 
-	/**
-	 * Determine if this provider supports providing invocation contexts for the
-	 * class template represented by the supplied {@code context}.
-	 *
-	 * @param context the extension context for the class template
-	 * about to be invoked; never {@code null}
-	 * @return {@code true} if this provider can provide invocation contexts
-	 * @see #provideClassTemplateInvocationContexts
-	 * @see ExtensionContext
-	 */
-	boolean supportsClassTemplate(ExtensionContext context);
+    /**
+     * Determine if this provider supports providing invocation contexts for the
+     * class template represented by the supplied {@code context}.
+     *
+     * @param context the extension context for the class template
+     * about to be invoked; never {@code null}
+     * @return {@code true} if this provider can provide invocation contexts
+     * @see #provideClassTemplateInvocationContexts
+     * @see ExtensionContext
+     */
+    boolean supportsClassTemplate(ExtensionContext context);
 
-	/**
-	 * Provide {@linkplain ClassTemplateInvocationContext invocation contexts}
-	 * for the class template represented by the supplied {@code context}.
-	 *
-	 * <p>This method is only called by the framework if
-	 * {@link #supportsClassTemplate} previously returned {@code true} for the
-	 * same {@link ExtensionContext}; this method is allowed to return an empty
-	 * {@code Stream} but not {@code null}.
-	 *
-	 * <p>The returned {@code Stream} will be properly closed by calling
-	 * {@link Stream#close()}, making it safe to use a resource such as
-	 * {@link java.nio.file.Files#lines(java.nio.file.Path) Files.lines()}.
-	 *
-	 * @param context the extension context for the class template about to be
-	 * invoked; never {@code null}
-	 * @return a {@code Stream} of {@code ClassTemplateInvocationContext}
-	 * instances for the invocation of the class template; never {@code null}
-	 * @throws TemplateInvocationValidationException if validation fails while
-	 * providing or closing the {@link Stream}
-	 * @see #supportsClassTemplate
-	 * @see ExtensionContext
-	 */
-	Stream<? extends ClassTemplateInvocationContext> provideClassTemplateInvocationContexts(ExtensionContext context);
+    /**
+     * Provide {@linkplain ClassTemplateInvocationContext invocation contexts}
+     * for the class template represented by the supplied {@code context}.
+     *
+     * <p>This method is only called by the framework if
+     * {@link #supportsClassTemplate} previously returned {@code true} for the
+     * same {@link ExtensionContext}; this method is allowed to return an empty
+     * {@code Stream} but not {@code null}.
+     *
+     * <p>The returned {@code Stream} will be properly closed by calling
+     * {@link Stream#close()}, making it safe to use a resource such as
+     * {@link java.nio.file.Files#lines(java.nio.file.Path) Files.lines()}.
+     *
+     * @param context the extension context for the class template about to be
+     * invoked; never {@code null}
+     * @return a {@code Stream} of {@code ClassTemplateInvocationContext}
+     * instances for the invocation of the class template; never {@code null}
+     * @throws TemplateInvocationValidationException if validation fails while
+     * providing or closing the {@link Stream}
+     * @see #supportsClassTemplate
+     * @see ExtensionContext
+     */
+    Stream<? extends ClassTemplateInvocationContext> provideClassTemplateInvocationContexts(ExtensionContext context);
 
-	/**
-	 * Signal that this provider may provide zero
-	 * {@linkplain ClassTemplateInvocationContext invocation contexts} for
-	 * the class template represented by the supplied {@code context}.
-	 *
-	 * <p>If this method returns {@code false} (which is the default) and the
-	 * provider returns an empty stream from
-	 * {@link #provideClassTemplateInvocationContexts}, this will be considered
-	 * an execution error. Override this method to return {@code true} to ignore
-	 * the absence of invocation contexts for this provider.
-	 *
-	 * @param context the extension context for the class template
-	 * about to be invoked; never {@code null}
-	 * @return {@code true} to allow zero contexts, {@code false} to fail
-	 * execution in case of zero contexts
-	 */
-	default boolean mayReturnZeroClassTemplateInvocationContexts(ExtensionContext context) {
-		return false;
-	}
-
+    /**
+     * Signal that this provider may provide zero
+     * {@linkplain ClassTemplateInvocationContext invocation contexts} for
+     * the class template represented by the supplied {@code context}.
+     *
+     * <p>If this method returns {@code false} (which is the default) and the
+     * provider returns an empty stream from
+     * {@link #provideClassTemplateInvocationContexts}, this will be considered
+     * an execution error. Override this method to return {@code true} to ignore
+     * the absence of invocation contexts for this provider.
+     *
+     * @param context the extension context for the class template
+     * about to be invoked; never {@code null}
+     * @return {@code true} to allow zero contexts, {@code false} to fail
+     * execution in case of zero contexts
+     */
+    default boolean mayReturnZeroClassTemplateInvocationContexts(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

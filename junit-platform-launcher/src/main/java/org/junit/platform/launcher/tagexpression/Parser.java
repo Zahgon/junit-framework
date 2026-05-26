@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import java.util.List;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -19,18 +17,17 @@ import org.jspecify.annotations.Nullable;
  */
 class Parser {
 
-	private final Tokenizer tokenizer = new Tokenizer();
+    private final Tokenizer tokenizer = new Tokenizer();
 
-	ParseResult parse(@Nullable String infixTagExpression) {
-		return constructExpressionFrom(tokensDerivedFrom(infixTagExpression));
-	}
+    ParseResult parse(@Nullable String infixTagExpression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private List<Token> tokensDerivedFrom(@Nullable String infixTagExpression) {
-		return tokenizer.tokenize(infixTagExpression);
-	}
+    private List<Token> tokensDerivedFrom(@Nullable String infixTagExpression) {
+        return tokenizer.tokenize(infixTagExpression);
+    }
 
-	private ParseResult constructExpressionFrom(List<Token> tokens) {
-		return new ShuntingYard(tokens).execute();
-	}
-
+    private ParseResult constructExpressionFrom(List<Token> tokens) {
+        return new ShuntingYard(tokens).execute();
+    }
 }

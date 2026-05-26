@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.annotation.Contract;
 
@@ -25,34 +22,30 @@ import org.junit.platform.commons.annotation.Contract;
  */
 class AssertNotNull {
 
-	private AssertNotNull() {
-		/* no-op */
-	}
+    private AssertNotNull() {
+        /* no-op */
+    }
 
-	@Contract("null -> fail")
-	static void assertNotNull(@Nullable Object actual) {
-		assertNotNull(actual, (String) null);
-	}
+    @Contract("null -> fail")
+    static void assertNotNull(@Nullable Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("null, _ -> fail")
-	static void assertNotNull(@Nullable Object actual, @Nullable String message) {
-		if (actual == null) {
-			failNull(message);
-		}
-	}
+    @Contract("null, _ -> fail")
+    static void assertNotNull(@Nullable Object actual, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("null, _ -> fail")
-	static void assertNotNull(@Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
-		if (actual == null) {
-			failNull(messageSupplier);
-		}
-	}
+    @Contract("null, _ -> fail")
+    static void assertNotNull(@Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failNull(@Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.reason("expected: not <null>") //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
+    private static void failNull(@Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).reason(//
+        "expected: not <null>").trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

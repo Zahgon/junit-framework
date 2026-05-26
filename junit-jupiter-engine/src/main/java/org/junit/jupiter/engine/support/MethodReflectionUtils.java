@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.support;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
@@ -17,11 +16,9 @@ import static org.junit.platform.commons.util.KotlinReflectionUtils.invokeKotlin
 import static org.junit.platform.commons.util.KotlinReflectionUtils.invokeKotlinSuspendingFunction;
 import static org.junit.platform.commons.util.KotlinReflectionUtils.isKotlinSuspendingFunction;
 import static org.junit.platform.commons.util.KotlinReflectionUtils.isKotlinType;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 import java.util.Arrays;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.support.ReflectionSupport;
@@ -30,37 +27,26 @@ import org.junit.platform.commons.util.KotlinReflectionUtils;
 @API(status = INTERNAL, since = "6.0")
 public class MethodReflectionUtils {
 
-	public static Class<?> getReturnType(Method method) {
-		return isKotlinSuspendingFunction(method) //
-				? getKotlinSuspendingFunctionReturnType(method) //
-				: method.getReturnType();
-	}
+    public static Class<?> getReturnType(Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Type getGenericReturnType(Method method) {
-		return isKotlinSuspendingFunction(method) //
-				? getKotlinSuspendingFunctionGenericReturnType(method) //
-				: method.getGenericReturnType();
-	}
+    public static Type getGenericReturnType(Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static @Nullable Object invoke(Method method, @Nullable Object target, @Nullable Object[] arguments) {
-		if (isKotlinSuspendingFunction(method)) {
-			return invokeKotlinSuspendingFunction(method, target, arguments);
-		}
-		if (isKotlinType(method.getDeclaringClass()) && KotlinReflectionUtils.isKotlinReflectPresent()
-				&& hasInlineTypeArgument(arguments)) {
-			return invokeKotlinFunction(method, target, arguments);
-		}
-		return ReflectionSupport.invokeMethod(method, target, arguments);
-	}
+    @Nullable
+    public static Object invoke(Method method, @Nullable Object target, @Nullable Object[] arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static boolean hasInlineTypeArgument(@Nullable Object[] arguments) {
-		if (!KotlinReflectionUtils.isKotlinReflectPresent()) {
-			return false;
-		}
+    private static boolean hasInlineTypeArgument(@Nullable Object[] arguments) {
+        if (!KotlinReflectionUtils.isKotlinReflectPresent()) {
+            return false;
+        }
+        return arguments.length > 0 && Arrays.stream(arguments).anyMatch(KotlinReflectionUtils::isInstanceOfInlineType);
+    }
 
-		return arguments.length > 0 && Arrays.stream(arguments).anyMatch(KotlinReflectionUtils::isInstanceOfInlineType);
-	}
-
-	private MethodReflectionUtils() {
-	}
+    private MethodReflectionUtils() {
+    }
 }

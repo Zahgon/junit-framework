@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import org.junit.jupiter.api.extension.ExecutionCondition;
@@ -20,12 +19,12 @@ import org.junit.jupiter.api.extension.ExecutionCondition;
  */
 class DisabledIfCondition extends MethodBasedCondition<DisabledIf> {
 
-	DisabledIfCondition() {
-		super(DisabledIf.class, DisabledIf::value, DisabledIf::disabledReason);
-	}
+    DisabledIfCondition() {
+        super(DisabledIf.class, DisabledIf::value, DisabledIf::disabledReason);
+    }
 
-	@Override
-	protected boolean isEnabled(boolean methodResult) {
-		return !methodResult;
-	}
+    @Override
+    protected boolean isEnabled(boolean methodResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

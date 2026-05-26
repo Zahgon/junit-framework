@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.provider;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterResolver;
@@ -45,46 +42,33 @@ import org.junit.platform.commons.JUnitException;
 @API(status = STABLE, since = "5.7")
 public interface ArgumentsProvider {
 
-	/**
-	 * Provide a {@link Stream} of {@link Arguments} to be passed to a
-	 * {@code @ParameterizedTest} method.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @return a stream of arguments; never {@code null}
-	 * @deprecated Please implement
-	 * {@link #provideArguments(ParameterDeclarations, ExtensionContext)} instead.
-	 */
-	@Deprecated(since = "5.13")
-	@API(status = DEPRECATED, since = "5.13")
-	default Stream<? extends Arguments> provideArguments(@SuppressWarnings("unused") ExtensionContext context)
-			throws Exception {
-		throw new UnsupportedOperationException(
-			"Please implement provideArguments(ParameterDeclarations, ExtensionContext) instead.");
-	}
+    /**
+     * Provide a {@link Stream} of {@link Arguments} to be passed to a
+     * {@code @ParameterizedTest} method.
+     *
+     * @param context the current extension context; never {@code null}
+     * @return a stream of arguments; never {@code null}
+     * @deprecated Please implement
+     * {@link #provideArguments(ParameterDeclarations, ExtensionContext)} instead.
+     */
+    @Deprecated(since = "5.13")
+    @API(status = DEPRECATED, since = "5.13")
+    default Stream<? extends Arguments> provideArguments(@SuppressWarnings("unused") ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("Please implement provideArguments(ParameterDeclarations, ExtensionContext) instead.");
+    }
 
-	/**
-	 * Provide a {@link Stream} of {@link Arguments} to be passed to a
-	 * {@code @ParameterizedClass} or {@code @ParameterizedTest}.
-	 *
-	 * @param parameters the parameter declarations for the parameterized
-	 * class or test; never {@code null}
-	 * @param context the current extension context; never {@code null}
-	 * @return a stream of arguments; never {@code null}
-	 * @since 5.13
-	 */
-	@API(status = MAINTAINED, since = "6.0.2")
-	default Stream<? extends Arguments> provideArguments(ParameterDeclarations parameters, ExtensionContext context)
-			throws Exception {
-		try {
-			return provideArguments(context);
-		}
-		catch (Exception e) {
-			String message = """
-					ArgumentsProvider does not override the provideArguments(ParameterDeclarations, ExtensionContext) method. \
-					Please report this issue to the maintainers of %s.""".formatted(
-				getClass().getName());
-			throw new JUnitException(message, e);
-		}
-	}
-
+    /**
+     * Provide a {@link Stream} of {@link Arguments} to be passed to a
+     * {@code @ParameterizedClass} or {@code @ParameterizedTest}.
+     *
+     * @param parameters the parameter declarations for the parameterized
+     * class or test; never {@code null}
+     * @param context the current extension context; never {@code null}
+     * @return a stream of arguments; never {@code null}
+     * @since 5.13
+     */
+    @API(status = MAINTAINED, since = "6.0.2")
+    default Stream<? extends Arguments> provideArguments(ParameterDeclarations parameters, ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

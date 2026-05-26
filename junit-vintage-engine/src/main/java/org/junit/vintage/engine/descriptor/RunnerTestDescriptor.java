@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -23,7 +21,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.JUnitException;
@@ -48,199 +45,127 @@ import org.junit.runners.model.RunnerScheduler;
 @API(status = INTERNAL, since = "4.12")
 public class RunnerTestDescriptor extends VintageTestDescriptor {
 
-	private static final Logger logger = LoggerFactory.getLogger(RunnerTestDescriptor.class);
+    private static final Logger logger = LoggerFactory.getLogger(RunnerTestDescriptor.class);
 
-	private final Set<Description> rejectedExclusions = new HashSet<>();
-	private Runner runner;
-	private final boolean ignored;
-	private boolean wasFiltered;
+    private final Set<Description> rejectedExclusions = new HashSet<>();
 
-	private @Nullable List<Filter> filters = new ArrayList<>();
+    private Runner runner;
 
-	public RunnerTestDescriptor(UniqueId uniqueId, Class<?> testClass, Runner runner, boolean ignored) {
-		super(uniqueId, runner.getDescription(), testClass.getSimpleName(), ClassSource.from(testClass));
-		this.runner = runner;
-		this.ignored = ignored;
-	}
+    private final boolean ignored;
 
-	@Override
-	public String getLegacyReportingName() {
-		return getSource().map(source -> ((ClassSource) source).getClassName()) //
-				.orElseThrow(() -> new JUnitException("source should have been present"));
-	}
+    private boolean wasFiltered;
 
-	public Request toRequest() {
-		return new RunnerRequest(this.runner);
-	}
+    @Nullable
+    private List<Filter> filters = new ArrayList<>();
 
-	public Runner getRunner() {
-		return runner;
-	}
+    public RunnerTestDescriptor(UniqueId uniqueId, Class<?> testClass, Runner runner, boolean ignored) {
+        super(uniqueId, runner.getDescription(), testClass.getSimpleName(), ClassSource.from(testClass));
+        this.runner = runner;
+        this.ignored = ignored;
+    }
 
-	@Override
-	protected boolean tryToExcludeFromRunner(Description description) {
-		boolean excluded = tryToFilterRunner(description);
-		if (excluded) {
-			wasFiltered = true;
-		}
-		else {
-			rejectedExclusions.add(description);
-		}
-		return excluded;
-	}
+    @Override
+    public String getLegacyReportingName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private boolean tryToFilterRunner(Description description) {
-		if (runner instanceof Filterable filterable) {
-			ExcludeDescriptionFilter filter = new ExcludeDescriptionFilter(description);
-			try {
-				filterable.filter(filter);
-			}
-			catch (NoTestsRemainException ignore) {
-				// it's safe to ignore this exception because childless TestDescriptors will get pruned
-			}
-			return filter.wasSuccessful();
-		}
-		return false;
-	}
+    public Request toRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected boolean canBeRemovedFromHierarchy() {
-		return true;
-	}
+    public Runner getRunner() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void prune() {
-		if (wasFiltered) {
-			// filtering the runner may render intermediate Descriptions obsolete
-			// (e.g. test classes without any remaining children in a suite)
-			pruneDescriptorsForObsoleteDescriptions(List.of(runner.getDescription()));
-		}
-		if (rejectedExclusions.isEmpty()) {
-			super.prune();
-		}
-		else if (rejectedExclusions.containsAll(getDescription().getChildren())) {
-			// since the Runner was asked to remove all of its direct children,
-			// it's safe to remove it entirely
-			removeFromHierarchy();
-		}
-		else {
-			logIncompleteFiltering();
-		}
-	}
+    @Override
+    protected boolean tryToExcludeFromRunner(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void logIncompleteFiltering() {
-		if (runner instanceof Filterable) {
-			logger.warn(() -> "Runner " + getRunnerToReport().getClass().getName() //
-					+ " (used on class " + getLegacyReportingName() + ") was not able to satisfy all filter requests.");
-		}
-		else {
-			warnAboutUnfilterableRunner();
-		}
-	}
+    private boolean tryToFilterRunner(Description description) {
+        if (runner instanceof Filterable filterable) {
+            ExcludeDescriptionFilter filter = new ExcludeDescriptionFilter(description);
+            try {
+                filterable.filter(filter);
+            } catch (NoTestsRemainException ignore) {
+                // it's safe to ignore this exception because childless TestDescriptors will get pruned
+            }
+            return filter.wasSuccessful();
+        }
+        return false;
+    }
 
-	private void warnAboutUnfilterableRunner() {
-		logger.warn(() -> "Runner " + getRunnerToReport().getClass().getName() //
-				+ " (used on class " + getLegacyReportingName() + ") does not support filtering" //
-				+ " and will therefore be run completely.");
-	}
+    @Override
+    protected boolean canBeRemovedFromHierarchy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Optional<List<Filter>> getFilters() {
-		return Optional.ofNullable(filters);
-	}
+    @Override
+    public void prune() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void clearFilters() {
-		this.filters = null;
-	}
+    private void logIncompleteFiltering() {
+        if (runner instanceof Filterable) {
+            logger.warn(() -> //
+            "Runner " + getRunnerToReport().getClass().getName() + " (used on class " + getLegacyReportingName() + ") was not able to satisfy all filter requests.");
+        } else {
+            warnAboutUnfilterableRunner();
+        }
+    }
 
-	public void applyFilters(Consumer<RunnerTestDescriptor> childrenCreator) {
-		if (filters != null && !filters.isEmpty()) {
-			if (runner instanceof Filterable) {
-				this.runner = toRequest().filterWith(new OrFilter(filters)).getRunner();
-				this.description = runner.getDescription();
-				this.children.clear();
-				childrenCreator.accept(this);
-			}
-			else {
-				warnAboutUnfilterableRunner();
-			}
-		}
-		clearFilters();
-	}
+    private void warnAboutUnfilterableRunner() {
+        logger.warn(() -> //
+        "Runner " + getRunnerToReport().getClass().getName() + " (used on class " + getLegacyReportingName() + //
+        ") does not support filtering" + " and will therefore be run completely.");
+    }
 
-	private Runner getRunnerToReport() {
-		return (runner instanceof RunnerDecorator decorator) ? decorator.getDecoratedRunner() : runner;
-	}
+    public Optional<List<Filter>> getFilters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isIgnored() {
-		return ignored;
-	}
+    public void clearFilters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExecutorService(ExecutorService executorService) {
-		Runner runner = getRunnerToReport();
-		if (runner instanceof ParentRunner<?> parentRunner) {
-			parentRunner.setScheduler(new RunnerScheduler() {
+    public void applyFilters(Consumer<RunnerTestDescriptor> childrenCreator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-				private final List<Future<?>> futures = new CopyOnWriteArrayList<>();
+    private Runner getRunnerToReport() {
+        return (runner instanceof RunnerDecorator decorator) ? decorator.getDecoratedRunner() : runner;
+    }
 
-				@Override
-				public void schedule(Runnable childStatement) {
-					futures.add(executorService.submit(childStatement));
-				}
+    public boolean isIgnored() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-				@Override
-				public void finished() {
-					ThrowableCollector collector = new OpenTest4JAwareThrowableCollector();
-					AtomicBoolean wasInterrupted = new AtomicBoolean(false);
-					for (Future<?> future : futures) {
-						collector.execute(() -> {
-							// We're calling `Future.get()` individually to allow for work stealing
-							// in case `ExecutorService` is a `ForkJoinPool`
-							try {
-								future.get();
-							}
-							catch (ExecutionException e) {
-								throw e.getCause();
-							}
-							catch (InterruptedException e) {
-								wasInterrupted.set(true);
-							}
-						});
-					}
-					collector.assertEmpty();
-					if (wasInterrupted.get()) {
-						logger.warn(() -> "Interrupted while waiting for runner to finish");
-						Thread.currentThread().interrupt();
-					}
-				}
-			});
-		}
-	}
+    public void setExecutorService(ExecutorService executorService) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static class ExcludeDescriptionFilter extends Filter {
+    private static class ExcludeDescriptionFilter extends Filter {
 
-		private final Description description;
-		private boolean successful;
+        private final Description description;
 
-		ExcludeDescriptionFilter(Description description) {
-			this.description = description;
-		}
+        private boolean successful;
 
-		@Override
-		public boolean shouldRun(Description description) {
-			if (this.description.equals(description)) {
-				successful = true;
-				return false;
-			}
-			return true;
-		}
+        ExcludeDescriptionFilter(Description description) {
+            this.description = description;
+        }
 
-		@Override
-		public String describe() {
-			return "exclude " + description;
-		}
+        @Override
+        public boolean shouldRun(Description description) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		boolean wasSuccessful() {
-			return successful;
-		}
-	}
+        @Override
+        public String describe() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        boolean wasSuccessful() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

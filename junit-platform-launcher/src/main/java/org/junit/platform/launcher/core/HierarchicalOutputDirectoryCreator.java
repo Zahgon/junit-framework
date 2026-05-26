@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.io.IOException;
@@ -16,7 +15,6 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.OutputDirectoryCreator;
@@ -31,44 +29,34 @@ import org.junit.platform.engine.UniqueId.Segment;
  */
 class HierarchicalOutputDirectoryCreator implements OutputDirectoryCreator {
 
-	private static final Pattern FORBIDDEN_CHARS = Pattern.compile("[^a-z0-9.,_\\-() ]", Pattern.CASE_INSENSITIVE);
-	private static final String REPLACEMENT = "_";
+    private static final Pattern FORBIDDEN_CHARS = Pattern.compile("[^a-z0-9.,_\\-() ]", Pattern.CASE_INSENSITIVE);
 
-	private final Supplier<Path> rootDirSupplier;
+    private static final String REPLACEMENT = "_";
 
-	private volatile @Nullable Path rootDir;
+    private final Supplier<Path> rootDirSupplier;
 
-	HierarchicalOutputDirectoryCreator(Supplier<Path> rootDirSupplier) {
-		this.rootDirSupplier = rootDirSupplier;
-	}
+    @Nullable
+    private volatile Path rootDir;
 
-	@Override
-	public Path createOutputDirectory(TestDescriptor testDescriptor) throws IOException {
-		Preconditions.notNull(testDescriptor, "testDescriptor must not be null");
+    HierarchicalOutputDirectoryCreator(Supplier<Path> rootDirSupplier) {
+        this.rootDirSupplier = rootDirSupplier;
+    }
 
-		List<Segment> segments = testDescriptor.getUniqueId().getSegments();
-		Path relativePath = segments.stream() //
-				.skip(1) //
-				.map(HierarchicalOutputDirectoryCreator::toSanitizedPath) //
-				.reduce(toSanitizedPath(segments.get(0)), Path::resolve);
-		return Files.createDirectories(getRootDirectory().resolve(relativePath));
-	}
+    @Override
+    public Path createOutputDirectory(TestDescriptor testDescriptor) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public synchronized Path getRootDirectory() {
-		var currentRootDir = rootDir;
-		if (currentRootDir == null) {
-			currentRootDir = rootDirSupplier.get();
-			rootDir = currentRootDir;
-		}
-		return currentRootDir;
-	}
+    @Override
+    public synchronized Path getRootDirectory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Path toSanitizedPath(Segment segment) {
-		return Path.of(sanitizeName(segment.getValue()));
-	}
+    private static Path toSanitizedPath(Segment segment) {
+        return Path.of(sanitizeName(segment.getValue()));
+    }
 
-	private static String sanitizeName(String value) {
-		return FORBIDDEN_CHARS.matcher(value).replaceAll(REPLACEMENT);
-	}
+    private static String sanitizeName(String value) {
+        return FORBIDDEN_CHARS.matcher(value).replaceAll(REPLACEMENT);
+    }
 }

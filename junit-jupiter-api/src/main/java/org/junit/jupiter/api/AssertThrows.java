@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
 import static org.junit.jupiter.api.AssertionUtils.getCanonicalName;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.function.Executable;
 import org.junit.platform.commons.util.UnrecoverableExceptions;
@@ -27,53 +24,45 @@ import org.junit.platform.commons.util.UnrecoverableExceptions;
  */
 class AssertThrows {
 
-	private AssertThrows() {
-		/* no-op */
-	}
+    private AssertThrows() {
+        /* no-op */
+    }
 
-	static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable) {
-		return assertThrows(expectedType, executable, (Object) null);
-	}
+    static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable,
-			@Nullable String message) {
-		return assertThrows(expectedType, executable, (Object) message);
-	}
+    static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable,
-			Supplier<@Nullable String> messageSupplier) {
+    static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return assertThrows(expectedType, executable, (Object) messageSupplier);
-	}
-
-	@SuppressWarnings("unchecked")
-	private static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable,
-			@Nullable Object messageOrSupplier) {
-
-		try {
-			executable.execute();
-		}
-		catch (Throwable actualException) {
-			if (expectedType.isInstance(actualException)) {
-				return (T) actualException;
-			}
-			else {
-				UnrecoverableExceptions.rethrowIfUnrecoverable(actualException);
-				throw assertionFailure() //
-						.message(messageOrSupplier) //
-						.expected(expectedType) //
-						.actual(actualException.getClass()) //
-						.reason("Unexpected exception type thrown") //
-						.cause(actualException) //
-						.trimStacktrace(Assertions.class) //
-						.build();
-			}
-		}
-		throw assertionFailure() //
-				.message(messageOrSupplier) //
-				.reason("Expected %s to be thrown, but nothing was thrown.".formatted(getCanonicalName(expectedType))) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
-
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> T assertThrows(Class<T> expectedType, Executable executable, @Nullable Object messageOrSupplier) {
+        try {
+            executable.execute();
+        } catch (Throwable actualException) {
+            if (expectedType.isInstance(actualException)) {
+                return (T) actualException;
+            } else {
+                UnrecoverableExceptions.rethrowIfUnrecoverable(actualException);
+                throw //
+                assertionFailure().message(//
+                messageOrSupplier).expected(//
+                expectedType).actual(//
+                actualException.getClass()).reason(//
+                "Unexpected exception type thrown").cause(//
+                actualException).trimStacktrace(//
+                Assertions.class).build();
+            }
+        }
+        throw //
+        assertionFailure().message(//
+        messageOrSupplier).reason(//
+        "Expected %s to be thrown, but nothing was thrown.".formatted(getCanonicalName(expectedType))).trimStacktrace(//
+        Assertions.class).build();
+    }
 }

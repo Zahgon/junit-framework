@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 /**
@@ -17,39 +16,38 @@ package org.junit.jupiter.params;
  */
 final class QuoteUtils {
 
-	private QuoteUtils() {
-		/* no-op */
-	}
+    private QuoteUtils() {
+        /* no-op */
+    }
 
-	public static String quote(CharSequence text) {
-		if (text.isEmpty()) {
-			return "\"\"";
-		}
-		StringBuilder builder = new StringBuilder();
-		builder.append('"');
-		for (int i = 0; i < text.length(); i++) {
-			builder.append(escape(text.charAt(i), true));
-		}
-		builder.append('"');
-		return builder.toString();
-	}
+    public static String quote(CharSequence text) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static String quote(char ch) {
-		return '\'' + escape(ch, false) + '\'';
-	}
+    public static String quote(char ch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static String escape(char ch, boolean withinString) {
-		return switch (ch) {
-			case '"' -> withinString ? "\\\"" : "\"";
-			case '\'' -> withinString ? "'" : "\\'";
-			case '\\' -> "\\\\";
-			case '\b' -> "\\b";
-			case '\f' -> "\\f";
-			case '\t' -> "\\t";
-			case '\r' -> "\\r";
-			case '\n' -> "\\n";
-			default -> String.valueOf(ch);
-		};
-	}
-
+    private static String escape(char ch, boolean withinString) {
+        return switch(ch) {
+            case '"' ->
+                withinString ? "\\\"" : "\"";
+            case '\'' ->
+                withinString ? "'" : "\\'";
+            case '\\' ->
+                "\\\\";
+            case '\b' ->
+                "\\b";
+            case '\f' ->
+                "\\f";
+            case '\t' ->
+                "\\t";
+            case '\r' ->
+                "\\r";
+            case '\n' ->
+                "\\n";
+            default ->
+                String.valueOf(ch);
+        };
+    }
 }

@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import static java.util.stream.Collectors.toSet;
-
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.Optional;
 import java.util.Set;
-
 import org.junit.platform.engine.TestDescriptor;
 import org.junit.platform.engine.UniqueId;
 import org.junit.runner.Description;
@@ -30,62 +27,53 @@ import org.junit.vintage.engine.descriptor.VintageTestDescriptor;
  */
 class UniqueIdFilter extends Filter {
 
-	private final RunnerTestDescriptor runnerTestDescriptor;
-	private final UniqueId uniqueId;
+    private final RunnerTestDescriptor runnerTestDescriptor;
 
-	@SuppressWarnings({ "NullAway.Init", "NotNullFieldNotInitialized" })
-	private Deque<Description> path;
+    private final UniqueId uniqueId;
 
-	@SuppressWarnings({ "NullAway.Init", "NotNullFieldNotInitialized" })
-	private Set<Description> descendants;
+    @SuppressWarnings({ "NullAway.Init", "NotNullFieldNotInitialized" })
+    private Deque<Description> path;
 
-	UniqueIdFilter(RunnerTestDescriptor runnerTestDescriptor, UniqueId uniqueId) {
-		this.runnerTestDescriptor = runnerTestDescriptor;
-		this.uniqueId = uniqueId;
-	}
+    @SuppressWarnings({ "NullAway.Init", "NotNullFieldNotInitialized" })
+    private Set<Description> descendants;
 
-	@SuppressWarnings("ConstantValue")
-	private void ensureInitialized() {
-		if (descendants == null) {
-			Optional<? extends TestDescriptor> identifiedTestDescriptor = runnerTestDescriptor.findByUniqueId(uniqueId);
-			descendants = determineDescendants(identifiedTestDescriptor);
-			path = determinePath(runnerTestDescriptor, identifiedTestDescriptor);
-		}
-	}
+    UniqueIdFilter(RunnerTestDescriptor runnerTestDescriptor, UniqueId uniqueId) {
+        this.runnerTestDescriptor = runnerTestDescriptor;
+        this.uniqueId = uniqueId;
+    }
 
-	private Deque<Description> determinePath(RunnerTestDescriptor runnerTestDescriptor,
-			Optional<? extends TestDescriptor> identifiedTestDescriptor) {
-		Deque<Description> path = new ArrayDeque<>();
-		Optional<? extends TestDescriptor> current = identifiedTestDescriptor;
-		while (current.isPresent() && !current.get().equals(runnerTestDescriptor)) {
-			path.addFirst(((VintageTestDescriptor) current.get()).getDescription());
-			current = current.get().getParent();
-		}
-		return path;
-	}
+    @SuppressWarnings("ConstantValue")
+    private void ensureInitialized() {
+        if (descendants == null) {
+            Optional<? extends TestDescriptor> identifiedTestDescriptor = runnerTestDescriptor.findByUniqueId(uniqueId);
+            descendants = determineDescendants(identifiedTestDescriptor);
+            path = determinePath(runnerTestDescriptor, identifiedTestDescriptor);
+        }
+    }
 
-	private Set<Description> determineDescendants(Optional<? extends TestDescriptor> identifiedTestDescriptor) {
-		// @formatter:off
-		return identifiedTestDescriptor.map(
-				testDescriptor -> testDescriptor
-						.getDescendants()
-						.stream()
-						.map(VintageTestDescriptor.class::cast)
-						.map(VintageTestDescriptor::getDescription)
-						.collect(toSet()))
-				.orElseGet(Collections::emptySet);
-		// @formatter:on
-	}
+    private Deque<Description> determinePath(RunnerTestDescriptor runnerTestDescriptor, Optional<? extends TestDescriptor> identifiedTestDescriptor) {
+        Deque<Description> path = new ArrayDeque<>();
+        Optional<? extends TestDescriptor> current = identifiedTestDescriptor;
+        while (current.isPresent() && !current.get().equals(runnerTestDescriptor)) {
+            path.addFirst(((VintageTestDescriptor) current.get()).getDescription());
+            current = current.get().getParent();
+        }
+        return path;
+    }
 
-	@Override
-	public boolean shouldRun(Description description) {
-		ensureInitialized();
-		return path.contains(description) || descendants.contains(description);
-	}
+    private Set<Description> determineDescendants(Optional<? extends TestDescriptor> identifiedTestDescriptor) {
+        // @formatter:off
+        return identifiedTestDescriptor.map(testDescriptor -> testDescriptor.getDescendants().stream().map(VintageTestDescriptor.class::cast).map(VintageTestDescriptor::getDescription).collect(toSet())).orElseGet(Collections::emptySet);
+        // @formatter:on
+    }
 
-	@Override
-	public String describe() {
-		return "Unique ID " + uniqueId;
-	}
+    @Override
+    public boolean shouldRun(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String describe() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

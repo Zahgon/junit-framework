@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,33 +21,27 @@ import org.jspecify.annotations.Nullable;
  */
 class AssertNotSame {
 
-	private AssertNotSame() {
-		/* no-op */
-	}
+    private AssertNotSame() {
+        /* no-op */
+    }
 
-	static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual) {
-		assertNotSame(unexpected, actual, (String) null);
-	}
+    static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual, @Nullable String message) {
-		if (unexpected == actual) {
-			failSame(actual, message);
-		}
-	}
+    static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual,
-			Supplier<@Nullable String> messageSupplier) {
-		if (unexpected == actual) {
-			failSame(actual, messageSupplier);
-		}
-	}
+    static void assertNotSame(@Nullable Object unexpected, @Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failSame(@Nullable Object actual, @Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.reason("expected: not same but was: <" + actual + ">") //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
-
+    private static void failSame(@Nullable Object actual, @Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).reason(//
+        "expected: not same but was: <" + actual + ">").trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import org.apiguardian.api.API;
 
 /**
@@ -30,38 +28,39 @@ import org.apiguardian.api.API;
 @API(status = STABLE, since = "1.10")
 public interface EngineDiscoveryListener {
 
-	/**
-	 * No-op implementation of {@code EngineDiscoveryListener}
-	 */
-	EngineDiscoveryListener NOOP = new EngineDiscoveryListener() {
-	};
+    /**
+     * No-op implementation of {@code EngineDiscoveryListener}
+     */
+    EngineDiscoveryListener NOOP = new EngineDiscoveryListener() {
+    };
 
-	/**
-	 * Must be called after a discovery selector has been processed by a test
-	 * engine.
-	 *
-	 * <p>Exceptions thrown by implementations of this method will cause test
-	 * discovery of the current engine to be aborted.
-	 *
-	 * @param engineId the unique ID of the engine descriptor
-	 * @param selector the processed selector
-	 * @param result the resolution result of the supplied engine and selector
-	 * @see SelectorResolutionResult
-	 */
-	default void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
-	}
+    /**
+     * Must be called after a discovery selector has been processed by a test
+     * engine.
+     *
+     * <p>Exceptions thrown by implementations of this method will cause test
+     * discovery of the current engine to be aborted.
+     *
+     * @param engineId the unique ID of the engine descriptor
+     * @param selector the processed selector
+     * @param result the resolution result of the supplied engine and selector
+     * @see SelectorResolutionResult
+     */
+    default void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Called when the engine with the supplied {@code engineId} encountered an
-	 * issue during test discovery.
-	 *
-	 * @param engineId the unique ID of the engine descriptor
-	 * @param issue the encountered issue
-	 * @since 1.13
-	 * @see DiscoveryIssue
-	 */
-	@API(status = EXPERIMENTAL, since = "6.0")
-	default void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
-	}
-
+    /**
+     * Called when the engine with the supplied {@code engineId} encountered an
+     * issue during test discovery.
+     *
+     * @param engineId the unique ID of the engine descriptor
+     * @param issue the encountered issue
+     * @since 1.13
+     * @see DiscoveryIssue
+     */
+    @API(status = EXPERIMENTAL, since = "6.0")
+    default void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

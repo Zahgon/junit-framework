@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.converter;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -30,34 +28,33 @@ import org.junit.jupiter.params.support.FieldContext;
 @API(status = STABLE, since = "5.7")
 public abstract class SimpleArgumentConverter implements ArgumentConverter {
 
-	public SimpleArgumentConverter() {
-	}
+    public SimpleArgumentConverter() {
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, ParameterContext context)
-			throws ArgumentConversionException {
-		return convert(source, context.getParameter().getType());
-	}
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, ParameterContext context) throws ArgumentConversionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, FieldContext context)
-			throws ArgumentConversionException {
-		return convert(source, context.getField().getType());
-	}
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, FieldContext context) throws ArgumentConversionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Convert the supplied {@code source} object into the supplied
-	 * {@code targetType}.
-	 *
-	 * @param source the source object to convert; may be {@code null}
-	 * @param targetType the target type the source object should be converted
-	 * into; never {@code null}
-	 * @return the converted object; may be {@code null} but only if the target
-	 * type is a reference type
-	 * @throws ArgumentConversionException in case an error occurs during the
-	 * conversion
-	 */
-	protected abstract @Nullable Object convert(@Nullable Object source, Class<?> targetType)
-			throws ArgumentConversionException;
-
+    /**
+     * Convert the supplied {@code source} object into the supplied
+     * {@code targetType}.
+     *
+     * @param source the source object to convert; may be {@code null}
+     * @param targetType the target type the source object should be converted
+     * into; never {@code null}
+     * @return the converted object; may be {@code null} but only if the target
+     * type is a reference type
+     * @throws ArgumentConversionException in case an error occurs during the
+     * conversion
+     */
+    @Nullable
+    protected abstract Object convert(@Nullable Object source, Class<?> targetType) throws ArgumentConversionException;
 }

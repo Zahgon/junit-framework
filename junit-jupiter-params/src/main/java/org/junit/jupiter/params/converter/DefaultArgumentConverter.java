@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.converter;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.platform.commons.util.ClassLoaderUtils.getClassLoader;
-
 import java.io.File;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -21,7 +19,6 @@ import java.net.URL;
 import java.util.Currency;
 import java.util.Locale;
 import java.util.UUID;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -51,56 +48,30 @@ import org.junit.platform.commons.util.ReflectionUtils;
 @API(status = INTERNAL, since = "5.0")
 public class DefaultArgumentConverter implements ArgumentConverter {
 
-	public static final DefaultArgumentConverter INSTANCE = new DefaultArgumentConverter();
+    public static final DefaultArgumentConverter INSTANCE = new DefaultArgumentConverter();
 
-	private DefaultArgumentConverter() {
-	}
+    private DefaultArgumentConverter() {
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, ParameterContext context) {
-		Class<?> targetType = context.getParameter().getType();
-		ClassLoader classLoader = getClassLoader(context.getDeclaringExecutable().getDeclaringClass());
-		return convert(source, targetType, classLoader);
-	}
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, ParameterContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, FieldContext context)
-			throws ArgumentConversionException {
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, FieldContext context) throws ArgumentConversionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Class<?> targetType = context.getField().getType();
-		ClassLoader classLoader = getClassLoader(context.getField().getDeclaringClass());
-		return convert(source, targetType, classLoader);
-	}
+    @Nullable
+    public final Object convert(@Nullable Object source, Class<?> targetType, ClassLoader classLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public final @Nullable Object convert(@Nullable Object source, Class<?> targetType, ClassLoader classLoader) {
-		if (source == null) {
-			if (targetType.isPrimitive()) {
-				throw new ArgumentConversionException(
-					"Cannot convert null to primitive value of type " + targetType.getTypeName());
-			}
-			return null;
-		}
-
-		if (ReflectionUtils.isAssignableTo(source, targetType)) {
-			return source;
-		}
-
-		if (source instanceof String string) {
-			try {
-				return convert(string, targetType, classLoader);
-			}
-			catch (ConversionException ex) {
-				throw new ArgumentConversionException(ex.getMessage(), ex);
-			}
-		}
-
-		throw new ArgumentConversionException("No built-in converter for source type %s and target type %s".formatted(
-			source.getClass().getTypeName(), targetType.getTypeName()));
-	}
-
-	@Nullable
-	Object convert(@Nullable String source, Class<?> targetType, ClassLoader classLoader) {
-		return ConversionSupport.convert(source, targetType, classLoader);
-	}
-
+    @Nullable
+    Object convert(@Nullable String source, Class<?> targetType, ClassLoader classLoader) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

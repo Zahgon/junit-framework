@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.extension;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 
 /**
@@ -58,62 +55,61 @@ import org.apiguardian.api.API;
 @API(status = STABLE, since = "5.0")
 public interface TestTemplateInvocationContextProvider extends Extension {
 
-	/**
-	 * Determine if this provider supports providing invocation contexts for the
-	 * test template method represented by the supplied {@code context}.
-	 *
-	 * @param context the extension context for the test template method about
-	 * to be invoked; never {@code null}
-	 * @return {@code true} if this provider can provide invocation contexts
-	 * @see #provideTestTemplateInvocationContexts
-	 * @see ExtensionContext
-	 */
-	boolean supportsTestTemplate(ExtensionContext context);
+    /**
+     * Determine if this provider supports providing invocation contexts for the
+     * test template method represented by the supplied {@code context}.
+     *
+     * @param context the extension context for the test template method about
+     * to be invoked; never {@code null}
+     * @return {@code true} if this provider can provide invocation contexts
+     * @see #provideTestTemplateInvocationContexts
+     * @see ExtensionContext
+     */
+    boolean supportsTestTemplate(ExtensionContext context);
 
-	/**
-	 * Provide {@linkplain TestTemplateInvocationContext invocation contexts}
-	 * for the test template method represented by the supplied {@code context}.
-	 *
-	 * <p>This method is only called by the framework if {@link #supportsTestTemplate}
-	 * previously returned {@code true} for the same {@link ExtensionContext};
-	 * this method is allowed to return an empty {@code Stream} but not {@code null}.
-	 *
-	 * <p>The returned {@code Stream} will be properly closed by calling
-	 * {@link Stream#close()}, making it safe to use a resource such as
-	 * {@link java.nio.file.Files#lines(java.nio.file.Path) Files.lines()}.
-	 *
-	 * @param context the extension context for the test template method about
-	 * to be invoked; never {@code null}
-	 * @return a {@code Stream} of {@code TestTemplateInvocationContext}
-	 * instances for the invocation of the test template method; never {@code null}
-	 * @throws TemplateInvocationValidationException if validation fails while
-	 * providing or closing the {@link Stream}
-	 * @see #supportsTestTemplate
-	 * @see ExtensionContext
-	 */
-	Stream<? extends TestTemplateInvocationContext> provideTestTemplateInvocationContexts(ExtensionContext context);
+    /**
+     * Provide {@linkplain TestTemplateInvocationContext invocation contexts}
+     * for the test template method represented by the supplied {@code context}.
+     *
+     * <p>This method is only called by the framework if {@link #supportsTestTemplate}
+     * previously returned {@code true} for the same {@link ExtensionContext};
+     * this method is allowed to return an empty {@code Stream} but not {@code null}.
+     *
+     * <p>The returned {@code Stream} will be properly closed by calling
+     * {@link Stream#close()}, making it safe to use a resource such as
+     * {@link java.nio.file.Files#lines(java.nio.file.Path) Files.lines()}.
+     *
+     * @param context the extension context for the test template method about
+     * to be invoked; never {@code null}
+     * @return a {@code Stream} of {@code TestTemplateInvocationContext}
+     * instances for the invocation of the test template method; never {@code null}
+     * @throws TemplateInvocationValidationException if validation fails while
+     * providing or closing the {@link Stream}
+     * @see #supportsTestTemplate
+     * @see ExtensionContext
+     */
+    Stream<? extends TestTemplateInvocationContext> provideTestTemplateInvocationContexts(ExtensionContext context);
 
-	/**
-	 * Signal that this provider may provide zero
-	 * {@linkplain TestTemplateInvocationContext invocation contexts} for the test
-	 * template method represented by the supplied {@code context}.
-	 *
-	 * <p>If this method returns {@code false} (which is the default) and the
-	 * provider returns an empty stream from
-	 * {@link #provideTestTemplateInvocationContexts}, this will be considered
-	 * an execution error. Override this method to return {@code true} to ignore
-	 * the absence of invocation contexts for this provider.
-	 *
-	 * @param context the extension context for the test template method about
-	 * to be invoked; never {@code null}
-	 * @return {@code true} to allow zero contexts, {@code false} to fail
-	 * execution in case of zero contexts
-	 *
-	 * @since 5.12
-	 */
-	@API(status = MAINTAINED, since = "5.13.3")
-	default boolean mayReturnZeroTestTemplateInvocationContexts(ExtensionContext context) {
-		return false;
-	}
-
+    /**
+     * Signal that this provider may provide zero
+     * {@linkplain TestTemplateInvocationContext invocation contexts} for the test
+     * template method represented by the supplied {@code context}.
+     *
+     * <p>If this method returns {@code false} (which is the default) and the
+     * provider returns an empty stream from
+     * {@link #provideTestTemplateInvocationContexts}, this will be considered
+     * an execution error. Override this method to return {@code true} to ignore
+     * the absence of invocation contexts for this provider.
+     *
+     * @param context the extension context for the test template method about
+     * to be invoked; never {@code null}
+     * @return {@code true} to allow zero contexts, {@code false} to fail
+     * execution in case of zero contexts
+     *
+     * @since 5.12
+     */
+    @API(status = MAINTAINED, since = "5.13.3")
+    default boolean mayReturnZeroTestTemplateInvocationContexts(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

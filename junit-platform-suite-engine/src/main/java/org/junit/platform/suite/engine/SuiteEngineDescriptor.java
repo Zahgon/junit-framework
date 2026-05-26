@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.suite.engine;
 
 import org.junit.platform.engine.UniqueId;
@@ -18,15 +17,14 @@ import org.junit.platform.engine.support.descriptor.EngineDescriptor;
  */
 final class SuiteEngineDescriptor extends EngineDescriptor {
 
-	static final String ENGINE_ID = "junit-platform-suite";
+    static final String ENGINE_ID = "junit-platform-suite";
 
-	SuiteEngineDescriptor(UniqueId uniqueId) {
-		super(uniqueId, "JUnit Platform Suite");
-	}
+    SuiteEngineDescriptor(UniqueId uniqueId) {
+        super(uniqueId, "JUnit Platform Suite");
+    }
 
-	@Override
-	public Type getType() {
-		return Type.CONTAINER;
-	}
-
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

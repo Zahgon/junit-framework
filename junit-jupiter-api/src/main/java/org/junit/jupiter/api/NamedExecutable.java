@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.util.Iterator;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.function.Executable;
 
@@ -35,13 +32,14 @@ import org.junit.jupiter.api.function.Executable;
 @FunctionalInterface
 @API(status = MAINTAINED, since = "5.13.3")
 public interface NamedExecutable extends Named<Executable>, Executable {
-	@Override
-	default String getName() {
-		return toString();
-	}
 
-	@Override
-	default Executable getPayload() {
-		return this;
-	}
+    @Override
+    default String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    default Executable getPayload() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

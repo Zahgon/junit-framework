@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.nio.file.Path;
 import java.util.Locale;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.console.output.Theme;
@@ -25,80 +22,89 @@ import org.junit.platform.console.output.Theme;
 @API(status = INTERNAL, since = "1.10")
 public class TestConsoleOutputOptions {
 
-	static final String DEFAULT_DETAILS_NAME = "tree";
-	public static final Details DEFAULT_DETAILS = Details.valueOf(DEFAULT_DETAILS_NAME.toUpperCase(Locale.ROOT));
-	static final Theme DEFAULT_THEME = Theme.valueOf(ConsoleUtils.charset());
+    static final String DEFAULT_DETAILS_NAME = "tree";
 
-	private boolean ansiColorOutputDisabled;
+    public static final Details DEFAULT_DETAILS = Details.valueOf(DEFAULT_DETAILS_NAME.toUpperCase(Locale.ROOT));
 
-	private @Nullable Path colorPalettePath;
+    static final Theme DEFAULT_THEME = Theme.valueOf(ConsoleUtils.charset());
 
-	private boolean isSingleColorPalette;
-	private Details details = DEFAULT_DETAILS;
-	private Theme theme = DEFAULT_THEME;
+    private boolean ansiColorOutputDisabled;
 
-	private @Nullable Path stdoutPath;
+    @Nullable
+    private Path colorPalettePath;
 
-	private @Nullable Path stderrPath;
+    private boolean isSingleColorPalette;
 
-	public boolean isAnsiColorOutputDisabled() {
-		return this.ansiColorOutputDisabled;
-	}
+    private Details details = DEFAULT_DETAILS;
 
-	public void setAnsiColorOutputDisabled(boolean ansiColorOutputDisabled) {
-		this.ansiColorOutputDisabled = ansiColorOutputDisabled;
-	}
+    private Theme theme = DEFAULT_THEME;
 
-	public @Nullable Path getColorPalettePath() {
-		return colorPalettePath;
-	}
+    @Nullable
+    private Path stdoutPath;
 
-	public void setColorPalettePath(@Nullable Path colorPalettePath) {
-		this.colorPalettePath = colorPalettePath;
-	}
+    @Nullable
+    private Path stderrPath;
 
-	public boolean isSingleColorPalette() {
-		return isSingleColorPalette;
-	}
+    public boolean isAnsiColorOutputDisabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSingleColorPalette(boolean singleColorPalette) {
-		this.isSingleColorPalette = singleColorPalette;
-	}
+    public void setAnsiColorOutputDisabled(boolean ansiColorOutputDisabled) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Details getDetails() {
-		return this.details;
-	}
+    @Nullable
+    public Path getColorPalettePath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setDetails(Details details) {
-		this.details = details;
-	}
+    public void setColorPalettePath(@Nullable Path colorPalettePath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Theme getTheme() {
-		return this.theme;
-	}
+    public boolean isSingleColorPalette() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setTheme(Theme theme) {
-		this.theme = theme;
-	}
+    public void setSingleColorPalette(boolean singleColorPalette) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@API(status = INTERNAL, since = "1.13")
-	public @Nullable Path getStdoutPath() {
-		return this.stdoutPath;
-	}
+    public Details getDetails() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@API(status = INTERNAL, since = "1.13")
-	public void setStdoutPath(@Nullable Path stdoutPath) {
-		this.stdoutPath = stdoutPath;
-	}
+    public void setDetails(Details details) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@API(status = INTERNAL, since = "1.13")
-	public @Nullable Path getStderrPath() {
-		return this.stderrPath;
-	}
+    public Theme getTheme() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@API(status = INTERNAL, since = "1.13")
-	public void setStderrPath(@Nullable Path stderrPath) {
-		this.stderrPath = stderrPath;
-	}
+    public void setTheme(Theme theme) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @API(status = INTERNAL, since = "1.13")
+    @Nullable
+    public Path getStdoutPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @API(status = INTERNAL, since = "1.13")
+    public void setStdoutPath(@Nullable Path stdoutPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @API(status = INTERNAL, since = "1.13")
+    @Nullable
+    public Path getStderrPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @API(status = INTERNAL, since = "1.13")
+    public void setStderrPath(@Nullable Path stderrPath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.CancellationToken;
 import org.junit.platform.launcher.LauncherDiscoveryRequest;
@@ -26,37 +24,40 @@ import org.junit.platform.launcher.TestPlan;
  */
 final class DefaultLauncherExecutionRequest implements LauncherExecutionRequest {
 
-	private final @Nullable LauncherDiscoveryRequest discoveryRequest;
-	private final @Nullable TestPlan testPlan;
-	private final List<? extends TestExecutionListener> executionListeners;
-	private final CancellationToken cancellationToken;
+    @Nullable
+    private final LauncherDiscoveryRequest discoveryRequest;
 
-	DefaultLauncherExecutionRequest(@Nullable LauncherDiscoveryRequest discoveryRequest, @Nullable TestPlan testPlan,
-			Collection<? extends TestExecutionListener> executionListeners, CancellationToken cancellationToken) {
-		this.discoveryRequest = discoveryRequest;
-		this.testPlan = testPlan;
-		this.executionListeners = List.copyOf(executionListeners);
-		this.cancellationToken = cancellationToken;
-	}
+    @Nullable
+    private final TestPlan testPlan;
 
-	@Override
-	public Optional<LauncherDiscoveryRequest> getDiscoveryRequest() {
-		return Optional.ofNullable(discoveryRequest);
-	}
+    private final List<? extends TestExecutionListener> executionListeners;
 
-	@Override
-	public Optional<TestPlan> getTestPlan() {
-		return Optional.ofNullable(testPlan);
-	}
+    private final CancellationToken cancellationToken;
 
-	@Override
-	public Collection<? extends TestExecutionListener> getAdditionalTestExecutionListeners() {
-		return executionListeners;
-	}
+    DefaultLauncherExecutionRequest(@Nullable LauncherDiscoveryRequest discoveryRequest, @Nullable TestPlan testPlan, Collection<? extends TestExecutionListener> executionListeners, CancellationToken cancellationToken) {
+        this.discoveryRequest = discoveryRequest;
+        this.testPlan = testPlan;
+        this.executionListeners = List.copyOf(executionListeners);
+        this.cancellationToken = cancellationToken;
+    }
 
-	@Override
-	public CancellationToken getCancellationToken() {
-		return cancellationToken;
-	}
+    @Override
+    public Optional<LauncherDiscoveryRequest> getDiscoveryRequest() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Optional<TestPlan> getTestPlan() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<? extends TestExecutionListener> getAdditionalTestExecutionListeners() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public CancellationToken getCancellationToken() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

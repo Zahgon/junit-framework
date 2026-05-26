@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import org.junit.platform.commons.util.Preconditions;
@@ -26,24 +25,24 @@ import org.junit.vintage.engine.descriptor.RunnerDecorator;
  */
 class IgnoringRunnerDecorator extends Runner implements RunnerDecorator {
 
-	protected final Runner runner;
+    protected final Runner runner;
 
-	IgnoringRunnerDecorator(Runner runner) {
-		this.runner = Preconditions.notNull(runner, "Runner must not be null");
-	}
+    IgnoringRunnerDecorator(Runner runner) {
+        this.runner = Preconditions.notNull(runner, "Runner must not be null");
+    }
 
-	@Override
-	public Description getDescription() {
-		return runner.getDescription();
-	}
+    @Override
+    public Description getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void run(RunNotifier notifier) {
-		notifier.fireTestIgnored(getDescription());
-	}
+    @Override
+    public void run(RunNotifier notifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Runner getDecoratedRunner() {
-		return runner;
-	}
+    @Override
+    public Runner getDecoratedRunner() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

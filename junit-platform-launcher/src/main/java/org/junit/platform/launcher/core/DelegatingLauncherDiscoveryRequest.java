@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.util.List;
-
 import org.junit.platform.engine.ConfigurationParameters;
 import org.junit.platform.engine.DiscoveryFilter;
 import org.junit.platform.engine.DiscoverySelector;
@@ -26,50 +24,50 @@ import org.junit.platform.launcher.PostDiscoveryFilter;
  */
 class DelegatingLauncherDiscoveryRequest implements LauncherDiscoveryRequest {
 
-	private final LauncherDiscoveryRequest request;
+    private final LauncherDiscoveryRequest request;
 
-	DelegatingLauncherDiscoveryRequest(LauncherDiscoveryRequest request) {
-		this.request = request;
-	}
+    DelegatingLauncherDiscoveryRequest(LauncherDiscoveryRequest request) {
+        this.request = request;
+    }
 
-	@Override
-	public List<EngineFilter> getEngineFilters() {
-		return this.request.getEngineFilters();
-	}
+    @Override
+    public List<EngineFilter> getEngineFilters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<PostDiscoveryFilter> getPostDiscoveryFilters() {
-		return this.request.getPostDiscoveryFilters();
-	}
+    @Override
+    public List<PostDiscoveryFilter> getPostDiscoveryFilters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public LauncherDiscoveryListener getDiscoveryListener() {
-		return this.request.getDiscoveryListener();
-	}
+    @Override
+    public LauncherDiscoveryListener getDiscoveryListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public <T extends DiscoverySelector> List<T> getSelectorsByType(Class<T> selectorType) {
-		return this.request.getSelectorsByType(selectorType);
-	}
+    @Override
+    public <T extends DiscoverySelector> List<T> getSelectorsByType(Class<T> selectorType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public <T extends DiscoveryFilter<?>> List<T> getFiltersByType(Class<T> filterType) {
-		return this.request.getFiltersByType(filterType);
-	}
+    @Override
+    public <T extends DiscoveryFilter<?>> List<T> getFiltersByType(Class<T> filterType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ConfigurationParameters getConfigurationParameters() {
-		return this.request.getConfigurationParameters();
-	}
+    @Override
+    public ConfigurationParameters getConfigurationParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("removal")
-	@Override
-	public org.junit.platform.engine.reporting.OutputDirectoryProvider getOutputDirectoryProvider() {
-		return this.request.getOutputDirectoryProvider();
-	}
+    @SuppressWarnings("removal")
+    @Override
+    public org.junit.platform.engine.reporting.OutputDirectoryProvider getOutputDirectoryProvider() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public OutputDirectoryCreator getOutputDirectoryCreator() {
-		return this.request.getOutputDirectoryCreator();
-	}
+    @Override
+    public OutputDirectoryCreator getOutputDirectoryCreator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import static org.junit.platform.commons.support.AnnotationSupport.findRepeatableAnnotations;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Repeatable;
 import java.lang.reflect.AnnotatedElement;
 import java.util.Optional;
-
 import org.junit.jupiter.api.extension.ConditionEvaluationResult;
 import org.junit.jupiter.api.extension.ExecutionCondition;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -32,40 +29,24 @@ import org.junit.platform.commons.logging.LoggerFactory;
  */
 abstract class AbstractRepeatableAnnotationCondition<A extends Annotation> implements ExecutionCondition {
 
-	private final Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
-	private final Class<A> annotationType;
+    private final Class<A> annotationType;
 
-	AbstractRepeatableAnnotationCondition(Class<A> annotationType) {
-		this.annotationType = annotationType;
-	}
+    AbstractRepeatableAnnotationCondition(Class<A> annotationType) {
+        this.annotationType = annotationType;
+    }
 
-	@Override
-	public final ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
-		Optional<AnnotatedElement> optionalElement = context.getElement();
-		if (optionalElement.isPresent()) {
-			AnnotatedElement annotatedElement = optionalElement.get();
-			// @formatter:off
-			return findRepeatableAnnotations(annotatedElement, this.annotationType).stream()
-					.map(annotation -> {
-						ConditionEvaluationResult result = evaluate(annotation);
-						logResult(annotation, annotatedElement, result);
-						return result;
-					})
-					.filter(ConditionEvaluationResult::isDisabled)
-					.findFirst()
-					.orElse(getNoDisabledConditionsEncounteredResult());
-			// @formatter:on
-		}
-		return getNoDisabledConditionsEncounteredResult();
-	}
+    @Override
+    public final ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract ConditionEvaluationResult evaluate(A annotation);
+    protected abstract ConditionEvaluationResult evaluate(A annotation);
 
-	protected abstract ConditionEvaluationResult getNoDisabledConditionsEncounteredResult();
+    protected abstract ConditionEvaluationResult getNoDisabledConditionsEncounteredResult();
 
-	private void logResult(A annotation, AnnotatedElement annotatedElement, ConditionEvaluationResult result) {
-		logger.trace(() -> "Evaluation of %s on [%s] resulted in: %s".formatted(annotation, annotatedElement, result));
-	}
-
+    private void logResult(A annotation, AnnotatedElement annotatedElement, ConditionEvaluationResult result) {
+        logger.trace(() -> "Evaluation of %s on [%s] resulted in: %s".formatted(annotation, annotatedElement, result));
+    }
 }

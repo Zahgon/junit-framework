@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import static java.util.concurrent.CompletableFuture.completedFuture;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.List;
 import java.util.concurrent.Future;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -28,23 +25,21 @@ import org.jspecify.annotations.Nullable;
 @API(status = STABLE, since = "1.10")
 public class SameThreadHierarchicalTestExecutorService implements HierarchicalTestExecutorService {
 
-	public SameThreadHierarchicalTestExecutorService() {
-	}
+    public SameThreadHierarchicalTestExecutorService() {
+    }
 
-	@Override
-	public Future<@Nullable Void> submit(TestTask testTask) {
-		testTask.execute();
-		return completedFuture(null);
-	}
+    @Override
+    public Future<@Nullable Void> submit(TestTask testTask) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void invokeAll(List<? extends TestTask> tasks) {
-		tasks.forEach(TestTask::execute);
-	}
+    @Override
+    public void invokeAll(List<? extends TestTask> tasks) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void close() {
-		// nothing to do
-	}
-
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

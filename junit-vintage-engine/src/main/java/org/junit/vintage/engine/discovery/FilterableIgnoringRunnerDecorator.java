@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import org.junit.platform.commons.util.Preconditions;
@@ -23,14 +22,13 @@ import org.junit.runner.manipulation.NoTestsRemainException;
  */
 class FilterableIgnoringRunnerDecorator extends IgnoringRunnerDecorator implements Filterable {
 
-	FilterableIgnoringRunnerDecorator(Runner runner) {
-		super(runner);
-		Preconditions.condition(runner instanceof Filterable,
-			() -> "Runner must be an instance of Filterable: " + runner.getClass().getName());
-	}
+    FilterableIgnoringRunnerDecorator(Runner runner) {
+        super(runner);
+        Preconditions.condition(runner instanceof Filterable, () -> "Runner must be an instance of Filterable: " + runner.getClass().getName());
+    }
 
-	@Override
-	public void filter(Filter filter) throws NoTestsRemainException {
-		((Filterable) runner).filter(filter);
-	}
+    @Override
+    public void filter(Filter filter) throws NoTestsRemainException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

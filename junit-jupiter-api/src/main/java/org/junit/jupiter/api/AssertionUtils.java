@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static java.util.stream.Collectors.joining;
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.Deque;
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.UnrecoverableExceptions;
 import org.opentest4j.AssertionFailedError;
@@ -28,107 +25,72 @@ import org.opentest4j.AssertionFailedError;
  */
 class AssertionUtils {
 
-	private AssertionUtils() {
-		/* no-op */
-	}
+    private AssertionUtils() {
+        /* no-op */
+    }
 
-	static AssertionFailedError failure() {
-		throw assertionFailure() //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    static AssertionFailedError failure() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static AssertionFailedError failure(@Nullable String message) {
-		return assertionFailure() //
-				.message(message) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    static AssertionFailedError failure(@Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static AssertionFailedError failure(@Nullable String message, @Nullable Throwable cause) {
-		return assertionFailure() //
-				.message(message) //
-				.cause(cause) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    static AssertionFailedError failure(@Nullable String message, @Nullable Throwable cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static AssertionFailedError failure(@Nullable Throwable cause) {
-		throw assertionFailure() //
-				.cause(cause) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    static AssertionFailedError failure(@Nullable Throwable cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static AssertionFailedError failure(Supplier<@Nullable String> messageSupplier) {
-		return assertionFailure() //
-				.message(nullSafeGet(messageSupplier)) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    static AssertionFailedError failure(Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static @Nullable String nullSafeGet(@Nullable Supplier<@Nullable String> messageSupplier) {
-		return (messageSupplier != null ? messageSupplier.get() : null);
-	}
+    @Nullable
+    static String nullSafeGet(@Nullable Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static String getCanonicalName(Class<?> clazz) {
-		try {
-			String canonicalName = clazz.getCanonicalName();
-			return (canonicalName != null ? canonicalName : clazz.getTypeName());
-		}
-		catch (Throwable t) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(t);
-			return clazz.getTypeName();
-		}
-	}
+    static String getCanonicalName(Class<?> clazz) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static String formatIndexes(@Nullable Deque<Integer> indexes) {
-		if (indexes == null || indexes.isEmpty()) {
-			return "";
-		}
-		String indexesString = indexes.stream().map(Object::toString).collect(joining("][", "[", "]"));
-		return " at index " + indexesString;
-	}
+    static String formatIndexes(@Nullable Deque<Integer> indexes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static boolean floatsAreEqual(float value1, float value2, float delta) {
-		assertValidDelta(delta);
-		return floatsAreEqual(value1, value2) || Math.abs(value1 - value2) <= delta;
-	}
+    static boolean floatsAreEqual(float value1, float value2, float delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertValidDelta(float delta) {
-		if (Float.isNaN(delta) || delta < 0.0) {
-			failIllegalDelta(String.valueOf(delta));
-		}
-	}
+    static void assertValidDelta(float delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertValidDelta(double delta) {
-		if (Double.isNaN(delta) || delta < 0.0) {
-			failIllegalDelta(String.valueOf(delta));
-		}
-	}
+    static void assertValidDelta(double delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static boolean floatsAreEqual(float value1, float value2) {
-		return Float.floatToIntBits(value1) == Float.floatToIntBits(value2);
-	}
+    static boolean floatsAreEqual(float value1, float value2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static boolean doublesAreEqual(double value1, double value2, double delta) {
-		assertValidDelta(delta);
-		return doublesAreEqual(value1, value2) || Math.abs(value1 - value2) <= delta;
-	}
+    static boolean doublesAreEqual(double value1, double value2, double delta) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static boolean doublesAreEqual(double value1, double value2) {
-		return Double.doubleToLongBits(value1) == Double.doubleToLongBits(value2);
-	}
+    static boolean doublesAreEqual(double value1, double value2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static boolean objectsAreEqual(@Nullable Object obj1, @Nullable Object obj2) {
-		if (obj1 == null) {
-			return (obj2 == null);
-		}
-		return obj1.equals(obj2);
-	}
+    static boolean objectsAreEqual(@Nullable Object obj1, @Nullable Object obj2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failIllegalDelta(String delta) {
-		throw failure("positive delta expected but was: <" + delta + ">");
-	}
-
+    private static void failIllegalDelta(String delta) {
+        throw failure("positive delta expected but was: <" + delta + ">");
+    }
 }

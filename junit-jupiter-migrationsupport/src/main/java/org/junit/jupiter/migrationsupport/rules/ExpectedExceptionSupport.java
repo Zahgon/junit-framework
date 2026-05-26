@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -46,29 +44,24 @@ import org.junit.rules.ExpectedException;
 @Deprecated(since = "6.0", forRemoval = true)
 public class ExpectedExceptionSupport implements AfterEachCallback, TestExecutionExceptionHandler {
 
-	private static final String EXCEPTION_WAS_HANDLED = "exceptionWasHandled";
+    private static final String EXCEPTION_WAS_HANDLED = "exceptionWasHandled";
 
-	private final TestRuleSupport support = new TestRuleSupport(ExpectedExceptionAdapter::new, ExpectedException.class);
+    private final TestRuleSupport support = new TestRuleSupport(ExpectedExceptionAdapter::new, ExpectedException.class);
 
-	public ExpectedExceptionSupport() {
-	}
+    public ExpectedExceptionSupport() {
+    }
 
-	@Override
-	public void handleTestExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
-		getStore(context).put(EXCEPTION_WAS_HANDLED, true);
-		this.support.handleTestExecutionException(context, throwable);
-	}
+    @Override
+    public void handleTestExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void afterEach(ExtensionContext context) throws Exception {
-		boolean handled = getStore(context).computeIfAbsent(EXCEPTION_WAS_HANDLED, key -> false, Boolean.class);
-		if (!handled) {
-			this.support.afterEach(context);
-		}
-	}
+    @Override
+    public void afterEach(ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Store getStore(ExtensionContext context) {
-		return context.getStore(Namespace.create(getClass(), context.getUniqueId()));
-	}
-
+    private Store getStore(ExtensionContext context) {
+        return context.getStore(Namespace.create(getClass(), context.getUniqueId()));
+    }
 }

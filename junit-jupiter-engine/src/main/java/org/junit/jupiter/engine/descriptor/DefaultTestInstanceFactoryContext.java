@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import java.util.Optional;
-
 import org.junit.jupiter.api.extension.TestInstanceFactoryContext;
 import org.junit.platform.commons.util.ToStringBuilder;
 
@@ -20,27 +18,20 @@ import org.junit.platform.commons.util.ToStringBuilder;
  *
  * @since 5.3
  */
-record DefaultTestInstanceFactoryContext(Class<?> testClass, Optional<Object> outerInstance)
-		implements TestInstanceFactoryContext {
+record DefaultTestInstanceFactoryContext(Class<?> testClass, Optional<Object> outerInstance) implements TestInstanceFactoryContext {
 
-	@Override
-	public Class<?> getTestClass() {
-		return this.testClass;
-	}
+    @Override
+    public Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getOuterInstance() {
-		return this.outerInstance;
-	}
+    @Override
+    public Optional<Object> getOuterInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("testClass", this.testClass)
-				.append("outerInstance", this.outerInstance)
-				.toString();
-		// @formatter:on
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

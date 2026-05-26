@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static java.util.Objects.requireNonNull;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -29,181 +27,158 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
 @API(status = INTERNAL, since = "5.0")
 public class JupiterEngineExecutionContext implements EngineExecutionContext {
 
-	private final State state;
+    private final State state;
 
-	// The following is not "cloneable" State.
-	private boolean beforeAllCallbacksExecuted = false;
-	private boolean beforeAllMethodsExecuted = false;
+    // The following is not "cloneable" State.
+    private boolean beforeAllCallbacksExecuted = false;
 
-	public JupiterEngineExecutionContext(EngineExecutionListener executionListener, JupiterConfiguration configuration,
-			LauncherStoreFacade launcherStoreFacade) {
-		this(new State(executionListener, configuration, launcherStoreFacade));
-	}
+    private boolean beforeAllMethodsExecuted = false;
 
-	private JupiterEngineExecutionContext(State state) {
-		this.state = state;
-	}
+    public JupiterEngineExecutionContext(EngineExecutionListener executionListener, JupiterConfiguration configuration, LauncherStoreFacade launcherStoreFacade) {
+        this(new State(executionListener, configuration, launcherStoreFacade));
+    }
 
-	public void close() throws Exception {
-		ExtensionContext extensionContext = getExtensionContext();
-		if (extensionContext instanceof @SuppressWarnings("resource") AutoCloseable closeable) {
-			try {
-				closeable.close();
-			}
-			catch (Exception e) {
-				throw new JUnitException("Failed to close extension context", e);
-			}
-		}
-	}
+    private JupiterEngineExecutionContext(State state) {
+        this.state = state;
+    }
 
-	public EngineExecutionListener getExecutionListener() {
-		return this.state.executionListener;
-	}
+    public void close() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public JupiterConfiguration getConfiguration() {
-		return this.state.configuration;
-	}
+    public EngineExecutionListener getExecutionListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public LauncherStoreFacade getLauncherStoreFacade() {
-		return this.state.launcherStoreFacade;
-	}
+    public JupiterConfiguration getConfiguration() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TestInstancesProvider getTestInstancesProvider() {
-		return requireNonNull(this.state.testInstancesProvider);
-	}
+    public LauncherStoreFacade getLauncherStoreFacade() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public MutableExtensionRegistry getExtensionRegistry() {
-		return requireNonNull(this.state.extensionRegistry);
-	}
+    public TestInstancesProvider getTestInstancesProvider() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public ExtensionContext getExtensionContext() {
-		return requireNonNull(this.state.extensionContext);
-	}
+    public MutableExtensionRegistry getExtensionRegistry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public ThrowableCollector getThrowableCollector() {
-		return requireNonNull(this.state.throwableCollector);
-	}
+    public ExtensionContext getExtensionContext() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Track that an attempt was made to execute {@code BeforeAllCallback} extensions.
-	 *
-	 * @since 5.3
-	 */
-	public void beforeAllCallbacksExecuted(boolean beforeAllCallbacksExecuted) {
-		this.beforeAllCallbacksExecuted = beforeAllCallbacksExecuted;
-	}
+    public ThrowableCollector getThrowableCollector() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @return {@code true} if an attempt was made to execute {@code BeforeAllCallback}
-	 * extensions
-	 * @since 5.3
-	 */
-	public boolean beforeAllCallbacksExecuted() {
-		return beforeAllCallbacksExecuted;
-	}
+    /**
+     * Track that an attempt was made to execute {@code BeforeAllCallback} extensions.
+     *
+     * @since 5.3
+     */
+    public void beforeAllCallbacksExecuted(boolean beforeAllCallbacksExecuted) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Track that an attempt was made to execute {@code @BeforeAll} methods.
-	 */
-	public void beforeAllMethodsExecuted(boolean beforeAllMethodsExecuted) {
-		this.beforeAllMethodsExecuted = beforeAllMethodsExecuted;
-	}
+    /**
+     * @return {@code true} if an attempt was made to execute {@code BeforeAllCallback}
+     * extensions
+     * @since 5.3
+     */
+    public boolean beforeAllCallbacksExecuted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @return {@code true} if an attempt was made to execute {@code @BeforeAll}
-	 * methods
-	 */
-	public boolean beforeAllMethodsExecuted() {
-		return this.beforeAllMethodsExecuted;
-	}
+    /**
+     * Track that an attempt was made to execute {@code @BeforeAll} methods.
+     */
+    public void beforeAllMethodsExecuted(boolean beforeAllMethodsExecuted) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Builder extend() {
-		return new Builder(this.state);
-	}
+    /**
+     * @return {@code true} if an attempt was made to execute {@code @BeforeAll}
+     * methods
+     */
+    public boolean beforeAllMethodsExecuted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static final class State implements Cloneable {
+    public Builder extend() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		final EngineExecutionListener executionListener;
-		final JupiterConfiguration configuration;
-		final LauncherStoreFacade launcherStoreFacade;
+    private static final class State implements Cloneable {
 
-		@Nullable
-		TestInstancesProvider testInstancesProvider;
+        final EngineExecutionListener executionListener;
 
-		@Nullable
-		MutableExtensionRegistry extensionRegistry;
+        final JupiterConfiguration configuration;
 
-		@Nullable
-		ExtensionContext extensionContext;
+        final LauncherStoreFacade launcherStoreFacade;
 
-		@Nullable
-		ThrowableCollector throwableCollector;
+        @Nullable
+        TestInstancesProvider testInstancesProvider;
 
-		State(EngineExecutionListener executionListener, JupiterConfiguration configuration,
-				LauncherStoreFacade launcherStoreFacade) {
-			this.executionListener = executionListener;
-			this.configuration = configuration;
-			this.launcherStoreFacade = launcherStoreFacade;
-		}
+        @Nullable
+        MutableExtensionRegistry extensionRegistry;
 
-		@Override
-		public State clone() {
-			try {
-				return (State) super.clone();
-			}
-			catch (CloneNotSupportedException e) {
-				throw new JUnitException("State could not be cloned", e);
-			}
-		}
+        @Nullable
+        ExtensionContext extensionContext;
 
-	}
+        @Nullable
+        ThrowableCollector throwableCollector;
 
-	public static class Builder {
+        State(EngineExecutionListener executionListener, JupiterConfiguration configuration, LauncherStoreFacade launcherStoreFacade) {
+            this.executionListener = executionListener;
+            this.configuration = configuration;
+            this.launcherStoreFacade = launcherStoreFacade;
+        }
 
-		private State originalState;
+        @Override
+        public State clone() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		@Nullable
-		private State newState = null;
+    public static class Builder {
 
-		private Builder(State originalState) {
-			this.originalState = originalState;
-		}
+        private State originalState;
 
-		public Builder withTestInstancesProvider(TestInstancesProvider testInstancesProvider) {
-			newState().testInstancesProvider = testInstancesProvider;
-			return this;
-		}
+        @Nullable
+        private State newState = null;
 
-		public Builder withExtensionRegistry(MutableExtensionRegistry extensionRegistry) {
-			newState().extensionRegistry = extensionRegistry;
-			return this;
-		}
+        private Builder(State originalState) {
+            this.originalState = originalState;
+        }
 
-		public Builder withExtensionContext(ExtensionContext extensionContext) {
-			newState().extensionContext = extensionContext;
-			return this;
-		}
+        public Builder withTestInstancesProvider(TestInstancesProvider testInstancesProvider) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public Builder withThrowableCollector(ThrowableCollector throwableCollector) {
-			newState().throwableCollector = throwableCollector;
-			return this;
-		}
+        public Builder withExtensionRegistry(MutableExtensionRegistry extensionRegistry) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		public JupiterEngineExecutionContext build() {
-			if (newState != null) {
-				originalState = newState;
-				newState = null;
-			}
-			return new JupiterEngineExecutionContext(originalState);
-		}
+        public Builder withExtensionContext(ExtensionContext extensionContext) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private State newState() {
-			if (newState == null) {
-				this.newState = originalState.clone();
-			}
-			return newState;
-		}
+        public Builder withThrowableCollector(ThrowableCollector throwableCollector) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
+        public JupiterEngineExecutionContext build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
+        private State newState() {
+            if (newState == null) {
+                this.newState = originalState.clone();
+            }
+            return newState;
+        }
+    }
 }

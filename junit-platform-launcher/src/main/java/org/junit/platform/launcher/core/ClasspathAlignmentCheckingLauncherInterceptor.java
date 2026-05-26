@@ -7,34 +7,23 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.util.Optional;
-
 import org.junit.platform.commons.JUnitException;
 import org.junit.platform.launcher.LauncherInterceptor;
 
 class ClasspathAlignmentCheckingLauncherInterceptor implements LauncherInterceptor {
 
-	static final LauncherInterceptor INSTANCE = new ClasspathAlignmentCheckingLauncherInterceptor();
+    static final LauncherInterceptor INSTANCE = new ClasspathAlignmentCheckingLauncherInterceptor();
 
-	@Override
-	public <T> T intercept(Invocation<T> invocation) {
-		try {
-			return invocation.proceed();
-		}
-		catch (LinkageError e) {
-			Optional<JUnitException> exception = ClasspathAlignmentChecker.check(e);
-			if (exception.isPresent()) {
-				throw exception.get();
-			}
-			throw e;
-		}
-	}
+    @Override
+    public <T> T intercept(Invocation<T> invocation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void close() {
-		// do nothing
-	}
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

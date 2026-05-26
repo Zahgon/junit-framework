@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.converter;
 
 import static java.util.Objects.requireNonNull;
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.lang.annotation.Annotation;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -33,46 +30,44 @@ import org.junit.platform.commons.util.Preconditions;
  * @see SimpleArgumentConverter
  */
 @API(status = MAINTAINED, since = "5.13.3")
-public abstract class AnnotationBasedArgumentConverter<A extends Annotation>
-		implements ArgumentConverter, AnnotationConsumer<A> {
+public abstract class AnnotationBasedArgumentConverter<A extends Annotation> implements ArgumentConverter, AnnotationConsumer<A> {
 
-	private @Nullable A annotation;
+    @Nullable
+    private A annotation;
 
-	public AnnotationBasedArgumentConverter() {
-	}
+    public AnnotationBasedArgumentConverter() {
+    }
 
-	@Override
-	public final void accept(A annotation) {
-		this.annotation = Preconditions.notNull(annotation, "annotation must not be null");
+    @Override
+    public final void accept(A annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	}
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, ParameterContext context) throws ArgumentConversionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, ParameterContext context)
-			throws ArgumentConversionException {
-		return convert(source, context.getParameter().getType(), requireNonNull(this.annotation));
-	}
+    @Override
+    @Nullable
+    public final Object convert(@Nullable Object source, FieldContext context) throws ArgumentConversionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final @Nullable Object convert(@Nullable Object source, FieldContext context)
-			throws ArgumentConversionException {
-		return convert(source, context.getField().getType(), requireNonNull(this.annotation));
-	}
-
-	/**
-	 * Convert the supplied {@code source} object into the supplied {@code targetType},
-	 * based on metadata in the provided annotation.
-	 *
-	 * @param source the source object to convert; may be {@code null}
-	 * @param targetType the target type the source object should be converted
-	 * into; never {@code null}
-	 * @param annotation the annotation to process; never {@code null}
-	 * @return the converted object; may be {@code null} but only if the target
-	 * type is a reference type
-	 * @throws ArgumentConversionException in case an error occurs during the
-	 * conversion
-	 */
-	protected abstract @Nullable Object convert(@Nullable Object source, Class<?> targetType, A annotation)
-			throws ArgumentConversionException;
-
+    /**
+     * Convert the supplied {@code source} object into the supplied {@code targetType},
+     * based on metadata in the provided annotation.
+     *
+     * @param source the source object to convert; may be {@code null}
+     * @param targetType the target type the source object should be converted
+     * into; never {@code null}
+     * @param annotation the annotation to process; never {@code null}
+     * @return the converted object; may be {@code null} but only if the target
+     * type is a reference type
+     * @throws ArgumentConversionException in case an error occurs during the
+     * conversion
+     */
+    @Nullable
+    protected abstract Object convert(@Nullable Object source, Class<?> targetType, A annotation) throws ArgumentConversionException;
 }

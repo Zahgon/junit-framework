@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.junit.jupiter.engine.descriptor.TestFactoryTestDescriptor.createDynamicDescriptor;
-
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.DynamicContainer;
 import org.junit.jupiter.api.DynamicNode;
 import org.junit.jupiter.engine.config.JupiterConfiguration;
@@ -33,56 +30,40 @@ import org.junit.platform.engine.UniqueId;
  */
 class DynamicContainerTestDescriptor extends DynamicNodeTestDescriptor {
 
-	private final DynamicContainer dynamicContainer;
-	private final TestSource testSource;
-	private final DynamicDescendantFilter dynamicDescendantFilter;
+    private final DynamicContainer dynamicContainer;
 
-	DynamicContainerTestDescriptor(UniqueId uniqueId, int index, DynamicContainer dynamicContainer,
-			TestSource testSource, DynamicDescendantFilter dynamicDescendantFilter,
-			JupiterConfiguration configuration) {
+    private final TestSource testSource;
 
-		super(uniqueId, index, dynamicContainer, testSource, configuration);
-		this.dynamicContainer = dynamicContainer;
-		this.testSource = testSource;
-		this.dynamicDescendantFilter = dynamicDescendantFilter;
-	}
+    private final DynamicDescendantFilter dynamicDescendantFilter;
 
-	@Override
-	protected DynamicContainerTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new DynamicContainerTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), this.index,
-			this.dynamicContainer, this.testSource, this.dynamicDescendantFilter, this.configuration);
-	}
+    DynamicContainerTestDescriptor(UniqueId uniqueId, int index, DynamicContainer dynamicContainer, TestSource testSource, DynamicDescendantFilter dynamicDescendantFilter, JupiterConfiguration configuration) {
+        super(uniqueId, index, dynamicContainer, testSource, configuration);
+        this.dynamicContainer = dynamicContainer;
+        this.testSource = testSource;
+        this.dynamicDescendantFilter = dynamicDescendantFilter;
+    }
 
-	@Override
-	public Type getType() {
-		return Type.CONTAINER;
-	}
+    @Override
+    protected DynamicContainerTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	Optional<ExecutionMode> getExplicitChildExecutionMode() {
-		return this.dynamicContainer.getChildExecutionMode().map(JupiterTestDescriptor::toExecutionMode);
-	}
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context,
-			DynamicTestExecutor dynamicTestExecutor) throws Exception {
+    @Override
+    Optional<ExecutionMode> getExplicitChildExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		AtomicInteger index = new AtomicInteger(1);
-		try (Stream<? extends DynamicNode> children = dynamicContainer.getChildren()) {
-			// @formatter:off
-			children.map(child -> {
-						Preconditions.notNull(child, "individual dynamic node must not be null");
-						return toDynamicDescriptor(index.getAndIncrement(), child);
-					})
-					.flatMap(Optional::stream)
-					.forEachOrdered(dynamicTestExecutor::execute);
-			// @formatter:on
-		}
-		return context;
-	}
+    @Override
+    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<JupiterTestDescriptor> toDynamicDescriptor(int index, DynamicNode childNode) {
-		return createDynamicDescriptor(this, childNode, index, testSource, dynamicDescendantFilter, configuration);
-	}
-
+    private Optional<JupiterTestDescriptor> toDynamicDescriptor(int index, DynamicNode childNode) {
+        return createDynamicDescriptor(this, childNode, index, testSource, dynamicDescendantFilter, configuration);
+    }
 }

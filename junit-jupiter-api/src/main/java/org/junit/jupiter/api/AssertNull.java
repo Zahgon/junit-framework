@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.annotation.Contract;
 
@@ -25,36 +22,31 @@ import org.junit.platform.commons.annotation.Contract;
  */
 class AssertNull {
 
-	private AssertNull() {
-		/* no-op */
-	}
+    private AssertNull() {
+        /* no-op */
+    }
 
-	@Contract("!null -> fail")
-	static void assertNull(@Nullable Object actual) {
-		assertNull(actual, (String) null);
-	}
+    @Contract("!null -> fail")
+    static void assertNull(@Nullable Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("!null, _ -> fail")
-	static void assertNull(@Nullable Object actual, @Nullable String message) {
-		if (actual != null) {
-			failNotNull(actual, message);
-		}
-	}
+    @Contract("!null, _ -> fail")
+    static void assertNull(@Nullable Object actual, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("!null, _ -> fail")
-	static void assertNull(@Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
-		if (actual != null) {
-			failNotNull(actual, messageSupplier);
-		}
-	}
+    @Contract("!null, _ -> fail")
+    static void assertNull(@Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failNotNull(@Nullable Object actual, @Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.expected(null) //
-				.actual(actual) //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
-
+    private static void failNotNull(@Nullable Object actual, @Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).expected(//
+        null).actual(//
+        actual).trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

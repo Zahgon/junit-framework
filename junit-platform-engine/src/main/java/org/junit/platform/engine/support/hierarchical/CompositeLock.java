@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.locks.Lock;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.ToStringBuilder;
 
@@ -23,109 +21,85 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 class CompositeLock implements ResourceLock {
 
-	private final List<ExclusiveResource> resources;
-	private final List<Lock> locks;
-	private final boolean exclusive;
+    private final List<ExclusiveResource> resources;
 
-	CompositeLock(List<ExclusiveResource> resources, List<Lock> locks) {
-		Preconditions.condition(resources.size() == locks.size(), "Resources and locks must have the same size");
-		this.resources = List.copyOf(resources);
-		this.locks = Preconditions.notEmpty(locks, "Locks must not be empty");
-		this.exclusive = resources.stream().anyMatch(
-			resource -> resource.getLockMode() == ExclusiveResource.LockMode.READ_WRITE);
-	}
+    private final List<Lock> locks;
 
-	@Override
-	public List<ExclusiveResource> getResources() {
-		return resources;
-	}
+    private final boolean exclusive;
 
-	// for tests only
-	List<Lock> getLocks() {
-		return this.locks;
-	}
+    CompositeLock(List<ExclusiveResource> resources, List<Lock> locks) {
+        Preconditions.condition(resources.size() == locks.size(), "Resources and locks must have the same size");
+        this.resources = List.copyOf(resources);
+        this.locks = Preconditions.notEmpty(locks, "Locks must not be empty");
+        this.exclusive = resources.stream().anyMatch(resource -> resource.getLockMode() == ExclusiveResource.LockMode.READ_WRITE);
+    }
 
-	@Override
-	public boolean tryAcquire() {
-		List<Lock> acquiredLocks = new ArrayList<>(this.locks.size());
-		for (Lock lock : this.locks) {
-			if (lock.tryLock()) {
-				acquiredLocks.add(lock);
-			}
-			else {
-				break;
-			}
-		}
-		if (acquiredLocks.size() == this.locks.size()) {
-			return true;
-		}
-		else {
-			release(acquiredLocks);
-			return false;
-		}
-	}
+    @Override
+    public List<ExclusiveResource> getResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ResourceLock acquire() throws InterruptedException {
-		ForkJoinPool.managedBlock(new CompositeLockManagedBlocker());
-		return this;
-	}
+    // for tests only
+    List<Lock> getLocks() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void acquireAllLocks() throws InterruptedException {
-		List<Lock> acquiredLocks = new ArrayList<>(this.locks.size());
-		try {
-			for (Lock lock : this.locks) {
-				lock.lockInterruptibly();
-				acquiredLocks.add(lock);
-			}
-		}
-		catch (InterruptedException e) {
-			release(acquiredLocks);
-			throw e;
-		}
-	}
+    @Override
+    public boolean tryAcquire() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void release() {
-		release(this.locks);
-	}
+    @Override
+    public ResourceLock acquire() throws InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void release(List<Lock> acquiredLocks) {
-		for (int i = acquiredLocks.size() - 1; i >= 0; i--) {
-			acquiredLocks.get(i).unlock();
-		}
-	}
+    private void acquireAllLocks() throws InterruptedException {
+        List<Lock> acquiredLocks = new ArrayList<>(this.locks.size());
+        try {
+            for (Lock lock : this.locks) {
+                lock.lockInterruptibly();
+                acquiredLocks.add(lock);
+            }
+        } catch (InterruptedException e) {
+            release(acquiredLocks);
+            throw e;
+        }
+    }
 
-	@Override
-	public boolean isExclusive() {
-		return exclusive;
-	}
+    @Override
+    public void release() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this) //
-				.append("resources", resources) //
-				.toString();
-	}
+    private void release(List<Lock> acquiredLocks) {
+        for (int i = acquiredLocks.size() - 1; i >= 0; i--) {
+            acquiredLocks.get(i).unlock();
+        }
+    }
 
-	private class CompositeLockManagedBlocker implements ForkJoinPool.ManagedBlocker {
+    @Override
+    public boolean isExclusive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private volatile boolean acquired;
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public boolean block() throws InterruptedException {
-			if (!this.acquired) {
-				acquireAllLocks();
-				this.acquired = true;
-			}
-			return true;
-		}
+    private class CompositeLockManagedBlocker implements ForkJoinPool.ManagedBlocker {
 
-		@Override
-		public boolean isReleasable() {
-			return this.acquired;
-		}
+        private volatile boolean acquired;
 
-	}
+        @Override
+        public boolean block() throws InterruptedException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
+        @Override
+        public boolean isReleasable() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

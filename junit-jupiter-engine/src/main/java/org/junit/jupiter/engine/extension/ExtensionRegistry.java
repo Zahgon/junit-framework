@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static java.util.stream.Collectors.toCollection;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.Extension;
 
@@ -30,24 +27,23 @@ import org.junit.jupiter.api.extension.Extension;
 @API(status = INTERNAL, since = "5.0")
 public interface ExtensionRegistry {
 
-	/**
-	 * Stream all {@code Extensions} of the specified type that are present
-	 * in this registry or one of its ancestors.
-	 *
-	 * @param extensionType the type of {@link Extension} to stream
-	 * @see #getExtensions(Class)
-	 */
-	<E extends Extension> Stream<E> stream(Class<E> extensionType);
+    /**
+     * Stream all {@code Extensions} of the specified type that are present
+     * in this registry or one of its ancestors.
+     *
+     * @param extensionType the type of {@link Extension} to stream
+     * @see #getExtensions(Class)
+     */
+    <E extends Extension> Stream<E> stream(Class<E> extensionType);
 
-	/**
-	 * Get all {@code Extensions} of the specified type that are present
-	 * in this registry or one of its ancestors.
-	 *
-	 * @param extensionType the type of {@link Extension} to get
-	 * @see #stream(Class)
-	 */
-	default <E extends Extension> List<E> getExtensions(Class<E> extensionType) {
-		return stream(extensionType).collect(toCollection(ArrayList::new));
-	}
-
+    /**
+     * Get all {@code Extensions} of the specified type that are present
+     * in this registry or one of its ancestors.
+     *
+     * @param extensionType the type of {@link Extension} to get
+     * @see #stream(Class)
+     */
+    default <E extends Extension> List<E> getExtensions(Class<E> extensionType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

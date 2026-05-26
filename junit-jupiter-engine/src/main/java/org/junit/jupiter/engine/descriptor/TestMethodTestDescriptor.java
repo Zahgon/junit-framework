@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
@@ -16,12 +15,10 @@ import static org.junit.jupiter.engine.descriptor.CallbackSupport.invokeBeforeCa
 import static org.junit.jupiter.engine.descriptor.ExtensionUtils.populateNewExtensionRegistryFromExtendWithAnnotation;
 import static org.junit.jupiter.engine.descriptor.ExtensionUtils.registerExtensionsFromExecutableParameters;
 import static org.junit.jupiter.engine.support.JupiterThrowableCollectorFactory.createThrowableCollector;
-
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.api.extension.AfterEachCallback;
@@ -70,224 +67,137 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
 @API(status = INTERNAL, since = "5.0")
 public class TestMethodTestDescriptor extends MethodBasedTestDescriptor {
 
-	public static final String SEGMENT_TYPE = "method";
-	private static final InterceptingExecutableInvoker executableInvoker = new InterceptingExecutableInvoker();
-	private static final VoidMethodInterceptorCall defaultInterceptorCall = InvocationInterceptor::interceptTestMethod;
-	private final VoidMethodInterceptorCall interceptorCall;
+    public static final String SEGMENT_TYPE = "method";
 
-	public TestMethodTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method testMethod,
-			Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
-		super(uniqueId, testClass, testMethod, enclosingInstanceTypes, configuration);
-		this.interceptorCall = defaultInterceptorCall;
-	}
+    private static final InterceptingExecutableInvoker executableInvoker = new InterceptingExecutableInvoker();
 
-	TestMethodTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod,
-			JupiterConfiguration configuration) {
-		this(uniqueId, displayName, testClass, testMethod, configuration, defaultInterceptorCall);
-	}
+    private static final VoidMethodInterceptorCall defaultInterceptorCall = InvocationInterceptor::interceptTestMethod;
 
-	TestMethodTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod,
-			JupiterConfiguration configuration, VoidMethodInterceptorCall interceptorCall) {
-		super(uniqueId, displayName, testClass, testMethod, configuration);
-		this.interceptorCall = interceptorCall;
-	}
+    private final VoidMethodInterceptorCall interceptorCall;
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    public TestMethodTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method testMethod, Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
+        super(uniqueId, testClass, testMethod, enclosingInstanceTypes, configuration);
+        this.interceptorCall = defaultInterceptorCall;
+    }
 
-	@Override
-	protected TestMethodTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new TestMethodTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), getDisplayName(), getTestClass(),
-			getTestMethod(), this.configuration, interceptorCall);
-	}
+    TestMethodTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod, JupiterConfiguration configuration) {
+        this(uniqueId, displayName, testClass, testMethod, configuration, defaultInterceptorCall);
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    TestMethodTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod, JupiterConfiguration configuration, VoidMethodInterceptorCall interceptorCall) {
+        super(uniqueId, displayName, testClass, testMethod, configuration);
+        this.interceptorCall = interceptorCall;
+    }
 
-	@Override
-	public Type getType() {
-		return Type.TEST;
-	}
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected TestMethodTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Node ----------------------------------------------------------------
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
-		MutableExtensionRegistry registry = populateNewExtensionRegistry(context);
-		ThrowableCollector throwableCollector = createThrowableCollector();
-		MethodExtensionContext extensionContext = new MethodExtensionContext(context.getExtensionContext(),
-			context.getExecutionListener(), this, context.getConfiguration(), registry,
-			context.getLauncherStoreFacade(), throwableCollector);
-		// @formatter:off
-		JupiterEngineExecutionContext newContext = context.extend()
-				.withExtensionRegistry(registry)
-				.withExtensionContext(extensionContext)
-				.withThrowableCollector(throwableCollector)
-				.build();
-		// @formatter:on
-		throwableCollector.execute(() -> {
-			TestInstances testInstances = newContext.getTestInstancesProvider().getTestInstances(newContext);
-			extensionContext.setTestInstances(testInstances);
-			prepareExtensionContext(extensionContext);
-		});
-		return newContext;
-	}
+    // --- Node ----------------------------------------------------------------
+    @Override
+    public JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected void prepareExtensionContext(ExtensionContext extensionContext) {
-		// nothing to do by default
-	}
+    protected void prepareExtensionContext(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected MutableExtensionRegistry populateNewExtensionRegistry(JupiterEngineExecutionContext context) {
-		MutableExtensionRegistry registry = populateNewExtensionRegistryFromExtendWithAnnotation(
-			context.getExtensionRegistry(), getTestMethod());
-		registerExtensionsFromExecutableParameters(registry, getTestMethod());
-		return registry;
-	}
+    protected MutableExtensionRegistry populateNewExtensionRegistry(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context,
-			DynamicTestExecutor dynamicTestExecutor) {
-		ThrowableCollector throwableCollector = context.getThrowableCollector();
+    @Override
+    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// @formatter:off
-		invokeBeforeEachCallbacks(context);
-			if (throwableCollector.isEmpty()) {
-				invokeBeforeEachMethods(context);
-				if (throwableCollector.isEmpty()) {
-					invokeBeforeTestExecutionCallbacks(context);
-					if (throwableCollector.isEmpty()) {
-						invokeTestMethod(context, dynamicTestExecutor);
-					}
-					invokeAfterTestExecutionCallbacks(context);
-				}
-				invokeAfterEachMethods(context);
-			}
-		invokeAfterEachCallbacks(context);
-		// @formatter:on
+    @Override
+    public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return context;
-	}
+    private boolean isPerMethodLifecycle(JupiterEngineExecutionContext context) {
+        return context.getExtensionContext().getTestInstanceLifecycle().orElse(Lifecycle.PER_CLASS) == Lifecycle.PER_METHOD;
+    }
 
-	@Override
-	public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
-		if (isPerMethodLifecycle(context) && context.getExtensionContext().getTestInstance().isPresent()) {
-			invokeTestInstancePreDestroyCallbacks(context);
-		}
-		context.getThrowableCollector().execute(() -> super.cleanUp(context));
-		context.getThrowableCollector().assertEmpty();
-	}
+    private void invokeBeforeEachCallbacks(JupiterEngineExecutionContext context) {
+        invokeBeforeCallbacks(BeforeEachCallback.class, context, BeforeEachCallback::beforeEach);
+    }
 
-	private boolean isPerMethodLifecycle(JupiterEngineExecutionContext context) {
-		return context.getExtensionContext().getTestInstanceLifecycle().orElse(
-			Lifecycle.PER_CLASS) == Lifecycle.PER_METHOD;
-	}
+    private void invokeBeforeEachMethods(JupiterEngineExecutionContext context) {
+        ExtensionRegistry registry = context.getExtensionRegistry();
+        invokeBeforeCallbacks(BeforeEachMethodAdapter.class, context, (adapter, extensionContext) -> {
+            try {
+                adapter.invokeBeforeEachMethod(extensionContext, registry);
+            } catch (Throwable throwable) {
+                invokeBeforeEachExecutionExceptionHandlers(extensionContext, registry, throwable);
+            }
+        });
+    }
 
-	private void invokeBeforeEachCallbacks(JupiterEngineExecutionContext context) {
-		invokeBeforeCallbacks(BeforeEachCallback.class, context, BeforeEachCallback::beforeEach);
-	}
+    private void invokeBeforeEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry, Throwable throwable) {
+        invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -> handler.handleBeforeEachMethodExecutionException(context, handledThrowable));
+    }
 
-	private void invokeBeforeEachMethods(JupiterEngineExecutionContext context) {
-		ExtensionRegistry registry = context.getExtensionRegistry();
-		invokeBeforeCallbacks(BeforeEachMethodAdapter.class, context, (adapter, extensionContext) -> {
-			try {
-				adapter.invokeBeforeEachMethod(extensionContext, registry);
-			}
-			catch (Throwable throwable) {
-				invokeBeforeEachExecutionExceptionHandlers(extensionContext, registry, throwable);
-			}
-		});
-	}
+    private void invokeBeforeTestExecutionCallbacks(JupiterEngineExecutionContext context) {
+        invokeBeforeCallbacks(BeforeTestExecutionCallback.class, context, BeforeTestExecutionCallback::beforeTestExecution);
+    }
 
-	private void invokeBeforeEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry,
-			Throwable throwable) {
+    protected void invokeTestMethod(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable,
-			(handler, handledThrowable) -> handler.handleBeforeEachMethodExecutionException(context, handledThrowable));
-	}
+    private void invokeTestExecutionExceptionHandlers(ExtensionRegistry registry, ExtensionContext context, Throwable throwable) {
+        invokeExecutionExceptionHandlers(TestExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -> handler.handleTestExecutionException(context, handledThrowable));
+    }
 
-	private void invokeBeforeTestExecutionCallbacks(JupiterEngineExecutionContext context) {
-		invokeBeforeCallbacks(BeforeTestExecutionCallback.class, context,
-			BeforeTestExecutionCallback::beforeTestExecution);
-	}
+    private void invokeAfterTestExecutionCallbacks(JupiterEngineExecutionContext context) {
+        invokeAfterCallbacks(AfterTestExecutionCallback.class, context, AfterTestExecutionCallback::afterTestExecution);
+    }
 
-	protected void invokeTestMethod(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
-		ExtensionContext extensionContext = context.getExtensionContext();
-		ThrowableCollector throwableCollector = context.getThrowableCollector();
+    private void invokeAfterEachMethods(JupiterEngineExecutionContext context) {
+        ExtensionRegistry registry = context.getExtensionRegistry();
+        invokeAfterCallbacks(AfterEachMethodAdapter.class, context, (adapter, extensionContext) -> {
+            try {
+                adapter.invokeAfterEachMethod(extensionContext, registry);
+            } catch (Throwable throwable) {
+                invokeAfterEachExecutionExceptionHandlers(extensionContext, registry, throwable);
+            }
+        });
+    }
 
-		throwableCollector.execute(() -> {
-			try {
-				Method testMethod = getTestMethod();
-				Object instance = extensionContext.getRequiredTestInstance();
-				executableInvoker.invokeVoid(testMethod, instance, extensionContext, context.getExtensionRegistry(),
-					interceptorCall);
-			}
-			catch (Throwable throwable) {
-				UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
-				invokeTestExecutionExceptionHandlers(context.getExtensionRegistry(), extensionContext, throwable);
-			}
-		});
-	}
+    private void invokeAfterEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry, Throwable throwable) {
+        invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable, (handler, handledThrowable) -> handler.handleAfterEachMethodExecutionException(context, handledThrowable));
+    }
 
-	private void invokeTestExecutionExceptionHandlers(ExtensionRegistry registry, ExtensionContext context,
-			Throwable throwable) {
+    private void invokeAfterEachCallbacks(JupiterEngineExecutionContext context) {
+        invokeAfterCallbacks(AfterEachCallback.class, context, AfterEachCallback::afterEach);
+    }
 
-		invokeExecutionExceptionHandlers(TestExecutionExceptionHandler.class, registry, throwable,
-			(handler, handledThrowable) -> handler.handleTestExecutionException(context, handledThrowable));
-	}
+    private void invokeTestInstancePreDestroyCallbacks(JupiterEngineExecutionContext context) {
+        invokeAfterCallbacks(TestInstancePreDestroyCallback.class, context, TestInstancePreDestroyCallback::preDestroyTestInstance);
+    }
 
-	private void invokeAfterTestExecutionCallbacks(JupiterEngineExecutionContext context) {
-		invokeAfterCallbacks(AfterTestExecutionCallback.class, context, AfterTestExecutionCallback::afterTestExecution);
-	}
-
-	private void invokeAfterEachMethods(JupiterEngineExecutionContext context) {
-		ExtensionRegistry registry = context.getExtensionRegistry();
-		invokeAfterCallbacks(AfterEachMethodAdapter.class, context, (adapter, extensionContext) -> {
-			try {
-				adapter.invokeAfterEachMethod(extensionContext, registry);
-			}
-			catch (Throwable throwable) {
-				invokeAfterEachExecutionExceptionHandlers(extensionContext, registry, throwable);
-			}
-		});
-	}
-
-	private void invokeAfterEachExecutionExceptionHandlers(ExtensionContext context, ExtensionRegistry registry,
-			Throwable throwable) {
-
-		invokeExecutionExceptionHandlers(LifecycleMethodExecutionExceptionHandler.class, registry, throwable,
-			(handler, handledThrowable) -> handler.handleAfterEachMethodExecutionException(context, handledThrowable));
-	}
-
-	private void invokeAfterEachCallbacks(JupiterEngineExecutionContext context) {
-		invokeAfterCallbacks(AfterEachCallback.class, context, AfterEachCallback::afterEach);
-	}
-
-	private void invokeTestInstancePreDestroyCallbacks(JupiterEngineExecutionContext context) {
-		invokeAfterCallbacks(TestInstancePreDestroyCallback.class, context,
-			TestInstancePreDestroyCallback::preDestroyTestInstance);
-	}
-
-	/**
-	 * Invoke {@link TestWatcher#testSuccessful testSuccessful()},
-	 * {@link TestWatcher#testAborted testAborted()}, or
-	 * {@link TestWatcher#testFailed testFailed()} on each
-	 * registered {@link TestWatcher} according to the status of the supplied
-	 * {@link TestExecutionResult}, in reverse registration order.
-	 *
-	 * @since 5.4
-	 */
-	@Override
-	public void nodeFinished(JupiterEngineExecutionContext context, TestDescriptor descriptor,
-			TestExecutionResult result) {
-
-		ExtensionContext extensionContext = context.getExtensionContext();
-		TestExecutionResult.Status status = result.getStatus();
-
-		invokeTestWatchers(context, true, watcher -> {
-			switch (status) {
-				case SUCCESSFUL -> watcher.testSuccessful(extensionContext);
-				case ABORTED -> watcher.testAborted(extensionContext, result.getThrowable().orElse(null));
-				case FAILED -> watcher.testFailed(extensionContext, result.getThrowable().orElse(null));
-			}
-		});
-	}
-
+    /**
+     * Invoke {@link TestWatcher#testSuccessful testSuccessful()},
+     * {@link TestWatcher#testAborted testAborted()}, or
+     * {@link TestWatcher#testFailed testFailed()} on each
+     * registered {@link TestWatcher} according to the status of the supplied
+     * {@link TestExecutionResult}, in reverse registration order.
+     *
+     * @since 5.4
+     */
+    @Override
+    public void nodeFinished(JupiterEngineExecutionContext context, TestDescriptor descriptor, TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

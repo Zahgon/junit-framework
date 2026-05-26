@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.extension;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import org.apiguardian.api.API;
 
 /**
@@ -56,68 +54,59 @@ import org.apiguardian.api.API;
 @API(status = STABLE, since = "5.10")
 public interface LifecycleMethodExecutionExceptionHandler extends Extension {
 
-	/**
-	 * Handle the supplied {@link Throwable} that was thrown during execution of
-	 * a {@code @BeforeAll} lifecycle method.
-	 *
-	 * <p>Please refer to the class-level Javadoc for
-	 * <a href="#implementation-guidelines">Implementation Guidelines</a>.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param throwable the {@code Throwable} to handle; never {@code null}
-	 */
-	default void handleBeforeAllMethodExecutionException(ExtensionContext context, Throwable throwable)
-			throws Throwable {
+    /**
+     * Handle the supplied {@link Throwable} that was thrown during execution of
+     * a {@code @BeforeAll} lifecycle method.
+     *
+     * <p>Please refer to the class-level Javadoc for
+     * <a href="#implementation-guidelines">Implementation Guidelines</a>.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param throwable the {@code Throwable} to handle; never {@code null}
+     */
+    default void handleBeforeAllMethodExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		throw throwable;
-	}
+    /**
+     * Handle the supplied {@link Throwable} that was thrown during execution of
+     * a {@code @BeforeEach} lifecycle method.
+     *
+     * <p>Please refer to the class-level Javadoc for
+     * <a href="#implementation-guidelines">Implementation Guidelines</a>.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param throwable the {@code Throwable} to handle; never {@code null}
+     */
+    default void handleBeforeEachMethodExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Handle the supplied {@link Throwable} that was thrown during execution of
-	 * a {@code @BeforeEach} lifecycle method.
-	 *
-	 * <p>Please refer to the class-level Javadoc for
-	 * <a href="#implementation-guidelines">Implementation Guidelines</a>.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param throwable the {@code Throwable} to handle; never {@code null}
-	 */
-	default void handleBeforeEachMethodExecutionException(ExtensionContext context, Throwable throwable)
-			throws Throwable {
+    /**
+     * Handle the supplied {@link Throwable} that was thrown during execution of
+     * a {@code @AfterEach} lifecycle method.
+     *
+     * <p>Please refer to the class-level Javadoc for
+     * <a href="#implementation-guidelines">Implementation Guidelines</a>.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param throwable the {@code Throwable} to handle; never {@code null}
+     */
+    default void handleAfterEachMethodExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		throw throwable;
-	}
-
-	/**
-	 * Handle the supplied {@link Throwable} that was thrown during execution of
-	 * a {@code @AfterEach} lifecycle method.
-	 *
-	 * <p>Please refer to the class-level Javadoc for
-	 * <a href="#implementation-guidelines">Implementation Guidelines</a>.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param throwable the {@code Throwable} to handle; never {@code null}
-	 */
-	default void handleAfterEachMethodExecutionException(ExtensionContext context, Throwable throwable)
-			throws Throwable {
-
-		throw throwable;
-	}
-
-	/**
-	 * Handle the supplied {@link Throwable} that was thrown during execution of
-	 * a {@code @AfterAll} lifecycle method.
-	 *
-	 * <p>Please refer to the class-level Javadoc for
-	 * <a href="#implementation-guidelines">Implementation Guidelines</a>.
-	 *
-	 * @param context the current extension context; never {@code null}
-	 * @param throwable the {@code Throwable} to handle; never {@code null}
-	 */
-	default void handleAfterAllMethodExecutionException(ExtensionContext context, Throwable throwable)
-			throws Throwable {
-
-		throw throwable;
-	}
-
+    /**
+     * Handle the supplied {@link Throwable} that was thrown during execution of
+     * a {@code @AfterAll} lifecycle method.
+     *
+     * <p>Please refer to the class-level Javadoc for
+     * <a href="#implementation-guidelines">Implementation Guidelines</a>.
+     *
+     * @param context the current extension context; never {@code null}
+     * @param throwable the {@code Throwable} to handle; never {@code null}
+     */
+    default void handleAfterAllMethodExecutionException(ExtensionContext context, Throwable throwable) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

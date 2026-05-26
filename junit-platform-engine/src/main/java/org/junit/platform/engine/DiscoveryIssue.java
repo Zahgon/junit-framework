@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
-
 import java.util.Optional;
 import java.util.function.UnaryOperator;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.Preconditions;
@@ -28,142 +25,127 @@ import org.junit.platform.commons.util.Preconditions;
 @API(status = EXPERIMENTAL, since = "6.0")
 public interface DiscoveryIssue {
 
-	/**
-	 * Create a new {@code DiscoveryIssue} with the supplied {@link Severity} and
-	 * message.
-	 *
-	 * @param severity the severity of the issue; never {@code null}
-	 * @param message the message of the issue; never blank
-	 * @see #builder(Severity, String)
-	 */
-	static DiscoveryIssue create(Severity severity, String message) {
-		return builder(severity, message).build();
-	}
+    /**
+     * Create a new {@code DiscoveryIssue} with the supplied {@link Severity} and
+     * message.
+     *
+     * @param severity the severity of the issue; never {@code null}
+     * @param message the message of the issue; never blank
+     * @see #builder(Severity, String)
+     */
+    static DiscoveryIssue create(Severity severity, String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@link Builder} for creating a {@code DiscoveryIssue} with
-	 * the supplied {@link Severity} and message.
-	 *
-	 * @param severity the severity of the issue; never {@code null}
-	 * @param message the message of the issue; never blank
-	 * @see Builder
-	 * @see #create(Severity, String)
-	 */
-	static Builder builder(Severity severity, String message) {
-		Preconditions.notNull(severity, "severity must not be null");
-		Preconditions.notBlank(message, "message must not be blank");
-		return new DefaultDiscoveryIssue.Builder(severity, message);
-	}
+    /**
+     * Create a new {@link Builder} for creating a {@code DiscoveryIssue} with
+     * the supplied {@link Severity} and message.
+     *
+     * @param severity the severity of the issue; never {@code null}
+     * @param message the message of the issue; never blank
+     * @see Builder
+     * @see #create(Severity, String)
+     */
+    static Builder builder(Severity severity, String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * {@return the severity of this issue}
-	 */
-	Severity severity();
+    /**
+     * {@return the severity of this issue}
+     */
+    Severity severity();
 
-	/**
-	 * {@return the message of this issue}
-	 */
-	String message();
+    /**
+     * {@return the message of this issue}
+     */
+    String message();
 
-	/**
-	 * {@return the source of this issue}
-	 */
-	Optional<TestSource> source();
+    /**
+     * {@return the source of this issue}
+     */
+    Optional<TestSource> source();
 
-	/**
-	 * {@return the cause of this issue}
-	 */
-	Optional<Throwable> cause();
+    /**
+     * {@return the cause of this issue}
+     */
+    Optional<Throwable> cause();
 
-	/**
-	 * Create a copy of this issue with the modified message produced by the
-	 * supplied operator.
-	 */
-	default DiscoveryIssue withMessage(UnaryOperator<String> messageModifier) {
-		String oldMessage = message();
-		String newMessage = messageModifier.apply(oldMessage);
-		if (oldMessage.equals(newMessage)) {
-			return this;
-		}
-		return DiscoveryIssue.builder(severity(), newMessage) //
-				.source(source()) //
-				.cause(cause()) //
-				.build();
-	}
+    /**
+     * Create a copy of this issue with the modified message produced by the
+     * supplied operator.
+     */
+    default DiscoveryIssue withMessage(UnaryOperator<String> messageModifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The severity of a {@code DiscoveryIssue}.
-	 */
-	enum Severity {
+    /**
+     * The severity of a {@code DiscoveryIssue}.
+     */
+    enum Severity {
 
-		/**
-		 * Indicates that the engine encountered something that could be
-		 * potentially problematic, but could also happen due to a valid setup
-		 * or configuration.
-		 */
-		INFO,
+        /**
+         * Indicates that the engine encountered something that could be
+         * potentially problematic, but could also happen due to a valid setup
+         * or configuration.
+         */
+        INFO,
+        /**
+         * Indicates that the engine encountered something that is problematic
+         * and might lead to unexpected behavior or will be removed or changed
+         * in a future release.
+         */
+        WARNING,
+        /**
+         * Indicates that the engine encountered something that is definitely
+         * problematic and will lead to unexpected behavior.
+         */
+        ERROR
+    }
 
-		/**
-		 * Indicates that the engine encountered something that is problematic
-		 * and might lead to unexpected behavior or will be removed or changed
-		 * in a future release.
-		 */
-		WARNING,
+    /**
+     * Builder for creating a {@code DiscoveryIssue}.
+     */
+    interface Builder {
 
-		/**
-		 * Indicates that the engine encountered something that is definitely
-		 * problematic and will lead to unexpected behavior.
-		 */
-		ERROR
-	}
+        /**
+         * Set the {@link TestSource} for the {@code DiscoveryIssue}.
+         *
+         * @param source the {@link TestSource} for the {@code DiscoveryIssue};
+         * never {@code null} but potentially empty
+         */
+        default Builder source(Optional<TestSource> source) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	/**
-	 * Builder for creating a {@code DiscoveryIssue}.
-	 */
-	interface Builder {
+        /**
+         * Set the {@link TestSource} for the {@code DiscoveryIssue}.
+         *
+         * @param source the {@link TestSource} for the {@code DiscoveryIssue};
+         * may be {@code null}
+         */
+        Builder source(@Nullable TestSource source);
 
-		/**
-		 * Set the {@link TestSource} for the {@code DiscoveryIssue}.
-		 *
-		 * @param source the {@link TestSource} for the {@code DiscoveryIssue};
-		 * never {@code null} but potentially empty
-		 */
-		default Builder source(Optional<TestSource> source) {
-			source.ifPresent(this::source);
-			return this;
-		}
+        /**
+         * Set the {@link Throwable} that caused the {@code DiscoveryIssue}.
+         *
+         * @param cause the {@link Throwable} that caused the
+         * {@code DiscoveryIssue}; never {@code null} but potentially empty
+         */
+        default Builder cause(Optional<Throwable> cause) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Set the {@link TestSource} for the {@code DiscoveryIssue}.
-		 *
-		 * @param source the {@link TestSource} for the {@code DiscoveryIssue};
-		 * may be {@code null}
-		 */
-		Builder source(@Nullable TestSource source);
+        /**
+         * Set the {@link Throwable} that caused the {@code DiscoveryIssue}.
+         *
+         * @param cause the {@link Throwable} that caused the
+         * {@code DiscoveryIssue}; may be {@code null}
+         */
+        Builder cause(@Nullable Throwable cause);
 
-		/**
-		 * Set the {@link Throwable} that caused the {@code DiscoveryIssue}.
-		 *
-		 * @param cause the {@link Throwable} that caused the
-		 * {@code DiscoveryIssue}; never {@code null} but potentially empty
-		 */
-		default Builder cause(Optional<Throwable> cause) {
-			cause.ifPresent(this::cause);
-			return this;
-		}
-
-		/**
-		 * Set the {@link Throwable} that caused the {@code DiscoveryIssue}.
-		 *
-		 * @param cause the {@link Throwable} that caused the
-		 * {@code DiscoveryIssue}; may be {@code null}
-		 */
-		Builder cause(@Nullable Throwable cause);
-
-		/**
-		 * Build the {@code DiscoveryIssue}.
-		 */
-		DiscoveryIssue build();
-
-	}
+        /**
+         * Build the {@code DiscoveryIssue}.
+         */
+        DiscoveryIssue build();
+    }
 }

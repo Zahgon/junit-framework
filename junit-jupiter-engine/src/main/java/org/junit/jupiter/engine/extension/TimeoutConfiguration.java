@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static org.junit.jupiter.api.Timeout.DEFAULT_AFTER_ALL_METHOD_TIMEOUT_PROPERTY_NAME;
@@ -22,13 +21,11 @@ import static org.junit.jupiter.api.Timeout.DEFAULT_TEST_TEMPLATE_METHOD_TIMEOUT
 import static org.junit.jupiter.api.Timeout.DEFAULT_TIMEOUT_PROPERTY_NAME;
 import static org.junit.jupiter.api.Timeout.DEFAULT_TIMEOUT_THREAD_MODE_PROPERTY_NAME;
 import static org.junit.jupiter.api.Timeout.TIMEOUT_MODE_PROPERTY_NAME;
-
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Supplier;
-
 import org.junit.jupiter.api.Timeout.ThreadMode;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.engine.config.EnumConfigurationParameterConverter;
@@ -41,127 +38,120 @@ import org.junit.platform.commons.util.RuntimeUtils;
  */
 class TimeoutConfiguration {
 
-	private static final Logger logger = LoggerFactory.getLogger(TimeoutConfiguration.class);
+    private static final Logger logger = LoggerFactory.getLogger(TimeoutConfiguration.class);
 
-	private final TimeoutDurationParser parser = new TimeoutDurationParser();
-	private final Map<String, Optional<TimeoutDuration>> cache = new ConcurrentHashMap<>();
-	private final AtomicReference<Optional<ThreadMode>> threadMode = new AtomicReference<>();
-	private final ExtensionContext extensionContext;
-	private final boolean timeoutDisabled;
+    private final TimeoutDurationParser parser = new TimeoutDurationParser();
 
-	TimeoutConfiguration(ExtensionContext extensionContext) {
-		this.extensionContext = extensionContext;
-		this.timeoutDisabled = new EnumConfigurationParameterConverter<>(TimeoutMode.class, "timeout mode") //
-				.get(extensionContext, TIMEOUT_MODE_PROPERTY_NAME) //
-				.map(TimeoutMode::isTimeoutDisabled) //
-				.orElse(false);
-	}
+    private final Map<String, Optional<TimeoutDuration>> cache = new ConcurrentHashMap<>();
 
-	boolean isTimeoutDisabled() {
-		return timeoutDisabled;
-	}
+    private final AtomicReference<Optional<ThreadMode>> threadMode = new AtomicReference<>();
 
-	Optional<TimeoutDuration> getDefaultTestMethodTimeout() {
-		return parseOrDefault(DEFAULT_TEST_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTestableMethodTimeout);
-	}
+    private final ExtensionContext extensionContext;
 
-	Optional<TimeoutDuration> getDefaultTestTemplateMethodTimeout() {
-		return parseOrDefault(DEFAULT_TEST_TEMPLATE_METHOD_TIMEOUT_PROPERTY_NAME,
-			this::getDefaultTestableMethodTimeout);
-	}
+    private final boolean timeoutDisabled;
 
-	Optional<TimeoutDuration> getDefaultTestFactoryMethodTimeout() {
-		return parseOrDefault(DEFAULT_TEST_FACTORY_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTestableMethodTimeout);
-	}
+    TimeoutConfiguration(ExtensionContext extensionContext) {
+        this.extensionContext = extensionContext;
+        this.timeoutDisabled = //
+        new EnumConfigurationParameterConverter<>(TimeoutMode.class, "timeout mode").get(extensionContext, //
+        TIMEOUT_MODE_PROPERTY_NAME).map(//
+        TimeoutMode::isTimeoutDisabled).orElse(false);
+    }
 
-	Optional<TimeoutDuration> getDefaultBeforeAllMethodTimeout() {
-		return parseOrDefault(DEFAULT_BEFORE_ALL_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultLifecycleMethodTimeout);
-	}
+    boolean isTimeoutDisabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<TimeoutDuration> getDefaultBeforeEachMethodTimeout() {
-		return parseOrDefault(DEFAULT_BEFORE_EACH_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultLifecycleMethodTimeout);
-	}
+    Optional<TimeoutDuration> getDefaultTestMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<TimeoutDuration> getDefaultAfterEachMethodTimeout() {
-		return parseOrDefault(DEFAULT_AFTER_EACH_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultLifecycleMethodTimeout);
-	}
+    Optional<TimeoutDuration> getDefaultTestTemplateMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<TimeoutDuration> getDefaultAfterAllMethodTimeout() {
-		return parseOrDefault(DEFAULT_AFTER_ALL_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultLifecycleMethodTimeout);
-	}
+    Optional<TimeoutDuration> getDefaultTestFactoryMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TimeoutDuration> getDefaultTestableMethodTimeout() {
-		return parseOrDefault(DEFAULT_TESTABLE_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTimeout);
-	}
+    Optional<TimeoutDuration> getDefaultBeforeAllMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TimeoutDuration> getDefaultLifecycleMethodTimeout() {
-		return parseOrDefault(DEFAULT_LIFECYCLE_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTimeout);
-	}
+    Optional<TimeoutDuration> getDefaultBeforeEachMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TimeoutDuration> getDefaultTimeout() {
-		return parseTimeoutDuration(DEFAULT_TIMEOUT_PROPERTY_NAME);
-	}
+    Optional<TimeoutDuration> getDefaultAfterEachMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TimeoutDuration> parseOrDefault(String propertyName,
-			Supplier<Optional<TimeoutDuration>> defaultSupplier) {
-		Optional<TimeoutDuration> timeoutConfiguration = parseTimeoutDuration(propertyName);
-		return timeoutConfiguration.isPresent() ? timeoutConfiguration : defaultSupplier.get();
-	}
+    Optional<TimeoutDuration> getDefaultAfterAllMethodTimeout() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TimeoutDuration> parseTimeoutDuration(String propertyName) {
-		return cache.computeIfAbsent(propertyName, key -> extensionContext.getConfigurationParameter(key).map(value -> {
-			try {
-				return parser.parse(value);
-			}
-			catch (Exception e) {
-				logger.warn(e,
-					() -> "Ignored invalid timeout '%s' set via the '%s' configuration parameter.".formatted(value,
-						key));
-				return null;
-			}
-		}));
-	}
+    private Optional<TimeoutDuration> getDefaultTestableMethodTimeout() {
+        return parseOrDefault(DEFAULT_TESTABLE_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTimeout);
+    }
 
-	Optional<ThreadMode> getDefaultTimeoutThreadMode() {
-		if (threadMode.get() != null) {
-			return threadMode.get();
-		}
-		else {
-			Optional<ThreadMode> configuredThreadMode = parseTimeoutThreadModeConfiguration();
-			threadMode.set(configuredThreadMode);
-			return configuredThreadMode;
-		}
-	}
+    private Optional<TimeoutDuration> getDefaultLifecycleMethodTimeout() {
+        return parseOrDefault(DEFAULT_LIFECYCLE_METHOD_TIMEOUT_PROPERTY_NAME, this::getDefaultTimeout);
+    }
 
-	private Optional<ThreadMode> parseTimeoutThreadModeConfiguration() {
-		return new EnumConfigurationParameterConverter<>(ThreadMode.class, "timeout thread mode") //
-				.get(extensionContext, DEFAULT_TIMEOUT_THREAD_MODE_PROPERTY_NAME);
-	}
+    private Optional<TimeoutDuration> getDefaultTimeout() {
+        return parseTimeoutDuration(DEFAULT_TIMEOUT_PROPERTY_NAME);
+    }
 
-	private enum TimeoutMode {
+    private Optional<TimeoutDuration> parseOrDefault(String propertyName, Supplier<Optional<TimeoutDuration>> defaultSupplier) {
+        Optional<TimeoutDuration> timeoutConfiguration = parseTimeoutDuration(propertyName);
+        return timeoutConfiguration.isPresent() ? timeoutConfiguration : defaultSupplier.get();
+    }
 
-		ENABLED {
-			@Override
-			boolean isTimeoutDisabled() {
-				return false;
-			}
-		},
+    private Optional<TimeoutDuration> parseTimeoutDuration(String propertyName) {
+        return cache.computeIfAbsent(propertyName, key -> extensionContext.getConfigurationParameter(key).map(value -> {
+            try {
+                return parser.parse(value);
+            } catch (Exception e) {
+                logger.warn(e, () -> "Ignored invalid timeout '%s' set via the '%s' configuration parameter.".formatted(value, key));
+                return null;
+            }
+        }));
+    }
 
-		DISABLED {
-			@Override
-			boolean isTimeoutDisabled() {
-				return true;
-			}
-		},
+    Optional<ThreadMode> getDefaultTimeoutThreadMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		DISABLED_ON_DEBUG {
-			@Override
-			boolean isTimeoutDisabled() {
-				return RuntimeUtils.isDebugMode();
-			}
-		};
+    private Optional<ThreadMode> parseTimeoutThreadModeConfiguration() {
+        return //
+        new EnumConfigurationParameterConverter<>(ThreadMode.class, "timeout thread mode").get(extensionContext, DEFAULT_TIMEOUT_THREAD_MODE_PROPERTY_NAME);
+    }
 
-		abstract boolean isTimeoutDisabled();
-	}
+    private enum TimeoutMode {
 
+        ENABLED {
+
+            @Override
+            boolean isTimeoutDisabled() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        , DISABLED {
+
+            @Override
+            boolean isTimeoutDisabled() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        , DISABLED_ON_DEBUG {
+
+            @Override
+            boolean isTimeoutDisabled() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        }
+        ;
+
+        abstract boolean isTimeoutDisabled();
+    }
 }

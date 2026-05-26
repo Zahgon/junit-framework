@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptySet;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Member;
 import java.lang.reflect.Method;
@@ -28,7 +26,6 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Constants;
@@ -49,290 +46,234 @@ import org.junit.platform.commons.util.ServiceLoaderUtils;
 @API(status = INTERNAL, since = "5.5")
 public class MutableExtensionRegistry implements ExtensionRegistry, ExtensionRegistrar {
 
-	private static final Logger logger = LoggerFactory.getLogger(MutableExtensionRegistry.class);
+    private static final Logger logger = LoggerFactory.getLogger(MutableExtensionRegistry.class);
 
-	private static final List<Extension> DEFAULT_STATELESS_EXTENSIONS = List.of( //
-		new DisabledCondition(), //
-		new AutoCloseExtension(), //
-		new TimeoutExtension(), //
-		new RepeatedTestExtension(), //
-		new TestInfoParameterResolver(), //
-		new TestReporterParameterResolver() //
-	);
+    private static final List<Extension> DEFAULT_STATELESS_EXTENSIONS = //
+    List.//
+    of(//
+    new DisabledCondition(), //
+    new AutoCloseExtension(), //
+    new TimeoutExtension(), //
+    new RepeatedTestExtension(), //
+    new TestInfoParameterResolver(), //
+    new TestReporterParameterResolver());
 
-	/**
-	 * Factory for creating and populating a new root registry with the default
-	 * extensions.
-	 *
-	 * <p>If the {@link Constants#EXTENSIONS_AUTODETECTION_ENABLED_PROPERTY_NAME}
-	 * configuration parameter has been set to {@code true}, extensions will be
-	 * auto-detected using Java's {@link ServiceLoader} mechanism and automatically
-	 * registered after the default extensions.
-	 *
-	 * <p>If the
-	 * {@value Constants#EXTENSIONS_TIMEOUT_THREAD_DUMP_ENABLED_PROPERTY_NAME}
-	 * configuration parameter has been set to {@code true}, the
-	 * {@link PreInterruptThreadDumpPrinter} will be registered.
-	 *
-	 * @param configuration configuration parameters used to retrieve the extension
-	 * auto-detection flag; never {@code null}
-	 * @return a new {@code ExtensionRegistry}; never {@code null}
-	 */
-	public static MutableExtensionRegistry createRegistryWithDefaultExtensions(JupiterConfiguration configuration) {
-		MutableExtensionRegistry extensionRegistry = new MutableExtensionRegistry();
+    /**
+     * Factory for creating and populating a new root registry with the default
+     * extensions.
+     *
+     * <p>If the {@link Constants#EXTENSIONS_AUTODETECTION_ENABLED_PROPERTY_NAME}
+     * configuration parameter has been set to {@code true}, extensions will be
+     * auto-detected using Java's {@link ServiceLoader} mechanism and automatically
+     * registered after the default extensions.
+     *
+     * <p>If the
+     * {@value Constants#EXTENSIONS_TIMEOUT_THREAD_DUMP_ENABLED_PROPERTY_NAME}
+     * configuration parameter has been set to {@code true}, the
+     * {@link PreInterruptThreadDumpPrinter} will be registered.
+     *
+     * @param configuration configuration parameters used to retrieve the extension
+     * auto-detection flag; never {@code null}
+     * @return a new {@code ExtensionRegistry}; never {@code null}
+     */
+    public static MutableExtensionRegistry createRegistryWithDefaultExtensions(JupiterConfiguration configuration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		DEFAULT_STATELESS_EXTENSIONS.forEach(extensionRegistry::registerDefaultExtension);
+    private static void registerAutoDetectedExtensions(MutableExtensionRegistry extensionRegistry, JupiterConfiguration configuration) {
+        Predicate<Class<? extends Extension>> filter = configuration.getFilterForAutoDetectedExtensions();
+        List<Class<? extends Extension>> excludedExtensions = new ArrayList<>();
+        ServiceLoader<Extension> serviceLoader = ServiceLoader.load(Extension.class, ClassLoaderUtils.getDefaultClassLoader());
+        ServiceLoaderUtils.filter(serviceLoader, clazz -> {
+            boolean included = filter.test(clazz);
+            if (!included) {
+                excludedExtensions.add(clazz);
+            }
+            return included;
+        }).//
+        forEach(extensionRegistry::registerAutoDetectedExtension);
+        logExcludedExtensions(excludedExtensions);
+    }
 
-		extensionRegistry.registerDefaultExtension(new TempDirectory(configuration));
+    private static void logExcludedExtensions(List<Class<? extends Extension>> excludedExtensions) {
+        if (!excludedExtensions.isEmpty()) {
+            // @formatter:off
+            List<String> excludeExtensionNames = excludedExtensions.stream().map(Class::getName).toList();
+            // @formatter:on
+            logger.config(() -> "Excluded auto-detected extensions due to configured includes/excludes: %s".formatted(excludeExtensionNames));
+        }
+    }
 
-		if (configuration.isExtensionAutoDetectionEnabled()) {
-			registerAutoDetectedExtensions(extensionRegistry, configuration);
-		}
+    /**
+     * Factory for creating and populating a new registry from a list of
+     * extension types and a parent registry.
+     *
+     * @param parentRegistry the parent registry
+     * @param extensionTypes the types of extensions to be registered in
+     * the new registry
+     * @return a new {@code ExtensionRegistry}; never {@code null}
+     */
+    public static MutableExtensionRegistry createRegistryFrom(MutableExtensionRegistry parentRegistry, Stream<Class<? extends Extension>> extensionTypes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (configuration.isThreadDumpOnTimeoutEnabled()) {
-			extensionRegistry.registerDefaultExtension(new PreInterruptThreadDumpPrinter());
-		}
+    private final Set<Class<? extends Extension>> registeredExtensionTypes;
 
-		return extensionRegistry;
-	}
+    private final List<Entry> registeredExtensions;
 
-	private static void registerAutoDetectedExtensions(MutableExtensionRegistry extensionRegistry,
-			JupiterConfiguration configuration) {
+    private final Map<Class<?>, LateInitExtensions> lateInitExtensions;
 
-		Predicate<Class<? extends Extension>> filter = configuration.getFilterForAutoDetectedExtensions();
-		List<Class<? extends Extension>> excludedExtensions = new ArrayList<>();
+    private MutableExtensionRegistry() {
+        this(emptySet(), emptyList());
+    }
 
-		ServiceLoader<Extension> serviceLoader = ServiceLoader.load(Extension.class,
-			ClassLoaderUtils.getDefaultClassLoader());
-		ServiceLoaderUtils.filter(serviceLoader, clazz -> {
-			boolean included = filter.test(clazz);
-			if (!included) {
-				excludedExtensions.add(clazz);
-			}
-			return included;
-		}) //
-				.forEach(extensionRegistry::registerAutoDetectedExtension);
+    private MutableExtensionRegistry(MutableExtensionRegistry parent) {
+        this(parent.registeredExtensionTypes, parent.registeredExtensions);
+    }
 
-		logExcludedExtensions(excludedExtensions);
-	}
+    private MutableExtensionRegistry(Set<Class<? extends Extension>> registeredExtensionTypes, List<Entry> registeredExtensions) {
+        this.registeredExtensionTypes = new LinkedHashSet<>(registeredExtensionTypes);
+        this.registeredExtensions = new ArrayList<>(registeredExtensions.size());
+        this.lateInitExtensions = new LinkedHashMap<>();
+        registeredExtensions.forEach(entry -> {
+            Entry newEntry = entry;
+            if (entry instanceof LateInitEntry lateInitEntry) {
+                newEntry = //
+                lateInitEntry.getExtension().map(//
+                Entry::of).orElseGet(() -> getLateInitExtensions(lateInitEntry.getTestClass()).add(lateInitEntry.copy()));
+            }
+            this.registeredExtensions.add(newEntry);
+        });
+    }
 
-	private static void logExcludedExtensions(List<Class<? extends Extension>> excludedExtensions) {
-		if (!excludedExtensions.isEmpty()) {
-			// @formatter:off
-			List<String> excludeExtensionNames = excludedExtensions
-					.stream()
-					.map(Class::getName)
-					.toList();
-			// @formatter:on
-			logger.config(() -> "Excluded auto-detected extensions due to configured includes/excludes: %s".formatted(
-				excludeExtensionNames));
-		}
-	}
+    @Override
+    public <E extends Extension> Stream<E> stream(Class<E> extensionType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Factory for creating and populating a new registry from a list of
-	 * extension types and a parent registry.
-	 *
-	 * @param parentRegistry the parent registry
-	 * @param extensionTypes the types of extensions to be registered in
-	 * the new registry
-	 * @return a new {@code ExtensionRegistry}; never {@code null}
-	 */
-	public static MutableExtensionRegistry createRegistryFrom(MutableExtensionRegistry parentRegistry,
-			Stream<Class<? extends Extension>> extensionTypes) {
+    @Override
+    public void registerExtension(Class<? extends Extension> extensionType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		Preconditions.notNull(parentRegistry, "parentRegistry must not be null");
+    /**
+     * Determine if the supplied type is already registered in this registry or in a
+     * parent registry.
+     */
+    private boolean isAlreadyRegistered(Class<? extends Extension> extensionType) {
+        return this.registeredExtensionTypes.contains(extensionType);
+    }
 
-		MutableExtensionRegistry registry = new MutableExtensionRegistry(parentRegistry);
-		extensionTypes.forEach(registry::registerExtension);
-		return registry;
-	}
+    @Override
+    public void registerExtension(Extension extension, Object source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final Set<Class<? extends Extension>> registeredExtensionTypes;
-	private final List<Entry> registeredExtensions;
-	private final Map<Class<?>, LateInitExtensions> lateInitExtensions;
+    @Override
+    public void registerSyntheticExtension(Extension extension, Object source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private MutableExtensionRegistry() {
-		this(emptySet(), emptyList());
-	}
+    @Override
+    public void registerUninitializedExtension(Class<?> testClass, Field source, Function<Object, ? extends Extension> initializer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private MutableExtensionRegistry(MutableExtensionRegistry parent) {
-		this(parent.registeredExtensionTypes, parent.registeredExtensions);
-	}
+    @Override
+    public void initializeExtensions(Class<?> testClass, Object testInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private MutableExtensionRegistry(Set<Class<? extends Extension>> registeredExtensionTypes,
-			List<Entry> registeredExtensions) {
-		this.registeredExtensionTypes = new LinkedHashSet<>(registeredExtensionTypes);
-		this.registeredExtensions = new ArrayList<>(registeredExtensions.size());
-		this.lateInitExtensions = new LinkedHashMap<>();
-		registeredExtensions.forEach(entry -> {
-			Entry newEntry = entry;
-			if (entry instanceof LateInitEntry lateInitEntry) {
-				newEntry = lateInitEntry.getExtension() //
-						.map(Entry::of) //
-						.orElseGet(() -> getLateInitExtensions(lateInitEntry.getTestClass()).add(lateInitEntry.copy()));
-			}
-			this.registeredExtensions.add(newEntry);
-		});
-	}
+    private LateInitExtensions getLateInitExtensions(Class<?> testClass) {
+        return this.lateInitExtensions.computeIfAbsent(testClass, __ -> new LateInitExtensions());
+    }
 
-	@Override
-	public <E extends Extension> Stream<E> stream(Class<E> extensionType) {
-		return this.registeredExtensions.stream() //
-				.map(p -> p.getExtension().orElse(null)) //
-				.filter(extensionType::isInstance) //
-				.map(extensionType::cast);
-	}
+    private void registerDefaultExtension(Extension extension) {
+        registerExtension("default", extension);
+    }
 
-	@Override
-	public void registerExtension(Class<? extends Extension> extensionType) {
-		if (!isAlreadyRegistered(extensionType)) {
-			registerLocalExtension(ReflectionSupport.newInstance(extensionType));
-		}
-	}
+    private void registerAutoDetectedExtension(Extension extension) {
+        registerExtension("auto-detected", extension);
+    }
 
-	/**
-	 * Determine if the supplied type is already registered in this registry or in a
-	 * parent registry.
-	 */
-	private boolean isAlreadyRegistered(Class<? extends Extension> extensionType) {
-		return this.registeredExtensionTypes.contains(extensionType);
-	}
+    private void registerLocalExtension(Extension extension) {
+        registerExtension("local", extension);
+    }
 
-	@Override
-	public void registerExtension(Extension extension, Object source) {
-		Preconditions.notNull(source, "source must not be null");
-		registerExtension("local", extension, source);
-	}
+    private void registerExtension(String category, Extension extension) {
+        registerExtension(category, extension, null);
+    }
 
-	@Override
-	public void registerSyntheticExtension(Extension extension, Object source) {
-		registerExtension("synthetic", extension, source);
-	}
+    private void registerExtension(String category, Extension extension, @Nullable Object source) {
+        Preconditions.notBlank(category, "category must not be null or blank");
+        Preconditions.notNull(extension, "extension must not be null");
+        logger.trace(() -> "Registering %s extension [%s]%s".formatted(category, extension, buildSourceInfo(source)));
+        this.registeredExtensions.add(Entry.of(extension));
+        this.registeredExtensionTypes.add(extension.getClass());
+    }
 
-	@Override
-	public void registerUninitializedExtension(Class<?> testClass, Field source,
-			Function<Object, ? extends Extension> initializer) {
-		Preconditions.notNull(testClass, "testClass must not be null");
-		Preconditions.notNull(source, "source must not be null");
-		Preconditions.notNull(initializer, "initializer must not be null");
+    private String buildSourceInfo(@Nullable Object source) {
+        if (source == null) {
+            return "";
+        }
+        if (source instanceof Member member) {
+            Object type = (member instanceof Method ? "method" : "field");
+            source = "%s %s.%s".formatted(type, member.getDeclaringClass().getName(), member.getName());
+        }
+        return " from source [" + source + "]";
+    }
 
-		logger.trace(() -> "Registering local extension (late-init) for [%s]%s".formatted(source.getType().getName(),
-			buildSourceInfo(source)));
+    private interface Entry {
 
-		LateInitEntry entry = getLateInitExtensions(testClass) //
-				.add(new LateInitEntry(testClass, initializer));
-		this.registeredExtensions.add(entry);
-	}
+        static Entry of(Extension extension) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	@Override
-	public void initializeExtensions(Class<?> testClass, Object testInstance) {
-		Preconditions.notNull(testClass, "testClass must not be null");
-		Preconditions.notNull(testInstance, "testInstance must not be null");
+        Optional<Extension> getExtension();
+    }
 
-		LateInitExtensions extensions = lateInitExtensions.remove(testClass);
-		if (extensions != null) {
-			extensions.initialize(testInstance);
-		}
-	}
+    private static class LateInitEntry implements Entry {
 
-	private LateInitExtensions getLateInitExtensions(Class<?> testClass) {
-		return this.lateInitExtensions.computeIfAbsent(testClass, __ -> new LateInitExtensions());
-	}
+        private final Class<?> testClass;
 
-	private void registerDefaultExtension(Extension extension) {
-		registerExtension("default", extension);
-	}
+        private final Function<Object, ? extends Extension> initializer;
 
-	private void registerAutoDetectedExtension(Extension extension) {
-		registerExtension("auto-detected", extension);
-	}
+        @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+        private Optional<Extension> extension = Optional.empty();
 
-	private void registerLocalExtension(Extension extension) {
-		registerExtension("local", extension);
-	}
+        LateInitEntry(Class<?> testClass, Function<Object, ? extends Extension> initializer) {
+            this.testClass = testClass;
+            this.initializer = initializer;
+        }
 
-	private void registerExtension(String category, Extension extension) {
-		registerExtension(category, extension, null);
-	}
+        @Override
+        public Optional<Extension> getExtension() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private void registerExtension(String category, Extension extension, @Nullable Object source) {
-		Preconditions.notBlank(category, "category must not be null or blank");
-		Preconditions.notNull(extension, "extension must not be null");
+        private Class<?> getTestClass() {
+            return testClass;
+        }
 
-		logger.trace(() -> "Registering %s extension [%s]%s".formatted(category, extension, buildSourceInfo(source)));
+        void initialize(Object testInstance) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		this.registeredExtensions.add(Entry.of(extension));
-		this.registeredExtensionTypes.add(extension.getClass());
-	}
+        LateInitEntry copy() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	private String buildSourceInfo(@Nullable Object source) {
-		if (source == null) {
-			return "";
-		}
-		if (source instanceof Member member) {
-			Object type = (member instanceof Method ? "method" : "field");
-			source = "%s %s.%s".formatted(type, member.getDeclaringClass().getName(), member.getName());
-		}
-		return " from source [" + source + "]";
-	}
+    private static class LateInitExtensions {
 
-	private interface Entry {
+        private final List<LateInitEntry> entries = new ArrayList<>();
 
-		static Entry of(Extension extension) {
-			Optional<Extension> value = Optional.of(extension);
-			return () -> value;
-		}
+        LateInitEntry add(LateInitEntry entry) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		Optional<Extension> getExtension();
-	}
-
-	private static class LateInitEntry implements Entry {
-
-		private final Class<?> testClass;
-		private final Function<Object, ? extends Extension> initializer;
-
-		@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-		private Optional<Extension> extension = Optional.empty();
-
-		LateInitEntry(Class<?> testClass, Function<Object, ? extends Extension> initializer) {
-			this.testClass = testClass;
-			this.initializer = initializer;
-		}
-
-		@Override
-		public Optional<Extension> getExtension() {
-			return extension;
-		}
-
-		private Class<?> getTestClass() {
-			return testClass;
-		}
-
-		void initialize(Object testInstance) {
-			Preconditions.condition(extension.isEmpty(), "Extension already initialized");
-			extension = Optional.of(initializer.apply(testInstance));
-		}
-
-		LateInitEntry copy() {
-			Preconditions.condition(extension.isEmpty(), "Extension already initialized");
-			return new LateInitEntry(testClass, initializer);
-		}
-	}
-
-	private static class LateInitExtensions {
-
-		private final List<LateInitEntry> entries = new ArrayList<>();
-
-		LateInitEntry add(LateInitEntry entry) {
-			entries.add(entry);
-			return entry;
-		}
-
-		void initialize(Object testInstance) {
-			entries.forEach(entry -> entry.initialize(testInstance));
-		}
-
-	}
-
+        void initialize(Object testInstance) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

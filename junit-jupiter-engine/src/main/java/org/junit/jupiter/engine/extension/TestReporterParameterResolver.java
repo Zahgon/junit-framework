@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import org.junit.jupiter.api.TestReporter;
@@ -22,19 +21,18 @@ import org.junit.jupiter.api.extension.ParameterResolver;
  */
 class TestReporterParameterResolver implements ParameterResolver {
 
-	@Override
-	public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
-		return ExtensionContextScope.TEST_METHOD;
-	}
+    @Override
+    public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-		return (parameterContext.getParameter().getType() == TestReporter.class);
-	}
+    @Override
+    public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TestReporter resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-		return new DefaultTestReporter(extensionContext);
-	}
-
+    @Override
+    public TestReporter resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

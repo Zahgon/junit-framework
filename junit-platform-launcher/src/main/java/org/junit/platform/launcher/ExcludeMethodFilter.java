@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher;
 
 import static org.junit.platform.engine.FilterResult.excluded;
 import static org.junit.platform.engine.FilterResult.included;
-
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.FilterResult;
 import org.junit.platform.engine.TestDescriptor;
@@ -30,29 +27,25 @@ import org.junit.platform.engine.TestDescriptor;
  */
 class ExcludeMethodFilter extends AbstractMethodFilter {
 
-	ExcludeMethodFilter(String... patterns) {
-		super(patterns);
-	}
+    ExcludeMethodFilter(String... patterns) {
+        super(patterns);
+    }
 
-	@Override
-	public FilterResult apply(TestDescriptor descriptor) {
-		String methodName = getFullyQualifiedMethodNameFromDescriptor(descriptor);
-		return findMatchingPattern(methodName) //
-				.map(pattern -> excluded(formatExclusionReason(methodName, pattern))) //
-				.orElseGet(() -> included(formatInclusionReason(methodName)));
-	}
+    @Override
+    public FilterResult apply(TestDescriptor descriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String formatInclusionReason(@Nullable String methodName) {
-		return "Method name [%s] does not match any excluded pattern: %s".formatted(methodName, patternDescription);
-	}
+    private String formatInclusionReason(@Nullable String methodName) {
+        return "Method name [%s] does not match any excluded pattern: %s".formatted(methodName, patternDescription);
+    }
 
-	private String formatExclusionReason(@Nullable String methodName, Pattern pattern) {
-		return "Method name [%s] matches excluded pattern: '%s'".formatted(methodName, pattern);
-	}
+    private String formatExclusionReason(@Nullable String methodName, Pattern pattern) {
+        return "Method name [%s] matches excluded pattern: '%s'".formatted(methodName, pattern);
+    }
 
-	@Override
-	public String toString() {
-		return "%s that excludes method names that match one of the following regular expressions: %s".formatted(
-			getClass().getSimpleName(), patternDescription);
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import org.junit.platform.engine.DiscoveryIssue;
@@ -23,39 +22,39 @@ import org.junit.platform.launcher.LauncherDiscoveryRequest;
  */
 class DelegatingLauncherDiscoveryListener implements LauncherDiscoveryListener {
 
-	private final LauncherDiscoveryListener delegate;
+    private final LauncherDiscoveryListener delegate;
 
-	DelegatingLauncherDiscoveryListener(LauncherDiscoveryListener delegate) {
-		this.delegate = delegate;
-	}
+    DelegatingLauncherDiscoveryListener(LauncherDiscoveryListener delegate) {
+        this.delegate = delegate;
+    }
 
-	@Override
-	public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
-		delegate.launcherDiscoveryStarted(request);
-	}
+    @Override
+    public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
-		delegate.launcherDiscoveryFinished(request);
-	}
+    @Override
+    public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryStarted(UniqueId engineId) {
-		delegate.engineDiscoveryStarted(engineId);
-	}
+    @Override
+    public void engineDiscoveryStarted(UniqueId engineId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
-		delegate.engineDiscoveryFinished(engineId, result);
-	}
+    @Override
+    public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
-		delegate.selectorProcessed(engineId, selector, result);
-	}
+    @Override
+    public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
-		delegate.issueEncountered(engineId, issue);
-	}
+    @Override
+    public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static java.util.stream.Collectors.joining;
-
 import java.nio.file.Path;
 import java.util.stream.IntStream;
-
 import org.junit.platform.commons.JUnitException;
 
 /**
@@ -22,66 +19,67 @@ import org.junit.platform.commons.JUnitException;
  */
 class SearchPathUtils {
 
-	static final char PACKAGE_SEPARATOR_CHAR = '.';
-	static final String PACKAGE_SEPARATOR_STRING = String.valueOf(PACKAGE_SEPARATOR_CHAR);
-	private static final char FILE_NAME_EXTENSION_SEPARATOR_CHAR = '.';
+    static final char PACKAGE_SEPARATOR_CHAR = '.';
 
-	private static final String CLASS_FILE_SUFFIX = ".class";
-	private static final String SOURCE_FILE_SUFFIX = ".java";
+    static final String PACKAGE_SEPARATOR_STRING = String.valueOf(PACKAGE_SEPARATOR_CHAR);
 
-	private static final String PACKAGE_INFO_FILE_NAME = "package-info";
-	private static final String MODULE_INFO_FILE_NAME = "module-info";
+    private static final char FILE_NAME_EXTENSION_SEPARATOR_CHAR = '.';
 
-	// System property defined since Java 12: https://bugs.java/bugdatabase/JDK-8210877
-	private static final boolean SOURCE_MODE = System.getProperty("jdk.launcher.sourcefile") != null;
+    private static final String CLASS_FILE_SUFFIX = ".class";
 
-	static boolean isResourceFile(Path file) {
-		return !isClassFile(file);
-	}
+    private static final String SOURCE_FILE_SUFFIX = ".java";
 
-	static boolean isClassOrSourceFile(Path file) {
-		var fileName = file.getFileName().toString();
-		return isClassOrSourceFile(fileName) && !isModuleInfoOrPackageInfo(fileName);
-	}
+    private static final String PACKAGE_INFO_FILE_NAME = "package-info";
 
-	private static boolean isModuleInfoOrPackageInfo(String fileName) {
-		var fileNameWithoutExtension = removeExtension(fileName);
-		return PACKAGE_INFO_FILE_NAME.equals(fileNameWithoutExtension) //
-				|| MODULE_INFO_FILE_NAME.equals(fileNameWithoutExtension);
-	}
+    private static final String MODULE_INFO_FILE_NAME = "module-info";
 
-	static String determineFullyQualifiedClassName(Path path) {
-		var simpleClassName = determineSimpleClassName(path);
-		var parent = path.getParent();
-		return parent == null ? simpleClassName : joinPathNamesWithPackageSeparator(parent.resolve(simpleClassName));
-	}
+    // System property defined since Java 12: https://bugs.java/bugdatabase/JDK-8210877
+    private static final boolean SOURCE_MODE = System.getProperty("jdk.launcher.sourcefile") != null;
 
-	private static String joinPathNamesWithPackageSeparator(Path path) {
-		return IntStream.range(0, path.getNameCount()) //
-				.mapToObj(i -> path.getName(i).toString()) //
-				.collect(joining(PACKAGE_SEPARATOR_STRING));
-	}
+    static boolean isResourceFile(Path file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static String determineSimpleClassName(Path file) {
-		return removeExtension(file.getFileName().toString());
-	}
+    static boolean isClassOrSourceFile(Path file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static String removeExtension(String fileName) {
-		int lastDot = fileName.lastIndexOf(FILE_NAME_EXTENSION_SEPARATOR_CHAR);
-		if (lastDot < 0) {
-			throw new JUnitException("Expected file name with file extension, but got: " + fileName);
-		}
-		return fileName.substring(0, lastDot);
-	}
+    private static boolean isModuleInfoOrPackageInfo(String fileName) {
+        var fileNameWithoutExtension = removeExtension(fileName);
+        return //
+        PACKAGE_INFO_FILE_NAME.equals(fileNameWithoutExtension) || MODULE_INFO_FILE_NAME.equals(fileNameWithoutExtension);
+    }
 
-	private static boolean isClassOrSourceFile(String name) {
-		return name.endsWith(CLASS_FILE_SUFFIX) || (SOURCE_MODE && name.endsWith(SOURCE_FILE_SUFFIX));
-	}
+    static String determineFullyQualifiedClassName(Path path) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static boolean isClassFile(Path file) {
-		return file.getFileName().toString().endsWith(CLASS_FILE_SUFFIX);
-	}
+    private static String joinPathNamesWithPackageSeparator(Path path) {
+        return //
+        IntStream.range(0, path.getNameCount()).mapToObj(//
+        i -> path.getName(i).toString()).collect(joining(PACKAGE_SEPARATOR_STRING));
+    }
 
-	private SearchPathUtils() {
-	}
+    static String determineSimpleClassName(Path file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static String removeExtension(String fileName) {
+        int lastDot = fileName.lastIndexOf(FILE_NAME_EXTENSION_SEPARATOR_CHAR);
+        if (lastDot < 0) {
+            throw new JUnitException("Expected file name with file extension, but got: " + fileName);
+        }
+        return fileName.substring(0, lastDot);
+    }
+
+    private static boolean isClassOrSourceFile(String name) {
+        return name.endsWith(CLASS_FILE_SUFFIX) || (SOURCE_MODE && name.endsWith(SOURCE_FILE_SUFFIX));
+    }
+
+    private static boolean isClassFile(Path file) {
+        return file.getFileName().toString().endsWith(CLASS_FILE_SUFFIX);
+    }
+
+    private SearchPathUtils() {
+    }
 }

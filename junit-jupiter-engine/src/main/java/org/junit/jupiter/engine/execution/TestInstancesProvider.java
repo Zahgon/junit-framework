@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.TestInstances;
 import org.junit.jupiter.engine.extension.ExtensionRegistry;
@@ -23,10 +21,9 @@ import org.junit.jupiter.engine.extension.ExtensionRegistry;
 @API(status = INTERNAL, since = "5.0")
 public interface TestInstancesProvider {
 
-	default TestInstances getTestInstances(JupiterEngineExecutionContext context) {
-		return getTestInstances(context.getExtensionRegistry(), context);
-	}
+    default TestInstances getTestInstances(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	TestInstances getTestInstances(ExtensionRegistry extensionRegistry, JupiterEngineExecutionContext executionContext);
-
+    TestInstances getTestInstances(ExtensionRegistry extensionRegistry, JupiterEngineExecutionContext executionContext);
 }

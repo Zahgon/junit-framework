@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.io.PrintWriter;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 
 /**
@@ -26,31 +23,23 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "1.10")
 public class CommandFacade {
 
-	private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
+    private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
 
-	public CommandFacade(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
-		this.consoleTestExecutorFactory = consoleTestExecutorFactory;
-	}
+    public CommandFacade(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
+        this.consoleTestExecutorFactory = consoleTestExecutorFactory;
+    }
 
-	public CommandResult<?> run(String[] args) {
-		return run(args, Optional.empty());
-	}
+    public CommandResult<?> run(String[] args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public CommandResult<?> run(String[] args, PrintWriter out, PrintWriter err) {
-		try {
-			return run(args, Optional.of(new OutputStreamConfig(out, err)));
-		}
-		finally {
-			out.flush();
-			err.flush();
-		}
-	}
+    public CommandResult<?> run(String[] args, PrintWriter out, PrintWriter err) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private CommandResult<?> run(String[] args, Optional<OutputStreamConfig> outputStreamConfig) {
-		Optional<String> version = ManifestVersionProvider.getImplementationVersion();
-		System.setProperty("junit.docs.version",
-			version.map(it -> it.endsWith("-SNAPSHOT") ? "snapshot" : it).orElse("current"));
-		return new MainCommand(consoleTestExecutorFactory).run(args, outputStreamConfig);
-	}
-
+    private CommandResult<?> run(String[] args, Optional<OutputStreamConfig> outputStreamConfig) {
+        Optional<String> version = ManifestVersionProvider.getImplementationVersion();
+        System.setProperty("junit.docs.version", version.map(it -> it.endsWith("-SNAPSHOT") ? "snapshot" : it).orElse("current"));
+        return new MainCommand(consoleTestExecutorFactory).run(args, outputStreamConfig);
+    }
 }

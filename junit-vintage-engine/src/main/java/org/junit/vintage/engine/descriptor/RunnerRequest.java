@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.descriptor;
 
 import org.junit.runner.Request;
@@ -18,14 +17,14 @@ import org.junit.runner.Runner;
  */
 class RunnerRequest extends Request {
 
-	private final Runner runner;
+    private final Runner runner;
 
-	RunnerRequest(Runner runner) {
-		this.runner = runner;
-	}
+    RunnerRequest(Runner runner) {
+        this.runner = runner;
+    }
 
-	@Override
-	public Runner getRunner() {
-		return runner;
-	}
+    @Override
+    public Runner getRunner() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

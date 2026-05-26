@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.io.Serial;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import org.apiguardian.api.API;
 
 /**
@@ -30,29 +27,28 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "1.6")
 public class LruCache<K, V> extends LinkedHashMap<K, V> {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	private final int maxSize;
+    private final int maxSize;
 
-	/**
-	 * Create a new LRU cache that maintains at most the supplied number of
-	 * entries.
-	 *
-	 * <p>For optimal use of the internal data structures, you should pick a
-	 * number that's one below a power of two since this is based on a
-	 * {@link java.util.HashMap} and the eldest entry will be evicted after
-	 * adding the entry that increases the {@linkplain #size() size} to be above
-	 * {@code maxSize}.
-	 */
-	public LruCache(int maxSize) {
-		super(maxSize + 1, 1, true);
-		this.maxSize = maxSize;
-	}
+    /**
+     * Create a new LRU cache that maintains at most the supplied number of
+     * entries.
+     *
+     * <p>For optimal use of the internal data structures, you should pick a
+     * number that's one below a power of two since this is based on a
+     * {@link java.util.HashMap} and the eldest entry will be evicted after
+     * adding the entry that increases the {@linkplain #size() size} to be above
+     * {@code maxSize}.
+     */
+    public LruCache(int maxSize) {
+        super(maxSize + 1, 1, true);
+        this.maxSize = maxSize;
+    }
 
-	@Override
-	protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
-		return size() > maxSize;
-	}
-
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

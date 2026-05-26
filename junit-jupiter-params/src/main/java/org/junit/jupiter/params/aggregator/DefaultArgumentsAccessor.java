@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.aggregator;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.BiFunction;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.params.converter.DefaultArgumentConverter;
@@ -36,115 +33,110 @@ import org.junit.platform.commons.util.Preconditions;
 @API(status = INTERNAL, since = "5.2")
 public class DefaultArgumentsAccessor implements ArgumentsAccessor {
 
-	private final int invocationIndex;
-	private final @Nullable Object[] arguments;
-	private final BiFunction<@Nullable Object, Class<?>, @Nullable Object> converter;
+    private final int invocationIndex;
 
-	public static DefaultArgumentsAccessor create(int invocationIndex, ClassLoader classLoader,
-			@Nullable Object[] arguments) {
-		Preconditions.notNull(classLoader, "ClassLoader must not be null");
+    @Nullable
+    private final Object[] arguments;
 
-		BiFunction<@Nullable Object, Class<?>, @Nullable Object> converter = (source,
-				targetType) -> DefaultArgumentConverter.INSTANCE.convert(source, targetType, classLoader);
-		return new DefaultArgumentsAccessor(converter, invocationIndex, arguments);
-	}
+    private final BiFunction<@Nullable Object, Class<?>, @Nullable Object> converter;
 
-	private DefaultArgumentsAccessor(BiFunction<@Nullable Object, Class<?>, @Nullable Object> converter,
-			int invocationIndex, @Nullable Object... arguments) {
-		Preconditions.notNull(converter, "Converter must not be null");
-		Preconditions.condition(invocationIndex >= 1, () -> "Invocation index must be >= 1");
-		Preconditions.notNull(arguments, "Arguments array must not be null");
-		this.converter = converter;
-		this.invocationIndex = invocationIndex;
-		this.arguments = arguments;
-	}
+    public static DefaultArgumentsAccessor create(int invocationIndex, ClassLoader classLoader, @Nullable Object[] arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Object get(int index) {
-		Preconditions.condition(index >= 0 && index < this.arguments.length,
-			() -> "index must be >= 0 and < %d".formatted(this.arguments.length));
-		return this.arguments[index];
-	}
+    private DefaultArgumentsAccessor(BiFunction<@Nullable Object, Class<?>, @Nullable Object> converter, int invocationIndex, @Nullable Object... arguments) {
+        Preconditions.notNull(converter, "Converter must not be null");
+        Preconditions.condition(invocationIndex >= 1, () -> "Invocation index must be >= 1");
+        Preconditions.notNull(arguments, "Arguments array must not be null");
+        this.converter = converter;
+        this.invocationIndex = invocationIndex;
+        this.arguments = arguments;
+    }
 
-	@Override
-	public <T> @Nullable T get(int index, Class<T> requiredType) {
-		Preconditions.notNull(requiredType, "requiredType must not be null");
-		Object value = get(index);
-		try {
-			Object convertedValue = converter.apply(value, requiredType);
-			return requiredType.cast(convertedValue);
-		}
-		catch (Exception ex) {
-			String message = "Argument at index [%d] with value [%s] and type [%s] could not be converted or cast to type [%s].".formatted(
-				index, value, ClassUtils.nullSafeToString(value == null ? null : value.getClass()),
-				requiredType.getName());
-			throw new ArgumentAccessException(message, ex);
-		}
-	}
+    @Override
+    @Nullable
+    public Object get(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Character getCharacter(int index) {
-		return get(index, Character.class);
-	}
+    @Override
+    @Nullable
+    public <T> T get(int index, Class<T> requiredType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Boolean getBoolean(int index) {
-		return get(index, Boolean.class);
-	}
+    @Override
+    @Nullable
+    public Character getCharacter(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Byte getByte(int index) {
-		return get(index, Byte.class);
-	}
+    @Override
+    @Nullable
+    public Boolean getBoolean(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Short getShort(int index) {
-		return get(index, Short.class);
-	}
+    @Override
+    @Nullable
+    public Byte getByte(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Integer getInteger(int index) {
-		return get(index, Integer.class);
-	}
+    @Override
+    @Nullable
+    public Short getShort(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Long getLong(int index) {
-		return get(index, Long.class);
-	}
+    @Override
+    @Nullable
+    public Integer getInteger(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Float getFloat(int index) {
-		return get(index, Float.class);
-	}
+    @Override
+    @Nullable
+    public Long getLong(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Double getDouble(int index) {
-		return get(index, Double.class);
-	}
+    @Override
+    @Nullable
+    public Float getFloat(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable String getString(int index) {
-		return get(index, String.class);
-	}
+    @Override
+    @Nullable
+    public Double getDouble(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return this.arguments.length;
-	}
+    @Override
+    @Nullable
+    public String getString(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Object[] toArray() {
-		return Arrays.copyOf(this.arguments, this.arguments.length);
-	}
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<@Nullable Object> toList() {
-		return Collections.<@Nullable Object> unmodifiableList(Arrays.asList(this.arguments));
-	}
+    @Override
+    @Nullable
+    public Object[] toArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getInvocationIndex() {
-		return this.invocationIndex;
-	}
+    @Override
+    public List<@Nullable Object> toList() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public int getInvocationIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

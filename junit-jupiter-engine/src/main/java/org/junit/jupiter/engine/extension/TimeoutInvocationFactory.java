@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Timeout.ThreadMode;
 import org.junit.jupiter.api.extension.ExtensionContext.Store;
@@ -27,63 +25,50 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class TimeoutInvocationFactory {
 
-	private final Store store;
+    private final Store store;
 
-	TimeoutInvocationFactory(Store store) {
-		this.store = Preconditions.notNull(store, "store must not be null");
-	}
+    TimeoutInvocationFactory(Store store) {
+        this.store = Preconditions.notNull(store, "store must not be null");
+    }
 
-	<T extends @Nullable Object> Invocation<T> create(ThreadMode threadMode,
-			TimeoutInvocationParameters<T> parameters) {
-		Preconditions.notNull(parameters, "timeout invocation parameters must not be null");
-		return switch (Preconditions.notNull(threadMode, "thread mode must not be null")) {
-			case SAME_THREAD -> new SameThreadTimeoutInvocation<>(parameters,
-				getThreadExecutorForSameThreadInvocation());
-			case SEPARATE_THREAD -> new SeparateThreadTimeoutInvocation<>(parameters);
-			case INFERRED -> throw new PreconditionViolationException("thread mode must not be INFERRED");
-		};
-	}
+    <T extends @Nullable Object> Invocation<T> create(ThreadMode threadMode, TimeoutInvocationParameters<T> parameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("resource")
-	private ScheduledExecutorService getThreadExecutorForSameThreadInvocation() {
-		return store.computeIfAbsent(SingleThreadExecutorResource.class).get();
-	}
+    @SuppressWarnings("resource")
+    private ScheduledExecutorService getThreadExecutorForSameThreadInvocation() {
+        return store.computeIfAbsent(SingleThreadExecutorResource.class).get();
+    }
 
-	@SuppressWarnings({ "deprecation", "try" })
-	private abstract static class ExecutorResource implements Store.CloseableResource, AutoCloseable {
+    @SuppressWarnings({ "deprecation", "try" })
+    private abstract static class ExecutorResource implements Store.CloseableResource, AutoCloseable {
 
-		private final ScheduledExecutorService executor;
+        private final ScheduledExecutorService executor;
 
-		ExecutorResource(ScheduledExecutorService executor) {
-			this.executor = executor;
-		}
+        ExecutorResource(ScheduledExecutorService executor) {
+            this.executor = executor;
+        }
 
-		ScheduledExecutorService get() {
-			return executor;
-		}
+        ScheduledExecutorService get() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public void close() throws Exception {
-			executor.shutdown();
-			boolean terminated = executor.awaitTermination(5, TimeUnit.SECONDS);
-			if (!terminated) {
-				executor.shutdownNow();
-				throw new JUnitException("Scheduled executor could not be stopped in an orderly manner");
-			}
-		}
-	}
+        @Override
+        public void close() throws Exception {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	@SuppressWarnings("try")
-	static class SingleThreadExecutorResource extends ExecutorResource {
+    @SuppressWarnings("try")
+    static class SingleThreadExecutorResource extends ExecutorResource {
 
-		@SuppressWarnings({ "unused", "ThreadPriorityCheck" })
-		SingleThreadExecutorResource() {
-			super(Executors.newSingleThreadScheduledExecutor(runnable -> {
-				Thread thread = new Thread(runnable, "junit-jupiter-timeout-watcher");
-				thread.setPriority(Thread.MAX_PRIORITY);
-				return thread;
-			}));
-		}
-	}
-
+        @SuppressWarnings({ "unused", "ThreadPriorityCheck" })
+        SingleThreadExecutorResource() {
+            super(Executors.newSingleThreadScheduledExecutor(runnable -> {
+                Thread thread = new Thread(runnable, "junit-jupiter-timeout-watcher");
+                thread.setPriority(Thread.MAX_PRIORITY);
+                return thread;
+            }));
+        }
+    }
 }

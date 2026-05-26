@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static org.junit.jupiter.api.extension.ConditionEvaluationResult.disabled;
 import static org.junit.jupiter.api.extension.ConditionEvaluationResult.enabled;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
@@ -40,39 +38,34 @@ import org.junit.jupiter.api.extension.TestWatcher;
  */
 class RepetitionExtension implements ParameterResolver, TestWatcher, ExecutionCondition {
 
-	private final DefaultRepetitionInfo repetitionInfo;
+    private final DefaultRepetitionInfo repetitionInfo;
 
-	RepetitionExtension(DefaultRepetitionInfo repetitionInfo) {
-		this.repetitionInfo = repetitionInfo;
-	}
+    RepetitionExtension(DefaultRepetitionInfo repetitionInfo) {
+        this.repetitionInfo = repetitionInfo;
+    }
 
-	@Override
-	public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
-		return ExtensionContextScope.TEST_METHOD;
-	}
+    @Override
+    public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-		return (parameterContext.getParameter().getType() == RepetitionInfo.class);
-	}
+    @Override
+    public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public RepetitionInfo resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
-		return this.repetitionInfo;
-	}
+    @Override
+    public RepetitionInfo resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void testFailed(ExtensionContext context, @Nullable Throwable cause) {
-		this.repetitionInfo.failureCount().incrementAndGet();
-	}
+    @Override
+    public void testFailed(ExtensionContext context, @Nullable Throwable cause) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
-		int failureThreshold = this.repetitionInfo.getFailureThreshold();
-		if (this.repetitionInfo.getFailureCount() >= failureThreshold) {
-			return disabled("Failure threshold [" + failureThreshold + "] exceeded");
-		}
-		return enabled("Failure threshold not exceeded");
-	}
-
+    @Override
+    public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
-
 import org.junit.platform.commons.util.Preconditions;
 
 /**
@@ -20,31 +18,30 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class DequeStack<T> implements Stack<T> {
 
-	private final Deque<T> deque = new ArrayDeque<>();
+    private final Deque<T> deque = new ArrayDeque<>();
 
-	@Override
-	public void push(T t) {
-		deque.addFirst(t);
-	}
+    @Override
+    public void push(T t) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T peek() {
-		return Preconditions.notNull(deque.peek(), () -> "stack is empty");
-	}
+    @Override
+    public T peek() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public T pop() {
-		return Preconditions.notNull(deque.pollFirst(), () -> "stack is empty");
-	}
+    @Override
+    public T pop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isEmpty() {
-		return deque.isEmpty();
-	}
+    @Override
+    public boolean isEmpty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int size() {
-		return deque.size();
-	}
-
+    @Override
+    public int size() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

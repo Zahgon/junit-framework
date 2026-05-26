@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.reporting;
 
 import java.io.IOException;
 import java.nio.file.Path;
-
 import org.junit.platform.engine.OutputDirectoryCreator;
 import org.junit.platform.engine.TestDescriptor;
 
@@ -22,19 +20,19 @@ import org.junit.platform.engine.TestDescriptor;
 @SuppressWarnings("removal")
 class OutputDirectoryProviderAdapter implements OutputDirectoryProvider {
 
-	private final OutputDirectoryCreator outputDirectoryCreator;
+    private final OutputDirectoryCreator outputDirectoryCreator;
 
-	OutputDirectoryProviderAdapter(OutputDirectoryCreator outputDirectoryCreator) {
-		this.outputDirectoryCreator = outputDirectoryCreator;
-	}
+    OutputDirectoryProviderAdapter(OutputDirectoryCreator outputDirectoryCreator) {
+        this.outputDirectoryCreator = outputDirectoryCreator;
+    }
 
-	@Override
-	public Path getRootDirectory() {
-		return this.outputDirectoryCreator.getRootDirectory();
-	}
+    @Override
+    public Path getRootDirectory() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Path createOutputDirectory(TestDescriptor testDescriptor) throws IOException {
-		return this.outputDirectoryCreator.createOutputDirectory(testDescriptor);
-	}
+    @Override
+    public Path createOutputDirectory(TestDescriptor testDescriptor) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

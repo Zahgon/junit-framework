@@ -7,19 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
 import static org.junit.jupiter.params.ParameterizedClassContext.InjectionType.CONSTRUCTOR;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Executable;
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ClassTemplateInvocationContextProvider;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -34,102 +31,70 @@ import org.junit.platform.commons.PreconditionViolationException;
 /**
  * @since 5.13
  */
-class ParameterizedClassExtension extends ParameterizedInvocationContextProvider<ParameterizedClassInvocationContext>
-		implements ClassTemplateInvocationContextProvider, ParameterResolver {
+class ParameterizedClassExtension extends ParameterizedInvocationContextProvider<ParameterizedClassInvocationContext> implements ClassTemplateInvocationContextProvider, ParameterResolver {
 
-	private static final String DECLARATION_CONTEXT_KEY = "context";
+    private static final String DECLARATION_CONTEXT_KEY = "context";
 
-	@Override
-	public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
-			throws ParameterResolutionException {
+    @Override
+    public boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// This method always returns `false` because it is not intended to be used as a parameter resolver.
-		// Instead, it is used to provide a better error message when `TestInstance.Lifecycle.PER_CLASS` is
-		// attempted to be combined with constructor injection of parameters.
+    @Override
+    public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (isDeclaredOnTestClassConstructor(parameterContext, extensionContext)) {
-			validateAndStoreClassContext(extensionContext);
-		}
+    @Override
+    public boolean supportsClassTemplate(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return false;
-	}
+    @Override
+    public Stream<ParameterizedClassInvocationContext> provideClassTemplateInvocationContexts(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
-			throws ParameterResolutionException {
+    @Override
+    public boolean mayReturnZeroClassTemplateInvocationContexts(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// Should never be called (see comment above).
+    private static boolean isDeclaredOnTestClassConstructor(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        Executable declaringExecutable = parameterContext.getDeclaringExecutable();
+        return //
+        declaringExecutable instanceof Constructor && declaringExecutable.getDeclaringClass().equals(extensionContext.getTestClass().orElse(null));
+    }
 
-		throw new JUnitException("Unexpected call to resolveParameter");
-	}
+    private boolean validateAndStoreClassContext(ExtensionContext extensionContext) {
+        Store store = getStore(extensionContext);
+        if (store.get(DECLARATION_CONTEXT_KEY) != null) {
+            return true;
+        }
+        Optional<ParameterizedClass> annotation = findAnnotation(extensionContext.getTestClass(), ParameterizedClass.class);
+        if (annotation.isEmpty()) {
+            return false;
+        }
+        store.put(DECLARATION_CONTEXT_KEY, createClassContext(extensionContext, extensionContext.getRequiredTestClass(), annotation.get()));
+        return true;
+    }
 
-	@Override
-	public boolean supportsClassTemplate(ExtensionContext extensionContext) {
-		return validateAndStoreClassContext(extensionContext);
-	}
+    private static ParameterizedClassContext createClassContext(ExtensionContext extensionContext, Class<?> testClass, ParameterizedClass annotation) {
+        TestInstance.Lifecycle lifecycle = //
+        extensionContext.getTestInstanceLifecycle().orElseThrow(() -> new PreconditionViolationException("TestInstance.Lifecycle not present"));
+        ParameterizedClassContext classContext = new ParameterizedClassContext(testClass, annotation, lifecycle);
+        if (lifecycle == PER_CLASS && classContext.getInjectionType() == CONSTRUCTOR) {
+            throw new PreconditionViolationException("Constructor injection is not supported for @ParameterizedClass classes with @TestInstance(Lifecycle.PER_CLASS)");
+        }
+        return classContext;
+    }
 
-	@Override
-	public Stream<ParameterizedClassInvocationContext> provideClassTemplateInvocationContexts(
-			ExtensionContext extensionContext) {
+    private ParameterizedClassContext getDeclarationContext(ExtensionContext extensionContext) {
+        return requireNonNull(//
+        getStore(extensionContext).get(DECLARATION_CONTEXT_KEY, ParameterizedClassContext.class));
+    }
 
-		return provideInvocationContexts(extensionContext, getDeclarationContext(extensionContext));
-	}
-
-	@Override
-	public boolean mayReturnZeroClassTemplateInvocationContexts(ExtensionContext extensionContext) {
-		return getDeclarationContext(extensionContext).isAllowingZeroInvocations();
-	}
-
-	private static boolean isDeclaredOnTestClassConstructor(ParameterContext parameterContext,
-			ExtensionContext extensionContext) {
-
-		Executable declaringExecutable = parameterContext.getDeclaringExecutable();
-		return declaringExecutable instanceof Constructor //
-				&& declaringExecutable.getDeclaringClass().equals(extensionContext.getTestClass().orElse(null));
-	}
-
-	private boolean validateAndStoreClassContext(ExtensionContext extensionContext) {
-
-		Store store = getStore(extensionContext);
-		if (store.get(DECLARATION_CONTEXT_KEY) != null) {
-			return true;
-		}
-
-		Optional<ParameterizedClass> annotation = findAnnotation(extensionContext.getTestClass(),
-			ParameterizedClass.class);
-		if (annotation.isEmpty()) {
-			return false;
-		}
-
-		store.put(DECLARATION_CONTEXT_KEY,
-			createClassContext(extensionContext, extensionContext.getRequiredTestClass(), annotation.get()));
-
-		return true;
-	}
-
-	private static ParameterizedClassContext createClassContext(ExtensionContext extensionContext, Class<?> testClass,
-			ParameterizedClass annotation) {
-
-		TestInstance.Lifecycle lifecycle = extensionContext.getTestInstanceLifecycle() //
-				.orElseThrow(() -> new PreconditionViolationException("TestInstance.Lifecycle not present"));
-
-		ParameterizedClassContext classContext = new ParameterizedClassContext(testClass, annotation, lifecycle);
-
-		if (lifecycle == PER_CLASS && classContext.getInjectionType() == CONSTRUCTOR) {
-			throw new PreconditionViolationException(
-				"Constructor injection is not supported for @ParameterizedClass classes with @TestInstance(Lifecycle.PER_CLASS)");
-		}
-
-		return classContext;
-	}
-
-	private ParameterizedClassContext getDeclarationContext(ExtensionContext extensionContext) {
-		return requireNonNull(getStore(extensionContext)//
-				.get(DECLARATION_CONTEXT_KEY, ParameterizedClassContext.class));
-	}
-
-	private Store getStore(ExtensionContext context) {
-		return context.getStore(Namespace.create(ParameterizedClassExtension.class, context.getRequiredTestClass()));
-	}
-
+    private Store getStore(ExtensionContext context) {
+        return context.getStore(Namespace.create(ParameterizedClassExtension.class, context.getRequiredTestClass()));
+    }
 }

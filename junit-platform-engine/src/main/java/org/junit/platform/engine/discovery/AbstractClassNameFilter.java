@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static java.util.stream.Collectors.joining;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
-
 import org.junit.platform.commons.util.Preconditions;
 
 /**
@@ -29,21 +26,21 @@ import org.junit.platform.commons.util.Preconditions;
  */
 abstract class AbstractClassNameFilter implements ClassNameFilter {
 
-	protected final List<Pattern> patterns;
-	protected final String patternDescription;
+    protected final List<Pattern> patterns;
 
-	AbstractClassNameFilter(String... patterns) {
-		Preconditions.notEmpty(patterns, "patterns array must not be null or empty");
-		Preconditions.containsNoNullElements(patterns, "patterns array must not contain null elements");
-		this.patterns = Arrays.stream(patterns).map(Pattern::compile).toList();
-		this.patternDescription = Arrays.stream(patterns).collect(joining("' OR '", "'", "'"));
-	}
+    protected final String patternDescription;
 
-	@Override
-	public abstract Predicate<String> toPredicate();
+    AbstractClassNameFilter(String... patterns) {
+        Preconditions.notEmpty(patterns, "patterns array must not be null or empty");
+        Preconditions.containsNoNullElements(patterns, "patterns array must not contain null elements");
+        this.patterns = Arrays.stream(patterns).map(Pattern::compile).toList();
+        this.patternDescription = Arrays.stream(patterns).collect(joining("' OR '", "'", "'"));
+    }
 
-	protected Optional<Pattern> findMatchingPattern(String className) {
-		return this.patterns.stream().filter(pattern -> pattern.matcher(className).matches()).findAny();
-	}
+    @Override
+    public abstract Predicate<String> toPredicate();
 
+    protected Optional<Pattern> findMatchingPattern(String className) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

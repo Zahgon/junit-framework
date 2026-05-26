@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.junit.platform.engine.TestExecutionResult.successful;
 import static org.junit.vintage.engine.descriptor.VintageTestDescriptor.ENGINE_ID;
-
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.junit.platform.engine.EngineDiscoveryRequest;
 import org.junit.platform.engine.EngineExecutionListener;
@@ -38,40 +35,34 @@ import org.junit.vintage.engine.execution.VintageExecutor;
 @API(status = DEPRECATED, since = "6.0")
 public final class VintageTestEngine implements TestEngine {
 
-	@Override
-	public String getId() {
-		return ENGINE_ID;
-	}
+    @Override
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Returns {@code org.junit.vintage} as the group ID.
-	 */
-	@Override
-	public Optional<String> getGroupId() {
-		return Optional.of("org.junit.vintage");
-	}
+    /**
+     * Returns {@code org.junit.vintage} as the group ID.
+     */
+    @Override
+    public Optional<String> getGroupId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Returns {@code junit-vintage-engine} as the artifact ID.
-	 */
-	@Override
-	public Optional<String> getArtifactId() {
-		return Optional.of("junit-vintage-engine");
-	}
+    /**
+     * Returns {@code junit-vintage-engine} as the artifact ID.
+     */
+    @Override
+    public Optional<String> getArtifactId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TestDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
-		JUnit4VersionCheck.checkSupported();
-		return new VintageDiscoverer().discover(discoveryRequest, uniqueId);
-	}
+    @Override
+    public TestDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(ExecutionRequest request) {
-		EngineExecutionListener engineExecutionListener = request.getEngineExecutionListener();
-		VintageEngineDescriptor engineDescriptor = (VintageEngineDescriptor) request.getRootTestDescriptor();
-		engineExecutionListener.executionStarted(engineDescriptor);
-		new VintageExecutor(engineDescriptor, engineExecutionListener,
-			request.getConfigurationParameters()).executeAllChildren(request.getCancellationToken());
-		engineExecutionListener.executionFinished(engineDescriptor, successful());
-	}
+    @Override
+    public void execute(ExecutionRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

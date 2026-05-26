@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import org.junit.platform.commons.util.Preconditions;
@@ -23,51 +22,39 @@ import org.junit.platform.launcher.TestPlan;
  */
 class DelegatingLauncher implements Launcher {
 
-	protected Launcher delegate;
+    protected Launcher delegate;
 
-	DelegatingLauncher(Launcher delegate) {
-		this.delegate = delegate;
-	}
+    DelegatingLauncher(Launcher delegate) {
+        this.delegate = delegate;
+    }
 
-	@Override
-	public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		delegate.registerLauncherDiscoveryListeners(listeners);
-	}
+    @Override
+    public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void registerTestExecutionListeners(TestExecutionListener... listeners) {
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		delegate.registerTestExecutionListeners(listeners);
-	}
+    @Override
+    public void registerTestExecutionListeners(TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		return delegate.discover(discoveryRequest);
-	}
+    @Override
+    public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		delegate.execute(discoveryRequest, listeners);
-	}
+    @Override
+    public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
-		Preconditions.notNull(testPlan, "testPlan must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		delegate.execute(testPlan, listeners);
-	}
+    @Override
+    public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(LauncherExecutionRequest executionRequest) {
-		Preconditions.notNull(executionRequest, "executionRequest must not be null");
-		delegate.execute(executionRequest);
-	}
+    @Override
+    public void execute(LauncherExecutionRequest executionRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Collections.emptyList;
-
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.api.extension.TestInstances;
 import org.junit.jupiter.engine.config.JupiterConfiguration;
@@ -30,56 +27,52 @@ import org.junit.platform.engine.support.hierarchical.Node;
  */
 final class JupiterEngineExtensionContext extends AbstractExtensionContext<JupiterEngineDescriptor> {
 
-	JupiterEngineExtensionContext(EngineExecutionListener engineExecutionListener,
-			JupiterEngineDescriptor testDescriptor, JupiterConfiguration configuration,
-			ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade) {
+    JupiterEngineExtensionContext(EngineExecutionListener engineExecutionListener, JupiterEngineDescriptor testDescriptor, JupiterConfiguration configuration, ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade) {
+        super(null, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
+    }
 
-		super(null, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
-	}
+    @Override
+    public Optional<AnnotatedElement> getElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<AnnotatedElement> getElement() {
-		return Optional.empty();
-	}
+    @Override
+    public Optional<Class<?>> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Class<?>> getTestClass() {
-		return Optional.empty();
-	}
+    @Override
+    public List<Class<?>> getEnclosingTestClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> getEnclosingTestClasses() {
-		return emptyList();
-	}
+    @Override
+    public Optional<Lifecycle> getTestInstanceLifecycle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Lifecycle> getTestInstanceLifecycle() {
-		return Optional.empty();
-	}
+    @Override
+    public Optional<Object> getTestInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getTestInstance() {
-		return Optional.empty();
-	}
+    @Override
+    public Optional<TestInstances> getTestInstances() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<TestInstances> getTestInstances() {
-		return Optional.empty();
-	}
+    @Override
+    public Optional<Method> getTestMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Method> getTestMethod() {
-		return Optional.empty();
-	}
+    @Override
+    public Optional<Throwable> getExecutionException() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Throwable> getExecutionException() {
-		return Optional.empty();
-	}
-
-	@Override
-	protected Node.ExecutionMode getPlatformExecutionMode() {
-		return getTestDescriptor().getExecutionMode();
-	}
-
+    @Override
+    protected Node.ExecutionMode getPlatformExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

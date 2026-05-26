@@ -7,19 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
@@ -58,215 +55,182 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.6")
 public final class NestedMethodSelector implements DiscoverySelector {
 
-	private final NestedClassSelector nestedClassSelector;
-	private final MethodSelector methodSelector;
+    private final NestedClassSelector nestedClassSelector;
 
-	NestedMethodSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName,
-			String methodName, String parameterTypeNames) {
-		this.nestedClassSelector = new NestedClassSelector(classLoader, enclosingClassNames, nestedClassName);
-		this.methodSelector = new MethodSelector(classLoader, nestedClassName, methodName, parameterTypeNames);
-	}
+    private final MethodSelector methodSelector;
 
-	/**
-	 * @since 1.10
-	 */
-	NestedMethodSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName,
-			String methodName, Class<?>... parameterTypes) {
-		this.nestedClassSelector = new NestedClassSelector(classLoader, enclosingClassNames, nestedClassName);
-		this.methodSelector = new MethodSelector(classLoader, nestedClassName, methodName, parameterTypes);
-	}
+    NestedMethodSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName, String methodName, String parameterTypeNames) {
+        this.nestedClassSelector = new NestedClassSelector(classLoader, enclosingClassNames, nestedClassName);
+        this.methodSelector = new MethodSelector(classLoader, nestedClassName, methodName, parameterTypeNames);
+    }
 
-	NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, String methodName,
-			String parameterTypeNames) {
-		this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
-		this.methodSelector = new MethodSelector(nestedClass, methodName, parameterTypeNames);
-	}
+    /**
+     * @since 1.10
+     */
+    NestedMethodSelector(@Nullable ClassLoader classLoader, List<String> enclosingClassNames, String nestedClassName, String methodName, Class<?>... parameterTypes) {
+        this.nestedClassSelector = new NestedClassSelector(classLoader, enclosingClassNames, nestedClassName);
+        this.methodSelector = new MethodSelector(classLoader, nestedClassName, methodName, parameterTypes);
+    }
 
-	/**
-	 * @since 1.10
-	 */
-	NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, String methodName,
-			Class<?>... parameterTypes) {
-		this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
-		this.methodSelector = new MethodSelector(nestedClass, methodName, parameterTypes);
-	}
+    NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, String methodName, String parameterTypeNames) {
+        this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
+        this.methodSelector = new MethodSelector(nestedClass, methodName, parameterTypeNames);
+    }
 
-	NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, Method method) {
-		this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
-		this.methodSelector = new MethodSelector(nestedClass, method);
-	}
+    /**
+     * @since 1.10
+     */
+    NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, String methodName, Class<?>... parameterTypes) {
+        this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
+        this.methodSelector = new MethodSelector(nestedClass, methodName, parameterTypes);
+    }
 
-	/**
-	 * Get the {@link ClassLoader} used to load the nested class.
-	 *
-	 * @since 1.10
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public @Nullable ClassLoader getClassLoader() {
-		return this.nestedClassSelector.getClassLoader();
-	}
+    NestedMethodSelector(List<Class<?>> enclosingClasses, Class<?> nestedClass, Method method) {
+        this.nestedClassSelector = new NestedClassSelector(enclosingClasses, nestedClass);
+        this.methodSelector = new MethodSelector(nestedClass, method);
+    }
 
-	/**
-	 * Get the names of the classes enclosing the nested class
-	 * containing the selected method.
-	 */
-	public List<String> getEnclosingClassNames() {
-		return this.nestedClassSelector.getEnclosingClassNames();
-	}
+    /**
+     * Get the {@link ClassLoader} used to load the nested class.
+     *
+     * @since 1.10
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    @Nullable
+    public ClassLoader getClassLoader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the list of {@link Class} enclosing the nested {@link Class}
-	 * containing the selected {@link Method}.
-	 *
-	 * <p>If the {@link Class} were not provided, but only the name of the
-	 * nested class and its enclosing classes, this method attempts to lazily
-	 * load the list of enclosing {@link Class} and throws a
-	 * {@link PreconditionViolationException} if the classes cannot be loaded.
-	 */
-	public List<Class<?>> getEnclosingClasses() {
-		return this.nestedClassSelector.getEnclosingClasses();
-	}
+    /**
+     * Get the names of the classes enclosing the nested class
+     * containing the selected method.
+     */
+    public List<String> getEnclosingClassNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the name of the nested class containing the selected method.
-	 */
-	public String getNestedClassName() {
-		return this.nestedClassSelector.getNestedClassName();
-	}
+    /**
+     * Get the list of {@link Class} enclosing the nested {@link Class}
+     * containing the selected {@link Method}.
+     *
+     * <p>If the {@link Class} were not provided, but only the name of the
+     * nested class and its enclosing classes, this method attempts to lazily
+     * load the list of enclosing {@link Class} and throws a
+     * {@link PreconditionViolationException} if the classes cannot be loaded.
+     */
+    public List<Class<?>> getEnclosingClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the nested {@link Class} containing the selected {@link Method}.
-	 *
-	 * <p>If the {@link Class} were not provided, but only the name of the
-	 * nested class and its enclosing classes, this method attempts to lazily
-	 * load the nested {@link Class} and throws a
-	 * {@link PreconditionViolationException} if the class cannot be loaded.
-	 */
-	public Class<?> getNestedClass() {
-		return this.nestedClassSelector.getNestedClass();
-	}
+    /**
+     * Get the name of the nested class containing the selected method.
+     */
+    public String getNestedClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the name of the selected method.
-	 */
-	public String getMethodName() {
-		return this.methodSelector.getMethodName();
-	}
+    /**
+     * Get the nested {@link Class} containing the selected {@link Method}.
+     *
+     * <p>If the {@link Class} were not provided, but only the name of the
+     * nested class and its enclosing classes, this method attempts to lazily
+     * load the nested {@link Class} and throws a
+     * {@link PreconditionViolationException} if the class cannot be loaded.
+     */
+    public Class<?> getNestedClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected {@link Method}.
-	 *
-	 * <p>If the {@link Method} was not provided, but only the name, this method
-	 * attempts to lazily load the {@code Method} based on its name and throws a
-	 * {@link PreconditionViolationException} if the method cannot be loaded.
-	 */
-	public Method getMethod() {
-		return this.methodSelector.getJavaMethod();
-	}
+    /**
+     * Get the name of the selected method.
+     */
+    public String getMethodName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the names of parameter types for the selected method as a {@link String}.
-	 *
-	 * <p>See {@link MethodSelector#getParameterTypeNames()} for details.
-	 *
-	 * @return the names of parameter types supplied to this {@code NestedMethodSelector}
-	 * via a constructor or deduced from a {@code Method} or parameter types supplied
-	 * via a constructor; never {@code null} but potentially an empty string
-	 * @since 1.10
-	 * @see MethodSelector#getParameterTypeNames()
-	 *
-	 */
-	@API(status = STABLE, since = "1.10")
-	public String getParameterTypeNames() {
-		return this.methodSelector.getParameterTypeNames();
-	}
+    /**
+     * Get the selected {@link Method}.
+     *
+     * <p>If the {@link Method} was not provided, but only the name, this method
+     * attempts to lazily load the {@code Method} based on its name and throws a
+     * {@link PreconditionViolationException} if the method cannot be loaded.
+     */
+    public Method getMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the parameter types for the selected method.
-	 *
-	 * <p>See {@link MethodSelector#getParameterTypes()} for details.
-	 *
-	 * @return the method's parameter types; never {@code null} but potentially
-	 * an empty array if the selected method does not declare parameters
-	 * @since 1.10
-	 * @see #getParameterTypeNames()
-	 * @see MethodSelector#getParameterTypes()
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public Class<?>[] getParameterTypes() {
-		return this.methodSelector.getParameterTypes();
-	}
+    /**
+     * Get the names of parameter types for the selected method as a {@link String}.
+     *
+     * <p>See {@link MethodSelector#getParameterTypeNames()} for details.
+     *
+     * @return the names of parameter types supplied to this {@code NestedMethodSelector}
+     * via a constructor or deduced from a {@code Method} or parameter types supplied
+     * via a constructor; never {@code null} but potentially an empty string
+     * @since 1.10
+     * @see MethodSelector#getParameterTypeNames()
+     */
+    @API(status = STABLE, since = "1.10")
+    public String getParameterTypeNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		NestedMethodSelector that = (NestedMethodSelector) o;
-		return this.nestedClassSelector.equals(that.nestedClassSelector)
-				&& this.methodSelector.equals(that.methodSelector);
-	}
+    /**
+     * Get the parameter types for the selected method.
+     *
+     * <p>See {@link MethodSelector#getParameterTypes()} for details.
+     *
+     * @return the method's parameter types; never {@code null} but potentially
+     * an empty array if the selected method does not declare parameters
+     * @since 1.10
+     * @see #getParameterTypeNames()
+     * @see MethodSelector#getParameterTypes()
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    public Class<?>[] getParameterTypes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.nestedClassSelector, this.methodSelector);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this) //
-				.append("enclosingClassNames", getEnclosingClassNames()) //
-				.append("nestedClassName", getNestedClassName()) //
-				.append("methodName", getMethodName()) //
-				.append("parameterTypes", getParameterTypeNames()) //
-				.append("classLoader", getClassLoader()) //
-				.toString();
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return nestedClassSelector.toIdentifier() //
-				.map(parent -> {
-					String fullyQualifiedMethodName = ReflectionUtils.getFullyQualifiedMethodName(parent.getValue(),
-						methodSelector.getMethodName(), methodSelector.getParameterTypeNames());
-					return DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, fullyQualifiedMethodName);
-				});
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for
-	 * {@link NestedMethodSelector NestedMethodSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private static final String PREFIX = "nested-method";
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for
+     * {@link NestedMethodSelector NestedMethodSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		public IdentifierParser() {
-		}
+        private static final String PREFIX = "nested-method";
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public Optional<NestedMethodSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			List<String> parts = Arrays.asList(identifier.getValue().split("/"));
-			List<String> enclosingClassNames = parts.subList(0, parts.size() - 1);
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			String[] methodParts = ReflectionUtils.parseFullyQualifiedMethodName(parts.get(parts.size() - 1));
-			String nestedClassName = methodParts[0];
-			String methodName = methodParts[1];
-			String parameterTypeNames = methodParts[2];
-
-			return Optional.of(DiscoverySelectors.selectNestedMethod(enclosingClassNames, nestedClassName, methodName,
-				parameterTypeNames));
-		}
-
-	}
-
+        @Override
+        public Optional<NestedMethodSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

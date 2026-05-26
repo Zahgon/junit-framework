@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import org.junit.platform.engine.TestDescriptor;
@@ -17,17 +16,16 @@ import org.junit.platform.engine.TestDescriptor;
  */
 final class NodeUtils {
 
-	private NodeUtils() {
-		/* no-op */
-	}
+    private NodeUtils() {
+        /* no-op */
+    }
 
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	static <C extends EngineExecutionContext> Node<C> asNode(TestDescriptor testDescriptor) {
-		return (testDescriptor instanceof Node node ? node : noOpNode);
-	}
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    static <C extends EngineExecutionContext> Node<C> asNode(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("rawtypes")
-	private static final Node noOpNode = new Node() {
-	};
-
+    @SuppressWarnings("rawtypes")
+    private static final Node noOpNode = new Node() {
+    };
 }

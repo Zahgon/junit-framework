@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.support;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
-
 import java.net.URI;
 import java.util.function.Predicate;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.util.Preconditions;
 
@@ -40,17 +37,15 @@ import org.junit.platform.commons.util.Preconditions;
 @Deprecated(since = "1.14", forRemoval = true)
 public interface Resource extends org.junit.platform.commons.io.Resource {
 
-	/**
-	 * Create a new {@link Resource} from the supplied
-	 * {@link org.junit.platform.commons.io.Resource}.
-	 *
-	 * @param resource the resource to copy attributes from; never {@code null}
-	 * @return a new {@code Resource}
-	 * @since 1.14
-	 */
-	static Resource of(org.junit.platform.commons.io.Resource resource) {
-		Preconditions.notNull(resource, "resource must not be null");
-		return new DefaultResource(resource.getName(), resource.getUri());
-	}
-
+    /**
+     * Create a new {@link Resource} from the supplied
+     * {@link org.junit.platform.commons.io.Resource}.
+     *
+     * @param resource the resource to copy attributes from; never {@code null}
+     * @return a new {@code Resource}
+     * @since 1.14
+     */
+    static Resource of(org.junit.platform.commons.io.Resource resource) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

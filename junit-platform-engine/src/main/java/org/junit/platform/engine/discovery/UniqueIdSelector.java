@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.util.ToStringBuilder;
 import org.junit.platform.engine.DiscoverySelector;
@@ -34,76 +31,67 @@ import org.junit.platform.engine.UniqueId;
 @API(status = STABLE, since = "1.0")
 public final class UniqueIdSelector implements DiscoverySelector {
 
-	private final UniqueId uniqueId;
+    private final UniqueId uniqueId;
 
-	UniqueIdSelector(UniqueId uniqueId) {
-		this.uniqueId = uniqueId;
-	}
+    UniqueIdSelector(UniqueId uniqueId) {
+        this.uniqueId = uniqueId;
+    }
 
-	/**
-	 * Get the selected {@link UniqueId}.
-	 */
-	public UniqueId getUniqueId() {
-		return this.uniqueId;
-	}
+    /**
+     * Get the selected {@link UniqueId}.
+     */
+    public UniqueId getUniqueId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		UniqueIdSelector that = (UniqueIdSelector) o;
-		return Objects.equals(this.uniqueId, that.uniqueId);
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return this.uniqueId.hashCode();
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("uniqueId", this.uniqueId).toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, this.uniqueId.toString()));
-	}
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for
-	 * {@link UniqueIdSelector UniqueIdSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for
+     * {@link UniqueIdSelector UniqueIdSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		private static final String PREFIX = "uid";
+        private static final String PREFIX = "uid";
 
-		public IdentifierParser() {
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Optional<UniqueIdSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(DiscoverySelectors.selectUniqueId(identifier.getValue()));
-		}
-
-	}
-
+        @Override
+        public Optional<UniqueIdSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

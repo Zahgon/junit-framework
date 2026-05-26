@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.io.PrintWriter;
-
 import org.apiguardian.api.API;
 import org.junit.platform.console.command.CommandFacade;
 import org.junit.platform.console.command.CommandResult;
@@ -30,24 +27,19 @@ import org.junit.platform.console.command.CustomClassLoaderCloseStrategy;
 @API(status = MAINTAINED, since = "1.0")
 public class ConsoleLauncher {
 
-	public static void main(String... args) {
-		CommandFacade facade = newCommandFacade(CustomClassLoaderCloseStrategy.KEEP_OPEN);
-		CommandResult<?> result = facade.run(args);
-		System.exit(result.getExitCode());
-	}
+    public static void main(String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@API(status = INTERNAL, since = "1.0")
-	public static CommandResult<?> run(PrintWriter out, PrintWriter err, String... args) {
-		CommandFacade facade = newCommandFacade(CustomClassLoaderCloseStrategy.CLOSE_AFTER_CALLING_LAUNCHER);
-		return facade.run(args, out, err);
-	}
+    @API(status = INTERNAL, since = "1.0")
+    public static CommandResult<?> run(PrintWriter out, PrintWriter err, String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static CommandFacade newCommandFacade(CustomClassLoaderCloseStrategy classLoaderCleanupStrategy) {
-		return new CommandFacade((discoveryOptions, outputOptions) -> new ConsoleTestExecutor(discoveryOptions,
-			outputOptions, classLoaderCleanupStrategy));
-	}
+    private static CommandFacade newCommandFacade(CustomClassLoaderCloseStrategy classLoaderCleanupStrategy) {
+        return new CommandFacade((discoveryOptions, outputOptions) -> new ConsoleTestExecutor(discoveryOptions, outputOptions, classLoaderCleanupStrategy));
+    }
 
-	private ConsoleLauncher() {
-	}
-
+    private ConsoleLauncher() {
+    }
 }

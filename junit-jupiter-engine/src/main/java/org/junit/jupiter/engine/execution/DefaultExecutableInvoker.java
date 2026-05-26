@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.engine.execution.ParameterResolutionUtils.resolveParameters;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ExecutableInvoker;
@@ -31,28 +28,23 @@ import org.junit.platform.commons.util.ReflectionUtils;
 @API(status = INTERNAL, since = "5.9")
 public class DefaultExecutableInvoker implements ExecutableInvoker {
 
-	private final ExtensionContext extensionContext;
-	private final ExtensionRegistry extensionRegistry;
+    private final ExtensionContext extensionContext;
 
-	public DefaultExecutableInvoker(ExtensionContext extensionContext, ExtensionRegistry extensionRegistry) {
-		this.extensionContext = extensionContext;
-		this.extensionRegistry = extensionRegistry;
-	}
+    private final ExtensionRegistry extensionRegistry;
 
-	@Override
-	public <T> T invoke(Constructor<T> constructor, @Nullable Object outerInstance) {
-		@Nullable
-		Object[] arguments = resolveParameters(constructor, Optional.empty(), Optional.ofNullable(outerInstance),
-			extensionContext, extensionRegistry);
-		return ReflectionUtils.newInstance(constructor, arguments);
-	}
+    public DefaultExecutableInvoker(ExtensionContext extensionContext, ExtensionRegistry extensionRegistry) {
+        this.extensionContext = extensionContext;
+        this.extensionRegistry = extensionRegistry;
+    }
 
-	@Override
-	public @Nullable Object invoke(Method method, @Nullable Object target) {
-		@Nullable
-		Object[] arguments = resolveParameters(method, Optional.ofNullable(target), extensionContext,
-			extensionRegistry);
-		return MethodReflectionUtils.invoke(method, target, arguments);
-	}
+    @Override
+    public <T> T invoke(Constructor<T> constructor, @Nullable Object outerInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    @Nullable
+    public Object invoke(Method method, @Nullable Object target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

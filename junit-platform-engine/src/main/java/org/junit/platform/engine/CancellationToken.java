@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
-
 import org.apiguardian.api.API;
 
 /**
@@ -33,37 +31,36 @@ import org.apiguardian.api.API;
 @API(status = EXPERIMENTAL, since = "6.0")
 public sealed interface CancellationToken permits RegularCancellationToken, DisabledCancellationToken {
 
-	/**
-	 * Create a new, uncancelled cancellation token.
-	 */
-	static CancellationToken create() {
-		return new RegularCancellationToken();
-	}
+    /**
+     * Create a new, uncancelled cancellation token.
+     */
+    static CancellationToken create() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get a new cancellation token that cannot be cancelled.
-	 *
-	 * <p>This is only useful for cases when a cancellation token is required
-	 * but is not supported or irrelevant, for example, in tests.
-	 */
-	static CancellationToken disabled() {
-		return DisabledCancellationToken.INSTANCE;
-	}
+    /**
+     * Get a new cancellation token that cannot be cancelled.
+     *
+     * <p>This is only useful for cases when a cancellation token is required
+     * but is not supported or irrelevant, for example, in tests.
+     */
+    static CancellationToken disabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * {@return whether cancellation has been requested}
-	 *
-	 * <p>Once this method returns {@code true}, it will never return
-	 * {@code false} in a subsequent call.
-	 */
-	boolean isCancellationRequested();
+    /**
+     * {@return whether cancellation has been requested}
+     *
+     * <p>Once this method returns {@code true}, it will never return
+     * {@code false} in a subsequent call.
+     */
+    boolean isCancellationRequested();
 
-	/**
-	 * Request cancellation.
-	 *
-	 * <p>This will call subsequent calls to {@link #isCancellationRequested()}
-	 * to return {@code true}.
-	 */
-	void cancel();
-
+    /**
+     * Request cancellation.
+     *
+     * <p>This will call subsequent calls to {@link #isCancellationRequested()}
+     * to return {@code true}.
+     */
+    void cancel();
 }

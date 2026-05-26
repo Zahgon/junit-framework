@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import static java.util.Collections.emptySet;
 import static org.junit.platform.engine.support.discovery.SelectorResolver.Resolution.unresolved;
 import static org.junit.vintage.engine.descriptor.VintageTestDescriptor.SEGMENT_TYPE_RUNNER;
-
 import java.util.Optional;
-
 import org.junit.platform.commons.JUnitException;
 import org.junit.platform.commons.support.ReflectionSupport;
 import org.junit.platform.commons.support.scanning.ClassFilter;
@@ -33,54 +30,40 @@ import org.junit.vintage.engine.descriptor.RunnerTestDescriptor;
  */
 class ClassSelectorResolver implements SelectorResolver {
 
-	private static final DefensiveAllDefaultPossibilitiesBuilder RUNNER_BUILDER = new DefensiveAllDefaultPossibilitiesBuilder();
+    private static final DefensiveAllDefaultPossibilitiesBuilder RUNNER_BUILDER = new DefensiveAllDefaultPossibilitiesBuilder();
 
-	private final ClassFilter classFilter;
+    private final ClassFilter classFilter;
 
-	ClassSelectorResolver(ClassFilter classFilter) {
-		this.classFilter = classFilter;
-	}
+    ClassSelectorResolver(ClassFilter classFilter) {
+        this.classFilter = classFilter;
+    }
 
-	@Override
-	public Resolution resolve(ClassSelector selector, Context context) {
-		if (classFilter.match(selector.getClassName())) {
-			return resolveTestClassThatPassedNameFilter(selector.getJavaClass(), context);
-		}
-		return unresolved();
-	}
+    @Override
+    public Resolution resolve(ClassSelector selector, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Resolution resolve(UniqueIdSelector selector, Context context) {
-		Segment lastSegment = selector.getUniqueId().getLastSegment();
-		if (SEGMENT_TYPE_RUNNER.equals(lastSegment.getType())) {
-			String testClassName = lastSegment.getValue();
-			if (classFilter.match(testClassName)) {
-				Class<?> testClass = ReflectionSupport.tryToLoadClass(testClassName)//
-						.getNonNullOrThrow(cause -> new JUnitException("Unknown class: " + testClassName, cause));
-				return resolveTestClassThatPassedNameFilter(testClass, context);
-			}
-		}
-		return unresolved();
-	}
+    @Override
+    public Resolution resolve(UniqueIdSelector selector, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Resolution resolveTestClassThatPassedNameFilter(Class<?> testClass, Context context) {
-		if (!classFilter.match(testClass)) {
-			return unresolved();
-		}
-		Runner runner = RUNNER_BUILDER.safeRunnerForClass(testClass);
-		if (runner == null) {
-			return unresolved();
-		}
-		return context.addToParent(parent -> Optional.of(createRunnerTestDescriptor(parent, testClass, runner))).map(
-			runnerTestDescriptor -> Match.exact(runnerTestDescriptor, () -> {
-				runnerTestDescriptor.clearFilters();
-				return emptySet();
-			})).map(Resolution::match).orElse(unresolved());
-	}
+    private Resolution resolveTestClassThatPassedNameFilter(Class<?> testClass, Context context) {
+        if (!classFilter.match(testClass)) {
+            return unresolved();
+        }
+        Runner runner = RUNNER_BUILDER.safeRunnerForClass(testClass);
+        if (runner == null) {
+            return unresolved();
+        }
+        return context.addToParent(parent -> Optional.of(createRunnerTestDescriptor(parent, testClass, runner))).map(runnerTestDescriptor -> Match.exact(runnerTestDescriptor, () -> {
+            runnerTestDescriptor.clearFilters();
+            return emptySet();
+        })).map(Resolution::match).orElse(unresolved());
+    }
 
-	private RunnerTestDescriptor createRunnerTestDescriptor(TestDescriptor parent, Class<?> testClass, Runner runner) {
-		UniqueId uniqueId = parent.getUniqueId().append(SEGMENT_TYPE_RUNNER, testClass.getName());
-		return new RunnerTestDescriptor(uniqueId, testClass, runner, RUNNER_BUILDER.isIgnored(runner));
-	}
-
+    private RunnerTestDescriptor createRunnerTestDescriptor(TestDescriptor parent, Class<?> testClass, Runner runner) {
+        UniqueId uniqueId = parent.getUniqueId().append(SEGMENT_TYPE_RUNNER, testClass.getName());
+        return new RunnerTestDescriptor(uniqueId, testClass, runner, RUNNER_BUILDER.isIgnored(runner));
+    }
 }

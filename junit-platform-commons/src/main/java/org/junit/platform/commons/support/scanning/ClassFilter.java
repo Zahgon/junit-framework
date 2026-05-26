@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.support.scanning;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.util.function.Predicate;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
@@ -27,64 +24,64 @@ import org.junit.platform.commons.annotation.Contract;
 @API(status = MAINTAINED, since = "1.13.3")
 public class ClassFilter {
 
-	/**
-	 * Create a {@link ClassFilter} instance that accepts all names but filters classes.
-	 *
-	 * @param classPredicate the class type predicate; never {@code null}
-	 * @return an instance of {@code ClassFilter}; never {@code null}
-	 */
-	public static ClassFilter of(Predicate<Class<?>> classPredicate) {
-		return of(name -> true, classPredicate);
-	}
+    /**
+     * Create a {@link ClassFilter} instance that accepts all names but filters classes.
+     *
+     * @param classPredicate the class type predicate; never {@code null}
+     * @return an instance of {@code ClassFilter}; never {@code null}
+     */
+    public static ClassFilter of(Predicate<Class<?>> classPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a {@link ClassFilter} instance that filters by names and classes.
-	 *
-	 * @param namePredicate the class name predicate; never {@code null}
-	 * @param classPredicate the class type predicate; never {@code null}
-	 * @return an instance of {@code ClassFilter}; never {@code null}
-	 */
-	public static ClassFilter of(Predicate<String> namePredicate, Predicate<Class<?>> classPredicate) {
-		return new ClassFilter(namePredicate, classPredicate);
-	}
+    /**
+     * Create a {@link ClassFilter} instance that filters by names and classes.
+     *
+     * @param namePredicate the class name predicate; never {@code null}
+     * @param classPredicate the class type predicate; never {@code null}
+     * @return an instance of {@code ClassFilter}; never {@code null}
+     */
+    public static ClassFilter of(Predicate<String> namePredicate, Predicate<Class<?>> classPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final Predicate<String> namePredicate;
-	private final Predicate<Class<?>> classPredicate;
+    private final Predicate<String> namePredicate;
 
-	private ClassFilter(Predicate<String> namePredicate, Predicate<Class<?>> classPredicate) {
-		this.namePredicate = checkNotNull(namePredicate, "name predicate");
-		this.classPredicate = checkNotNull(classPredicate, "class predicate");
-	}
+    private final Predicate<Class<?>> classPredicate;
 
-	// Cannot use Preconditions due to package cycle
-	@Contract("null, _ -> fail; !null, _ -> param1")
-	private static <T> T checkNotNull(@Nullable T input, String title) {
-		if (input == null) {
-			throw new PreconditionViolationException(title + " must not be null");
-		}
-		return input;
-	}
+    private ClassFilter(Predicate<String> namePredicate, Predicate<Class<?>> classPredicate) {
+        this.namePredicate = checkNotNull(namePredicate, "name predicate");
+        this.classPredicate = checkNotNull(classPredicate, "class predicate");
+    }
 
-	/**
-	 * Test the given name using the stored name predicate.
-	 *
-	 * @param name the name to test; never {@code null}
-	 * @return {@code true} if the input name matches the predicate, otherwise
-	 * {@code false}
-	 */
-	public boolean match(String name) {
-		return namePredicate.test(name);
-	}
+    // Cannot use Preconditions due to package cycle
+    @Contract("null, _ -> fail; !null, _ -> param1")
+    private static <T> T checkNotNull(@Nullable T input, String title) {
+        if (input == null) {
+            throw new PreconditionViolationException(title + " must not be null");
+        }
+        return input;
+    }
 
-	/**
-	 * Test the given class using the stored class predicate.
-	 *
-	 * @param type the type to test; never {@code null}
-	 * @return {@code true} if the input type matches the predicate, otherwise
-	 * {@code false}
-	 */
-	public boolean match(Class<?> type) {
-		return classPredicate.test(type);
-	}
+    /**
+     * Test the given name using the stored name predicate.
+     *
+     * @param name the name to test; never {@code null}
+     * @return {@code true} if the input name matches the predicate, otherwise
+     * {@code false}
+     */
+    public boolean match(String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    /**
+     * Test the given class using the stored class predicate.
+     *
+     * @param type the type to test; never {@code null}
+     * @return {@code true} if the input type matches the predicate, otherwise
+     * {@code false}
+     */
+    public boolean match(Class<?> type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

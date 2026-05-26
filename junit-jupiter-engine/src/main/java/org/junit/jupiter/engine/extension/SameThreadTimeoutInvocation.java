@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import java.util.List;
@@ -15,7 +14,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeoutException;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
 import org.junit.platform.commons.util.UnrecoverableExceptions;
@@ -25,74 +23,47 @@ import org.junit.platform.commons.util.UnrecoverableExceptions;
  */
 class SameThreadTimeoutInvocation<T extends @Nullable Object> implements Invocation<T> {
 
-	private final TimeoutInvocationParameters<T> parameters;
-	private final ScheduledExecutorService executor;
+    private final TimeoutInvocationParameters<T> parameters;
 
-	SameThreadTimeoutInvocation(TimeoutInvocationParameters<T> parameters, ScheduledExecutorService executor) {
-		this.parameters = parameters;
-		this.executor = executor;
-	}
+    private final ScheduledExecutorService executor;
 
-	@SuppressWarnings("NullAway")
-	@Override
-	public T proceed() throws Throwable {
-		InterruptTask interruptTask = new InterruptTask(Thread.currentThread(), parameters.preInterruptCallback());
-		var timeout = parameters.timeout();
-		ScheduledFuture<?> future = executor.schedule(interruptTask, timeout.value(), timeout.unit());
-		Throwable failure = null;
-		T result = null;
-		try {
-			result = parameters.invocation().proceed();
-		}
-		catch (Throwable t) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(t);
-			failure = t;
-		}
-		finally {
-			boolean cancelled = future.cancel(false);
-			if (!cancelled) {
-				future.get();
-			}
-			if (interruptTask.executed) {
-				Thread.interrupted();
-				failure = newTimeoutException(failure);
-				interruptTask.attachSuppressedExceptions(failure);
-			}
-		}
-		if (failure != null) {
-			throw failure;
-		}
-		return result;
-	}
+    SameThreadTimeoutInvocation(TimeoutInvocationParameters<T> parameters, ScheduledExecutorService executor) {
+        this.parameters = parameters;
+        this.executor = executor;
+    }
 
-	private TimeoutException newTimeoutException(@Nullable Throwable failure) {
-		return TimeoutExceptionFactory.create(parameters.descriptionSupplier().get(), parameters.timeout(),
-			parameters.threadDumpEnabled(), failure);
-	}
+    @SuppressWarnings("NullAway")
+    @Override
+    public T proceed() throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static class InterruptTask implements Runnable {
-		private final PreInterruptCallbackInvocation preInterruptCallback;
-		private final List<Throwable> exceptionsDuringInterruption = new CopyOnWriteArrayList<>();
-		private final Thread thread;
-		private volatile boolean executed;
+    private TimeoutException newTimeoutException(@Nullable Throwable failure) {
+        return TimeoutExceptionFactory.create(parameters.descriptionSupplier().get(), parameters.timeout(), parameters.threadDumpEnabled(), failure);
+    }
 
-		InterruptTask(Thread thread, PreInterruptCallbackInvocation preInterruptCallback) {
-			this.thread = thread;
-			this.preInterruptCallback = preInterruptCallback;
-		}
+    static class InterruptTask implements Runnable {
 
-		@Override
-		public void run() {
-			executed = true;
-			preInterruptCallback.executePreInterruptCallback(thread, exceptionsDuringInterruption::add);
-			thread.interrupt();
-		}
+        private final PreInterruptCallbackInvocation preInterruptCallback;
 
-		void attachSuppressedExceptions(Throwable outerException) {
-			for (Throwable throwable : exceptionsDuringInterruption) {
-				outerException.addSuppressed(throwable);
-			}
-		}
-	}
+        private final List<Throwable> exceptionsDuringInterruption = new CopyOnWriteArrayList<>();
 
+        private final Thread thread;
+
+        private volatile boolean executed;
+
+        InterruptTask(Thread thread, PreInterruptCallbackInvocation preInterruptCallback) {
+            this.thread = thread;
+            this.preInterruptCallback = preInterruptCallback;
+        }
+
+        @Override
+        public void run() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        void attachSuppressedExceptions(Throwable outerException) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

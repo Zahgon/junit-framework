@@ -7,20 +7,18 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.support.conversion;
 
 class StringToEnumConverter implements StringToObjectConverter {
 
-	@Override
-	public boolean canConvertTo(Class<?> targetType) {
-		return targetType.isEnum();
-	}
+    @Override
+    public boolean canConvertTo(Class<?> targetType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public Enum convert(String source, Class targetType) throws Exception {
-		return Enum.valueOf(targetType, source);
-	}
-
+    @Override
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public Enum convert(String source, Class targetType) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

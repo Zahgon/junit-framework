@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.List;
-
 import org.apiguardian.api.API;
 import org.junit.platform.engine.ConfigurationParameters;
 import org.junit.platform.engine.DiscoveryFilter;
@@ -59,43 +56,42 @@ import org.junit.platform.engine.EngineDiscoveryRequest;
 @API(status = STABLE, since = "1.0")
 public interface LauncherDiscoveryRequest extends EngineDiscoveryRequest {
 
-	/**
-	 * Get the {@code EngineFilters} for this request.
-	 *
-	 * <p>The returned filters are to be combined using AND semantics, i.e. all
-	 * of them have to include an engine for it to contribute to the test plan.
-	 *
-	 * @return the list of {@code EngineFilters} for this request; never
-	 * {@code null} but potentially empty
-	 */
-	List<EngineFilter> getEngineFilters();
+    /**
+     * Get the {@code EngineFilters} for this request.
+     *
+     * <p>The returned filters are to be combined using AND semantics, i.e. all
+     * of them have to include an engine for it to contribute to the test plan.
+     *
+     * @return the list of {@code EngineFilters} for this request; never
+     * {@code null} but potentially empty
+     */
+    List<EngineFilter> getEngineFilters();
 
-	/**
-	 * Get the {@code PostDiscoveryFilters} for this request.
-	 *
-	 * <p>The returned filters are to be combined using AND semantics, i.e. all
-	 * of them have to include a {@code TestDescriptor} for it to end up in the
-	 * test plan.
-	 *
-	 * @return the list of {@code PostDiscoveryFilters} for this request; never
-	 * {@code null} but potentially empty
-	 */
-	List<PostDiscoveryFilter> getPostDiscoveryFilters();
+    /**
+     * Get the {@code PostDiscoveryFilters} for this request.
+     *
+     * <p>The returned filters are to be combined using AND semantics, i.e. all
+     * of them have to include a {@code TestDescriptor} for it to end up in the
+     * test plan.
+     *
+     * @return the list of {@code PostDiscoveryFilters} for this request; never
+     * {@code null} but potentially empty
+     */
+    List<PostDiscoveryFilter> getPostDiscoveryFilters();
 
-	/**
-	 * Get the {@link LauncherDiscoveryListener} for this request.
-	 *
-	 * <p>The default implementation returns a no-op listener that ignores all
-	 * calls so that engines that call this methods can be used with an earlier
-	 * version of the JUnit Platform that did not yet include it.
-	 *
-	 * @return the discovery listener; never {@code null}
-	 * @since 1.6
-	 */
-	@API(status = STABLE, since = "1.10")
-	@Override
-	default LauncherDiscoveryListener getDiscoveryListener() {
-		return LauncherDiscoveryListener.NOOP;
-	}
-
+    /**
+     * Get the {@link LauncherDiscoveryListener} for this request.
+     *
+     * <p>The default implementation returns a no-op listener that ignores all
+     * calls so that engines that call this methods can be used with an earlier
+     * version of the JUnit Platform that did not yet include it.
+     *
+     * @return the discovery listener; never {@code null}
+     * @since 1.6
+     */
+    @API(status = STABLE, since = "1.10")
+    @Override
+    default LauncherDiscoveryListener getDiscoveryListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

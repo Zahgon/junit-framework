@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Predicate;
-
 import org.junit.platform.commons.PreconditionViolationException;
 import org.junit.platform.engine.UniqueId;
 import org.junit.platform.launcher.TestIdentifier;
@@ -25,85 +23,81 @@ import org.junit.platform.launcher.TestPlan;
  */
 class InternalTestPlan extends TestPlan {
 
-	private final AtomicBoolean executionStarted = new AtomicBoolean(false);
-	private final LauncherDiscoveryResult discoveryResult;
-	private final TestPlan delegate;
+    private final AtomicBoolean executionStarted = new AtomicBoolean(false);
 
-	static InternalTestPlan from(LauncherDiscoveryResult discoveryResult) {
-		TestPlan delegate = TestPlan.from(discoveryResult.containsCriticalIssuesOrContainsTests(),
-			discoveryResult.getEngineTestDescriptors(), discoveryResult.getConfigurationParameters(),
-			discoveryResult.getOutputDirectoryCreator());
-		return new InternalTestPlan(discoveryResult, delegate);
-	}
+    private final LauncherDiscoveryResult discoveryResult;
 
-	private InternalTestPlan(LauncherDiscoveryResult discoveryResult, TestPlan delegate) {
-		super(delegate.containsTests(), delegate.getConfigurationParameters(), delegate.getOutputDirectoryCreator());
-		this.discoveryResult = discoveryResult;
-		this.delegate = delegate;
-	}
+    private final TestPlan delegate;
 
-	void markStarted() {
-		if (!executionStarted.compareAndSet(false, true)) {
-			throw new PreconditionViolationException("TestPlan must only be executed once");
-		}
-	}
+    static InternalTestPlan from(LauncherDiscoveryResult discoveryResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	LauncherDiscoveryResult getDiscoveryResult() {
-		return discoveryResult;
-	}
+    private InternalTestPlan(LauncherDiscoveryResult discoveryResult, TestPlan delegate) {
+        super(delegate.containsTests(), delegate.getConfigurationParameters(), delegate.getOutputDirectoryCreator());
+        this.discoveryResult = discoveryResult;
+        this.delegate = delegate;
+    }
 
-	public TestPlan getDelegate() {
-		return delegate;
-	}
+    void markStarted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void addInternal(TestIdentifier testIdentifier) {
-		delegate.addInternal(testIdentifier);
-	}
+    LauncherDiscoveryResult getDiscoveryResult() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void removeInternal(UniqueId uniqueId) {
-		delegate.removeInternal(uniqueId);
-	}
+    public TestPlan getDelegate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<TestIdentifier> getRoots() {
-		return delegate.getRoots();
-	}
+    @Override
+    public void addInternal(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<TestIdentifier> getParent(TestIdentifier child) {
-		return delegate.getParent(child);
-	}
+    @Override
+    public void removeInternal(UniqueId uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<TestIdentifier> getChildren(TestIdentifier parent) {
-		return delegate.getChildren(parent);
-	}
+    @Override
+    public Set<TestIdentifier> getRoots() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<TestIdentifier> getChildren(UniqueId parentId) {
-		return delegate.getChildren(parentId);
-	}
+    @Override
+    public Optional<TestIdentifier> getParent(TestIdentifier child) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TestIdentifier getTestIdentifier(UniqueId uniqueId) {
-		return delegate.getTestIdentifier(uniqueId);
-	}
+    @Override
+    public Set<TestIdentifier> getChildren(TestIdentifier parent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public long countTestIdentifiers(Predicate<? super TestIdentifier> predicate) {
-		return delegate.countTestIdentifiers(predicate);
-	}
+    @Override
+    public Set<TestIdentifier> getChildren(UniqueId parentId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<TestIdentifier> getDescendants(TestIdentifier parent) {
-		return delegate.getDescendants(parent);
-	}
+    @Override
+    public TestIdentifier getTestIdentifier(UniqueId uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean containsTests() {
-		return delegate.containsTests();
-	}
+    @Override
+    public long countTestIdentifiers(Predicate<? super TestIdentifier> predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public Set<TestIdentifier> getDescendants(TestIdentifier parent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean containsTests() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

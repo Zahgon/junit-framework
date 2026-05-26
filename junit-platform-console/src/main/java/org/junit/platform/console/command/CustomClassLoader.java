@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.net.URLClassLoader;
@@ -21,15 +20,15 @@ import java.net.URLClassLoader;
  */
 class CustomClassLoader extends ClassLoader {
 
-	static {
-		ClassLoader.registerAsParallelCapable();
-	}
+    static {
+        ClassLoader.registerAsParallelCapable();
+    }
 
-	CustomClassLoader(URLClassLoader parent) {
-		super(parent);
-	}
+    CustomClassLoader(URLClassLoader parent) {
+        super(parent);
+    }
 
-	void close() throws Exception {
-		((URLClassLoader) getParent()).close();
-	}
+    void close() throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

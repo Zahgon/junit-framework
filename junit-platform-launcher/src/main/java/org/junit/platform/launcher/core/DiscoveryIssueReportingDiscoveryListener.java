@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static org.junit.platform.commons.util.UnrecoverableExceptions.rethrowIfUnrecoverable;
 import static org.junit.platform.engine.SelectorResolutionResult.Status.FAILED;
 import static org.junit.platform.engine.SelectorResolutionResult.Status.UNRESOLVED;
-
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.logging.Logger;
 import org.junit.platform.commons.logging.LoggerFactory;
@@ -48,84 +45,78 @@ import org.junit.platform.launcher.LauncherDiscoveryListener;
  */
 class DiscoveryIssueReportingDiscoveryListener extends DelegatingLauncherDiscoveryListener {
 
-	private static final Logger logger = LoggerFactory.getLogger(DiscoveryIssueReportingDiscoveryListener.class);
+    private static final Logger logger = LoggerFactory.getLogger(DiscoveryIssueReportingDiscoveryListener.class);
 
-	DiscoveryIssueReportingDiscoveryListener(LauncherDiscoveryListener delegate) {
-		super(delegate);
-	}
+    DiscoveryIssueReportingDiscoveryListener(LauncherDiscoveryListener delegate) {
+        super(delegate);
+    }
 
-	@Override
-	public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
-		super.selectorProcessed(engineId, selector, result);
-		reportIssue(engineId, selector, result) //
-				.ifPresent(issue -> issueEncountered(engineId, issue));
-	}
+    @Override
+    public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<DiscoveryIssue> reportIssue(UniqueId engineId, DiscoverySelector selector,
-			SelectorResolutionResult result) {
-		if (result.getStatus() == FAILED) {
-			DiscoveryIssue issue = DiscoveryIssue.builder(Severity.ERROR, selector + " resolution failed") //
-					.cause(result.getThrowable()) //
-					.source(toSource(selector)) //
-					.build();
-			return Optional.of(issue);
-		}
-		else if (result.getStatus() == UNRESOLVED && selector instanceof UniqueIdSelector uniqueIdSelector) {
-			UniqueId uniqueId = uniqueIdSelector.getUniqueId();
-			if (uniqueId.hasPrefix(engineId)) {
-				DiscoveryIssue issue = DiscoveryIssue.create(Severity.ERROR, selector + " could not be resolved");
-				return Optional.of(issue);
-			}
-		}
-		return Optional.empty();
-	}
+    private Optional<DiscoveryIssue> reportIssue(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
+        if (result.getStatus() == FAILED) {
+            DiscoveryIssue issue = //
+            DiscoveryIssue.builder(Severity.ERROR, selector + " resolution failed").cause(//
+            result.getThrowable()).source(//
+            toSource(selector)).build();
+            return Optional.of(issue);
+        } else if (result.getStatus() == UNRESOLVED && selector instanceof UniqueIdSelector uniqueIdSelector) {
+            UniqueId uniqueId = uniqueIdSelector.getUniqueId();
+            if (uniqueId.hasPrefix(engineId)) {
+                DiscoveryIssue issue = DiscoveryIssue.create(Severity.ERROR, selector + " could not be resolved");
+                return Optional.of(issue);
+            }
+        }
+        return Optional.empty();
+    }
 
-	private static @Nullable TestSource toSource(DiscoverySelector selector) {
-		if (selector instanceof ClassSelector classSelector) {
-			return ClassSource.from(classSelector.getClassName());
-		}
-		if (selector instanceof MethodSelector methodSelector) {
-			return MethodSource.from(methodSelector.getClassName(), methodSelector.getMethodName(),
-				methodSelector.getParameterTypeNames());
-		}
-		if (selector instanceof ClasspathResourceSelector resourceSelector) {
-			String resourceName = resourceSelector.getClasspathResourceName();
-			return resourceSelector.getPosition() //
-					.map(DiscoveryIssueReportingDiscoveryListener::convert) //
-					.map(position -> ClasspathResourceSource.from(resourceName, position)) //
-					.orElseGet(() -> ClasspathResourceSource.from(resourceName));
-		}
-		if (selector instanceof PackageSelector packageSelector) {
-			return PackageSource.from(packageSelector.getPackageName());
-		}
-		try {
-			// Both FileSource and DirectorySource call File.getCanonicalFile() to normalize the reported file which
-			// can throw an exception for certain file names on certain file systems. UriSource.from(...) is affected
-			// as well because it may return a FileSource or DirectorySource
-			if (selector instanceof FileSelector fileSelector) {
-				return fileSelector.getPosition() //
-						.map(DiscoveryIssueReportingDiscoveryListener::convert) //
-						.map(position -> FileSource.from(fileSelector.getFile(), position)) //
-						.orElseGet(() -> FileSource.from(fileSelector.getFile()));
-			}
-			if (selector instanceof DirectorySelector directorySelector) {
-				return DirectorySource.from(directorySelector.getDirectory());
-			}
-			if (selector instanceof UriSelector uriSelector) {
-				return UriSource.from(uriSelector.getUri());
-			}
-		}
-		catch (Exception ex) {
-			rethrowIfUnrecoverable(ex);
-			logger.warn(ex, () -> "Failed to convert DiscoverySelector [%s] into TestSource".formatted(selector));
-		}
-		return null;
-	}
+    @Nullable
+    private static TestSource toSource(DiscoverySelector selector) {
+        if (selector instanceof ClassSelector classSelector) {
+            return ClassSource.from(classSelector.getClassName());
+        }
+        if (selector instanceof MethodSelector methodSelector) {
+            return MethodSource.from(methodSelector.getClassName(), methodSelector.getMethodName(), methodSelector.getParameterTypeNames());
+        }
+        if (selector instanceof ClasspathResourceSelector resourceSelector) {
+            String resourceName = resourceSelector.getClasspathResourceName();
+            return //
+            resourceSelector.getPosition().map(//
+            DiscoveryIssueReportingDiscoveryListener::convert).map(//
+            position -> ClasspathResourceSource.from(resourceName, position)).orElseGet(() -> ClasspathResourceSource.from(resourceName));
+        }
+        if (selector instanceof PackageSelector packageSelector) {
+            return PackageSource.from(packageSelector.getPackageName());
+        }
+        try {
+            // Both FileSource and DirectorySource call File.getCanonicalFile() to normalize the reported file which
+            // can throw an exception for certain file names on certain file systems. UriSource.from(...) is affected
+            // as well because it may return a FileSource or DirectorySource
+            if (selector instanceof FileSelector fileSelector) {
+                return //
+                fileSelector.getPosition().map(//
+                DiscoveryIssueReportingDiscoveryListener::convert).map(//
+                position -> FileSource.from(fileSelector.getFile(), position)).orElseGet(() -> FileSource.from(fileSelector.getFile()));
+            }
+            if (selector instanceof DirectorySelector directorySelector) {
+                return DirectorySource.from(directorySelector.getDirectory());
+            }
+            if (selector instanceof UriSelector uriSelector) {
+                return UriSource.from(uriSelector.getUri());
+            }
+        } catch (Exception ex) {
+            rethrowIfUnrecoverable(ex);
+            logger.warn(ex, () -> "Failed to convert DiscoverySelector [%s] into TestSource".formatted(selector));
+        }
+        return null;
+    }
 
-	private static FilePosition convert(org.junit.platform.engine.discovery.FilePosition position) {
-		return position.getColumn() //
-				.map(column -> FilePosition.from(position.getLine(), column)) //
-				.orElseGet(() -> FilePosition.from(position.getLine()));
-	}
-
+    private static FilePosition convert(org.junit.platform.engine.discovery.FilePosition position) {
+        return //
+        position.getColumn().map(//
+        column -> FilePosition.from(position.getLine(), column)).orElseGet(() -> FilePosition.from(position.getLine()));
+    }
 }

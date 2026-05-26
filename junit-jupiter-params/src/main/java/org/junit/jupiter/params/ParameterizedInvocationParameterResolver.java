@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.lang.reflect.Executable;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -23,42 +21,36 @@ import org.junit.jupiter.api.extension.ParameterResolver;
  */
 abstract class ParameterizedInvocationParameterResolver implements ParameterResolver {
 
-	private final ResolverFacade resolverFacade;
-	private final EvaluatedArgumentSet arguments;
-	private final int invocationIndex;
-	private final ResolutionCache resolutionCache;
+    private final ResolverFacade resolverFacade;
 
-	ParameterizedInvocationParameterResolver(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments,
-			int invocationIndex, ResolutionCache resolutionCache) {
+    private final EvaluatedArgumentSet arguments;
 
-		this.resolverFacade = resolverFacade;
-		this.arguments = arguments;
-		this.invocationIndex = invocationIndex;
-		this.resolutionCache = resolutionCache;
-	}
+    private final int invocationIndex;
 
-	@Override
-	public final ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
-		return ExtensionContextScope.TEST_METHOD;
-	}
+    private final ResolutionCache resolutionCache;
 
-	@Override
-	public final boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+    ParameterizedInvocationParameterResolver(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
+        this.resolverFacade = resolverFacade;
+        this.arguments = arguments;
+        this.invocationIndex = invocationIndex;
+        this.resolutionCache = resolutionCache;
+    }
 
-		return isSupportedOnConstructorOrMethod(parameterContext.getDeclaringExecutable(), extensionContext) //
-				&& this.resolverFacade.isSupportedParameter(parameterContext, this.arguments);
+    @Override
+    public final ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	}
+    @Override
+    public final boolean supportsParameter(ParameterContext parameterContext, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final @Nullable Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
-			throws ParameterResolutionException {
+    @Override
+    @Nullable
+    public final Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext) throws ParameterResolutionException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return this.resolverFacade.resolve(parameterContext, extensionContext, this.arguments, this.invocationIndex,
-			this.resolutionCache);
-	}
-
-	protected abstract boolean isSupportedOnConstructorOrMethod(Executable declaringExecutable,
-			ExtensionContext extensionContext);
-
+    protected abstract boolean isSupportedOnConstructorOrMethod(Executable declaringExecutable, ExtensionContext extensionContext);
 }

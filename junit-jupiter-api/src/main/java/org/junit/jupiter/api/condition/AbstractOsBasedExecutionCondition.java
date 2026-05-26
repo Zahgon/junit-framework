@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import static org.junit.jupiter.api.extension.ConditionEvaluationResult.enabled;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
-
 import java.lang.annotation.Annotation;
-
 import org.junit.jupiter.api.extension.ConditionEvaluationResult;
 import org.junit.jupiter.api.extension.ExecutionCondition;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -26,45 +23,29 @@ import org.junit.jupiter.api.extension.ExtensionContext;
  */
 abstract class AbstractOsBasedExecutionCondition<A extends Annotation> implements ExecutionCondition {
 
-	static final String CURRENT_ARCHITECTURE = System.getProperty("os.arch");
-	static final String CURRENT_OS = System.getProperty("os.name");
+    static final String CURRENT_ARCHITECTURE = System.getProperty("os.arch");
 
-	private final Class<A> annotationType;
+    static final String CURRENT_OS = System.getProperty("os.name");
 
-	AbstractOsBasedExecutionCondition(Class<A> annotationType) {
-		this.annotationType = annotationType;
-	}
+    private final Class<A> annotationType;
 
-	@Override
-	public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
-		return findAnnotation(context.getElement(), this.annotationType) //
-				.map(this::evaluateExecutionCondition) //
-				.orElseGet(this::enabledByDefault);
-	}
+    AbstractOsBasedExecutionCondition(Class<A> annotationType) {
+        this.annotationType = annotationType;
+    }
 
-	abstract ConditionEvaluationResult evaluateExecutionCondition(A annotation);
+    @Override
+    public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	String createReason(boolean enabled, boolean osSpecified, boolean archSpecified) {
-		StringBuilder reason = new StringBuilder() //
-				.append(enabled ? "Enabled" : "Disabled") //
-				.append(osSpecified ? " on operating system: " : " on architecture: ");
+    abstract ConditionEvaluationResult evaluateExecutionCondition(A annotation);
 
-		if (osSpecified && archSpecified) {
-			reason.append("%s (%s)".formatted(CURRENT_OS, CURRENT_ARCHITECTURE));
-		}
-		else if (osSpecified) {
-			reason.append(CURRENT_OS);
-		}
-		else {
-			reason.append(CURRENT_ARCHITECTURE);
-		}
+    String createReason(boolean enabled, boolean osSpecified, boolean archSpecified) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return reason.toString();
-	}
-
-	private ConditionEvaluationResult enabledByDefault() {
-		String reason = "@%s is not present".formatted(this.annotationType.getSimpleName());
-		return enabled(reason);
-	}
-
+    private ConditionEvaluationResult enabledByDefault() {
+        String reason = "@%s is not present".formatted(this.annotationType.getSimpleName());
+        return enabled(reason);
+    }
 }

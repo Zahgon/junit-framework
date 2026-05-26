@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import org.junit.jupiter.api.extension.ExecutionCondition;
@@ -20,13 +19,12 @@ import org.junit.jupiter.api.extension.ExecutionCondition;
  */
 class EnabledForJreRangeCondition extends AbstractJreRangeCondition<EnabledForJreRange> {
 
-	EnabledForJreRangeCondition() {
-		super(EnabledForJreRange.class, EnabledForJreRange::disabledReason);
-	}
+    EnabledForJreRangeCondition() {
+        super(EnabledForJreRange.class, EnabledForJreRange::disabledReason);
+    }
 
-	@Override
-	boolean isEnabled(EnabledForJreRange range) {
-		return isCurrentVersionWithinRange(range.min(), range.max(), range.minVersion(), range.maxVersion());
-	}
-
+    @Override
+    boolean isEnabled(EnabledForJreRange range) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

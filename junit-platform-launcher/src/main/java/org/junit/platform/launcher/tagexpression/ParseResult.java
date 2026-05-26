@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.Optional;
 import java.util.function.Function;
-
 import org.apiguardian.api.API;
 
 /**
@@ -30,32 +27,28 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "1.1")
 public interface ParseResult {
 
-	/**
-	 * Return the parsed {@link TagExpression} or throw an exception with the
-	 * contained parse error.
-	 *
-	 * @param exceptionCreator will be called with the error message in case
-	 * this parse result contains a parse error; never {@code null}.
-	 */
-	default TagExpression tagExpressionOrThrow(Function<String, RuntimeException> exceptionCreator) {
-		if (errorMessage().isPresent()) {
-			throw exceptionCreator.apply(errorMessage().get());
-		}
-		return tagExpression().orElseThrow();
-	}
+    /**
+     * Return the parsed {@link TagExpression} or throw an exception with the
+     * contained parse error.
+     *
+     * @param exceptionCreator will be called with the error message in case
+     * this parse result contains a parse error; never {@code null}.
+     */
+    default TagExpression tagExpressionOrThrow(Function<String, RuntimeException> exceptionCreator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Return the contained parse error message, if any.
-	 */
-	default Optional<String> errorMessage() {
-		return Optional.empty();
-	}
+    /**
+     * Return the contained parse error message, if any.
+     */
+    default Optional<String> errorMessage() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Return the contained {@link TagExpression}, if any.
-	 */
-	default Optional<TagExpression> tagExpression() {
-		return Optional.empty();
-	}
-
+    /**
+     * Return the contained {@link TagExpression}, if any.
+     */
+    default Optional<TagExpression> tagExpression() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

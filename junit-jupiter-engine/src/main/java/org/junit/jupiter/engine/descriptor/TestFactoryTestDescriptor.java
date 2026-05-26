@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.engine.descriptor.MethodSourceSupport.METHOD_SCHEME;
 import static org.junit.platform.engine.support.descriptor.ClassSource.CLASS_SCHEME;
 import static org.junit.platform.engine.support.descriptor.ClasspathResourceSource.CLASSPATH_SCHEME;
-
 import java.lang.reflect.Method;
 import java.net.URI;
 import java.util.Iterator;
@@ -23,7 +21,6 @@ import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DynamicContainer;
@@ -55,169 +52,105 @@ import org.junit.platform.engine.support.descriptor.UriSource;
 @API(status = INTERNAL, since = "5.0")
 public class TestFactoryTestDescriptor extends TestMethodTestDescriptor implements Filterable {
 
-	public static final String SEGMENT_TYPE = "test-factory";
-	public static final String DYNAMIC_CONTAINER_SEGMENT_TYPE = "dynamic-container";
-	public static final String DYNAMIC_TEST_SEGMENT_TYPE = "dynamic-test";
+    public static final String SEGMENT_TYPE = "test-factory";
 
-	private static final ReflectiveInterceptorCall<Method, @Nullable Object> interceptorCall = InvocationInterceptor::interceptTestFactoryMethod;
-	private static final InterceptingExecutableInvoker executableInvoker = new InterceptingExecutableInvoker();
+    public static final String DYNAMIC_CONTAINER_SEGMENT_TYPE = "dynamic-container";
 
-	private final DynamicDescendantFilter dynamicDescendantFilter;
+    public static final String DYNAMIC_TEST_SEGMENT_TYPE = "dynamic-test";
 
-	public TestFactoryTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method testMethod,
-			Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
-		super(uniqueId, testClass, testMethod, enclosingInstanceTypes, configuration);
-		this.dynamicDescendantFilter = new DynamicDescendantFilter();
-	}
+    private static final ReflectiveInterceptorCall<Method, @Nullable Object> interceptorCall = InvocationInterceptor::interceptTestFactoryMethod;
 
-	private TestFactoryTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod,
-			JupiterConfiguration configuration, DynamicDescendantFilter dynamicDescendantFilter) {
-		super(uniqueId, displayName, testClass, testMethod, configuration);
-		this.dynamicDescendantFilter = dynamicDescendantFilter;
-	}
+    private static final InterceptingExecutableInvoker executableInvoker = new InterceptingExecutableInvoker();
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    private final DynamicDescendantFilter dynamicDescendantFilter;
 
-	@Override
-	protected TestFactoryTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new TestFactoryTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), getDisplayName(), getTestClass(),
-			getTestMethod(), this.configuration, this.dynamicDescendantFilter.copy(uniqueIdTransformer));
-	}
+    public TestFactoryTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method testMethod, Supplier<List<Class<?>>> enclosingInstanceTypes, JupiterConfiguration configuration) {
+        super(uniqueId, testClass, testMethod, enclosingInstanceTypes, configuration);
+        this.dynamicDescendantFilter = new DynamicDescendantFilter();
+    }
 
-	// --- Filterable ----------------------------------------------------------
+    private TestFactoryTestDescriptor(UniqueId uniqueId, String displayName, Class<?> testClass, Method testMethod, JupiterConfiguration configuration, DynamicDescendantFilter dynamicDescendantFilter) {
+        super(uniqueId, displayName, testClass, testMethod, configuration);
+        this.dynamicDescendantFilter = dynamicDescendantFilter;
+    }
 
-	@Override
-	public DynamicDescendantFilter getDynamicDescendantFilter() {
-		return dynamicDescendantFilter;
-	}
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected TestFactoryTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    // --- Filterable ----------------------------------------------------------
+    @Override
+    public DynamicDescendantFilter getDynamicDescendantFilter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Type getType() {
-		return Type.CONTAINER;
-	}
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean mayRegisterTests() {
-		return true;
-	}
+    @Override
+    public boolean mayRegisterTests() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Node ----------------------------------------------------------------
+    // --- Node ----------------------------------------------------------------
+    @Override
+    protected void invokeTestMethod(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected void invokeTestMethod(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
-		ExtensionContext extensionContext = context.getExtensionContext();
+    @SuppressWarnings("unchecked")
+    private Stream<DynamicNode> toDynamicNodeStream(@Nullable Object testFactoryMethodResult) {
+        if (testFactoryMethodResult == null) {
+            throw new JUnitException("@TestFactory method must not return null");
+        }
+        if (testFactoryMethodResult instanceof DynamicNode node) {
+            return Stream.of(node);
+        }
+        return (Stream<DynamicNode>) CollectionUtils.toStream(testFactoryMethodResult);
+    }
 
-		context.getThrowableCollector().execute(() -> {
-			Object instance = extensionContext.getRequiredTestInstance();
-			Object testFactoryMethodResult = executableInvoker.<@Nullable Object> invoke(getTestMethod(), instance,
-				extensionContext, context.getExtensionRegistry(), interceptorCall);
-			TestSource defaultTestSource = getSource().orElseThrow(
-				() -> new JUnitException("Illegal state: TestSource must be present"));
-			try (Stream<DynamicNode> dynamicNodeStream = toDynamicNodeStream(testFactoryMethodResult)) {
-				int index = 1;
-				Iterator<DynamicNode> iterator = dynamicNodeStream.iterator();
-				while (iterator.hasNext()) {
-					DynamicNode dynamicNode = iterator.next();
-					Optional<JupiterTestDescriptor> descriptor = createDynamicDescriptor(this, dynamicNode, index,
-						defaultTestSource, getDynamicDescendantFilter(), configuration);
-					descriptor.ifPresent(dynamicTestExecutor::execute);
-					index++;
-				}
-			}
-			catch (ClassCastException ex) {
-				throw invalidReturnTypeException(ex);
-			}
-			dynamicTestExecutor.awaitFinished();
-		});
-	}
+    private JUnitException invalidReturnTypeException(Throwable cause) {
+        String message = "Objects produced by @TestFactory method '%s' must be of type %s.".formatted(getTestMethod().toGenericString(), DynamicNode.class.getName());
+        return new JUnitException(message, cause);
+    }
 
-	@SuppressWarnings("unchecked")
-	private Stream<DynamicNode> toDynamicNodeStream(@Nullable Object testFactoryMethodResult) {
-		if (testFactoryMethodResult == null) {
-			throw new JUnitException("@TestFactory method must not return null");
-		}
-		if (testFactoryMethodResult instanceof DynamicNode node) {
-			return Stream.of(node);
-		}
-		return (Stream<DynamicNode>) CollectionUtils.toStream(testFactoryMethodResult);
-	}
+    static Optional<JupiterTestDescriptor> createDynamicDescriptor(JupiterTestDescriptor parent, DynamicNode node, int index, TestSource defaultTestSource, DynamicDescendantFilter dynamicDescendantFilter, JupiterConfiguration configuration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private JUnitException invalidReturnTypeException(Throwable cause) {
-		String message = "Objects produced by @TestFactory method '%s' must be of type %s.".formatted(
-			getTestMethod().toGenericString(), DynamicNode.class.getName());
-		return new JUnitException(message, cause);
-	}
+    /**
+     * @since 5.3
+     */
+    static TestSource fromUri(URI uri) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Optional<JupiterTestDescriptor> createDynamicDescriptor(JupiterTestDescriptor parent, DynamicNode node,
-			int index, TestSource defaultTestSource, DynamicDescendantFilter dynamicDescendantFilter,
-			JupiterConfiguration configuration) {
+    /**
+     * Override {@link TestMethodTestDescriptor#nodeSkipped} as a no-op, since
+     * the {@code TestWatcher} API is not supported for {@code @TestFactory}
+     * containers.
+     *
+     * @since 5.4
+     */
+    @Override
+    public void nodeSkipped(JupiterEngineExecutionContext context, TestDescriptor descriptor, SkipResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		UniqueId uniqueId;
-		Supplier<JupiterTestDescriptor> descriptorCreator;
-		Optional<TestSource> customTestSource = node.getTestSourceUri().map(TestFactoryTestDescriptor::fromUri);
-		TestSource source = customTestSource.orElse(defaultTestSource);
-
-		if (node instanceof DynamicTest test) {
-			uniqueId = parent.getUniqueId().append(DYNAMIC_TEST_SEGMENT_TYPE, "#" + index);
-			descriptorCreator = () -> new DynamicTestTestDescriptor(uniqueId, index, test, source, configuration);
-		}
-		else {
-			DynamicContainer container = (DynamicContainer) node;
-			uniqueId = parent.getUniqueId().append(DYNAMIC_CONTAINER_SEGMENT_TYPE, "#" + index);
-			descriptorCreator = () -> new DynamicContainerTestDescriptor(uniqueId, index, container, source,
-				dynamicDescendantFilter.withoutIndexFiltering(), configuration);
-		}
-		if (dynamicDescendantFilter.test(uniqueId, index - 1)) {
-			JupiterTestDescriptor descriptor = descriptorCreator.get();
-			descriptor.setParent(parent);
-			return Optional.of(descriptor);
-		}
-		return Optional.empty();
-	}
-
-	/**
-	 * @since 5.3
-	 */
-	static TestSource fromUri(URI uri) {
-		Preconditions.notNull(uri, "URI must not be null");
-		if (CLASSPATH_SCHEME.equals(uri.getScheme())) {
-			return ClasspathResourceSource.from(uri);
-		}
-		if (CLASS_SCHEME.equals(uri.getScheme())) {
-			return ClassSource.from(uri);
-		}
-		if (METHOD_SCHEME.equals(uri.getScheme())) {
-			return MethodSourceSupport.from(uri);
-		}
-		return UriSource.from(uri);
-	}
-
-	/**
-	 * Override {@link TestMethodTestDescriptor#nodeSkipped} as a no-op, since
-	 * the {@code TestWatcher} API is not supported for {@code @TestFactory}
-	 * containers.
-	 *
-	 * @since 5.4
-	 */
-	@Override
-	public void nodeSkipped(JupiterEngineExecutionContext context, TestDescriptor descriptor, SkipResult result) {
-		/* no-op */
-	}
-
-	/**
-	 * Override {@link TestMethodTestDescriptor#nodeFinished} as a no-op, since
-	 * the {@code TestWatcher} API is not supported for {@code @TestFactory}
-	 * containers.
-	 *
-	 * @since 5.4
-	 */
-	@Override
-	public void nodeFinished(JupiterEngineExecutionContext context, TestDescriptor descriptor,
-			TestExecutionResult result) {
-
-		/* no-op */
-	}
-
+    /**
+     * Override {@link TestMethodTestDescriptor#nodeFinished} as a no-op, since
+     * the {@code TestWatcher} API is not supported for {@code @TestFactory}
+     * containers.
+     *
+     * @since 5.4
+     */
+    @Override
+    public void nodeFinished(JupiterEngineExecutionContext context, TestDescriptor descriptor, TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

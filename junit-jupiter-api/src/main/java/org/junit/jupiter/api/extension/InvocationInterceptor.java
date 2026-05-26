@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.extension;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.AfterAll;
@@ -63,191 +60,180 @@ import org.junit.jupiter.api.TestTemplate;
 @API(status = STABLE, since = "5.10")
 public interface InvocationInterceptor extends TestInstantiationAwareExtension {
 
-	/**
-	 * Intercept the invocation of a test class constructor.
-	 *
-	 * <p>Note that the test class may <em>not</em> have been initialized
-	 * (static initialization) when this method is invoked.
-	 *
-	 * <p>By default, the supplied {@link ExtensionContext} represents the test
-	 * class that's about to be constructed. Extensions may override
-	 * {@link #getTestInstantiationExtensionContextScope} to return
-	 * {@link ExtensionContextScope#TEST_METHOD TEST_METHOD} in order to change
-	 * the scope of the {@code ExtensionContext} to the test method, unless the
-	 * {@link TestInstance.Lifecycle#PER_CLASS PER_CLASS} lifecycle is used.
-	 * Changing the scope makes test-specific data available to the
-	 * implementation of this method and allows keeping state on the test level
-	 * by using the provided {@link ExtensionContext.Store Store} instance.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @param <T> the result type
-	 * @return the result of the invocation; never {@code null}
-	 * @throws Throwable in case of failure
-	 */
-	default <T> T interceptTestClassConstructor(Invocation<T> invocation,
-			ReflectiveInvocationContext<Constructor<T>> invocationContext, ExtensionContext extensionContext)
-			throws Throwable {
-		return invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a test class constructor.
+     *
+     * <p>Note that the test class may <em>not</em> have been initialized
+     * (static initialization) when this method is invoked.
+     *
+     * <p>By default, the supplied {@link ExtensionContext} represents the test
+     * class that's about to be constructed. Extensions may override
+     * {@link #getTestInstantiationExtensionContextScope} to return
+     * {@link ExtensionContextScope#TEST_METHOD TEST_METHOD} in order to change
+     * the scope of the {@code ExtensionContext} to the test method, unless the
+     * {@link TestInstance.Lifecycle#PER_CLASS PER_CLASS} lifecycle is used.
+     * Changing the scope makes test-specific data available to the
+     * implementation of this method and allows keeping state on the test level
+     * by using the provided {@link ExtensionContext.Store Store} instance.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @param <T> the result type
+     * @return the result of the invocation; never {@code null}
+     * @throws Throwable in case of failure
+     */
+    default <T> T interceptTestClassConstructor(Invocation<T> invocation, ReflectiveInvocationContext<Constructor<T>> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link BeforeAll @BeforeAll} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptBeforeAllMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link BeforeAll @BeforeAll} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptBeforeAllMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link BeforeEach @BeforeEach} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptBeforeEachMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link BeforeEach @BeforeEach} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptBeforeEachMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link Test @Test} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptTestMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link Test @Test} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptTestMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link TestFactory @TestFactory} method,
-	 * such as a {@link org.junit.jupiter.api.RepeatedTest @RepeatedTest} or
-	 * {@code @ParameterizedTest} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @param <T> the result type
-	 * @return the result of the invocation; potentially {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default <T extends @Nullable Object> T interceptTestFactoryMethod(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		return invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link TestFactory @TestFactory} method,
+     * such as a {@link org.junit.jupiter.api.RepeatedTest @RepeatedTest} or
+     * {@code @ParameterizedTest} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @param <T> the result type
+     * @return the result of the invocation; potentially {@code null}
+     * @throws Throwable in case of failures
+     */
+    default <T extends @Nullable Object> T interceptTestFactoryMethod(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link TestTemplate @TestTemplate} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptTestTemplateMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link TestTemplate @TestTemplate} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptTestTemplateMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of a {@link DynamicTest}.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	@API(status = STABLE, since = "5.11")
-	default void interceptDynamicTest(Invocation<@Nullable Void> invocation,
-			DynamicTestInvocationContext invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of a {@link DynamicTest}.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    @API(status = STABLE, since = "5.11")
+    default void interceptDynamicTest(Invocation<@Nullable Void> invocation, DynamicTestInvocationContext invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of an {@link AfterEach @AfterEach} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptAfterEachMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of an {@link AfterEach @AfterEach} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptAfterEachMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Intercept the invocation of an {@link AfterAll @AfterAll} method.
-	 *
-	 * @param invocation the invocation that is being intercepted; never
-	 * {@code null}
-	 * @param invocationContext the context of the invocation that is being
-	 * intercepted; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @throws Throwable in case of failures
-	 */
-	default void interceptAfterAllMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
-		invocation.proceed();
-	}
+    /**
+     * Intercept the invocation of an {@link AfterAll @AfterAll} method.
+     *
+     * @param invocation the invocation that is being intercepted; never
+     * {@code null}
+     * @param invocationContext the context of the invocation that is being
+     * intercepted; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @throws Throwable in case of failures
+     */
+    default void interceptAfterAllMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * An invocation that returns a result and may throw a {@link Throwable}.
-	 *
-	 * <p>This interface is not intended to be implemented by clients.
-	 *
-	 * @param <T> the result type
-	 * @since 5.5
-	 */
-	@API(status = STABLE, since = "5.10")
-	interface Invocation<T extends @Nullable Object> {
+    /**
+     * An invocation that returns a result and may throw a {@link Throwable}.
+     *
+     * <p>This interface is not intended to be implemented by clients.
+     *
+     * @param <T> the result type
+     * @since 5.5
+     */
+    @API(status = STABLE, since = "5.10")
+    interface Invocation<T extends @Nullable Object> {
 
-		/**
-		 * Proceed with this invocation.
-		 *
-		 * @return the result of this invocation; potentially {@code null}.
-		 * @throws Throwable in case the invocation failed
-		 */
-		T proceed() throws Throwable;
+        /**
+         * Proceed with this invocation.
+         *
+         * @return the result of this invocation; potentially {@code null}.
+         * @throws Throwable in case the invocation failed
+         */
+        T proceed() throws Throwable;
 
-		/**
-		 * Explicitly skip this invocation.
-		 *
-		 * <p>This allows to bypass the check that {@link #proceed()} must be
-		 * called at least once. The default implementation does nothing.
-		 */
-		@API(status = STABLE, since = "5.10")
-		default void skip() {
-			// do nothing
-		}
-	}
-
+        /**
+         * Explicitly skip this invocation.
+         *
+         * <p>This allows to bypass the check that {@link #proceed()} must be
+         * called at least once. The default implementation does nothing.
+         */
+        @API(status = STABLE, since = "5.10")
+        default void skip() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

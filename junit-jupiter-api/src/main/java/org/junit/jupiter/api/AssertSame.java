@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,35 +21,28 @@ import org.jspecify.annotations.Nullable;
  */
 class AssertSame {
 
-	private AssertSame() {
-		/* no-op */
-	}
+    private AssertSame() {
+        /* no-op */
+    }
 
-	static void assertSame(@Nullable Object expected, @Nullable Object actual) {
-		assertSame(expected, actual, (String) null);
-	}
+    static void assertSame(@Nullable Object expected, @Nullable Object actual) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertSame(@Nullable Object expected, @Nullable Object actual, @Nullable String message) {
-		if (expected != actual) {
-			failNotSame(expected, actual, message);
-		}
-	}
+    static void assertSame(@Nullable Object expected, @Nullable Object actual, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertSame(@Nullable Object expected, @Nullable Object actual,
-			Supplier<@Nullable String> messageSupplier) {
-		if (expected != actual) {
-			failNotSame(expected, actual, messageSupplier);
-		}
-	}
+    static void assertSame(@Nullable Object expected, @Nullable Object actual, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failNotSame(@Nullable Object expected, @Nullable Object actual,
-			@Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.expected(expected) //
-				.actual(actual) //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
-
+    private static void failNotSame(@Nullable Object expected, @Nullable Object actual, @Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).expected(//
+        expected).actual(//
+        actual).trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

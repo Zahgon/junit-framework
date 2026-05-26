@@ -7,20 +7,17 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Collections.emptyList;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.engine.descriptor.DisplayNameUtils.createDisplayNameSupplierForClass;
-
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.TestInstances;
 import org.junit.jupiter.api.parallel.ResourceLocksProvider;
@@ -46,61 +43,49 @@ import org.junit.platform.engine.UniqueId;
 @API(status = INTERNAL, since = "5.0")
 public class ClassTestDescriptor extends ClassBasedTestDescriptor {
 
-	public static final String SEGMENT_TYPE = "class";
+    public static final String SEGMENT_TYPE = "class";
 
-	public ClassTestDescriptor(UniqueId uniqueId, Class<?> testClass, JupiterConfiguration configuration) {
-		super(uniqueId, testClass, createDisplayNameSupplierForClass(testClass, configuration), configuration);
-	}
+    public ClassTestDescriptor(UniqueId uniqueId, Class<?> testClass, JupiterConfiguration configuration) {
+        super(uniqueId, testClass, createDisplayNameSupplierForClass(testClass, configuration), configuration);
+    }
 
-	private ClassTestDescriptor(UniqueId uniqueId, Class<?> testClass, String displayName,
-			JupiterConfiguration configuration) {
-		super(uniqueId, testClass, displayName, configuration);
-	}
+    private ClassTestDescriptor(UniqueId uniqueId, Class<?> testClass, String displayName, JupiterConfiguration configuration) {
+        super(uniqueId, testClass, displayName, configuration);
+    }
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected ClassTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected ClassTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new ClassTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), getTestClass(), getDisplayName(),
-			configuration);
-	}
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Set<TestTag> getTags() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    // --- TestClassAware ------------------------------------------------------
+    @Override
+    public List<Class<?>> getEnclosingTestClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<TestTag> getTags() {
-		// return modifiable copy
-		return new LinkedHashSet<>(this.classInfo.tags);
-	}
+    // --- Node ----------------------------------------------------------------
+    @Override
+    ExecutionMode getDefaultExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestClassAware ------------------------------------------------------
+    // --- ClassBasedTestDescriptor --------------------------------------------
+    @Override
+    protected TestInstances instantiateTestClass(JupiterEngineExecutionContext parentExecutionContext, ExtensionContextSupplier extensionContext, ExtensionRegistry registry, JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> getEnclosingTestClasses() {
-		return emptyList();
-	}
-
-	// --- Node ----------------------------------------------------------------
-
-	@Override
-	ExecutionMode getDefaultExecutionMode() {
-		return toExecutionMode(configuration.getDefaultClassesExecutionMode());
-	}
-
-	// --- ClassBasedTestDescriptor --------------------------------------------
-
-	@Override
-	protected TestInstances instantiateTestClass(JupiterEngineExecutionContext parentExecutionContext,
-			ExtensionContextSupplier extensionContext, ExtensionRegistry registry,
-			JupiterEngineExecutionContext context) {
-		return instantiateTestClass(Optional.empty(), registry, extensionContext);
-	}
-
-	// --- ResourceLockAware ---------------------------------------------------
-
-	@Override
-	public Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> getResourceLocksProviderEvaluator() {
-		return provider -> provider.provideForClass(getTestClass());
-	}
-
+    // --- ResourceLockAware ---------------------------------------------------
+    @Override
+    public Function<ResourceLocksProvider, Set<ResourceLocksProvider.Lock>> getResourceLocksProviderEvaluator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

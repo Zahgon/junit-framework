@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import static org.junit.platform.commons.util.CollectionUtils.getOnlyElement;
-
 import java.util.List;
 import java.util.concurrent.ForkJoinPool;
 import java.util.concurrent.locks.Lock;
-
 import org.junit.platform.commons.util.ToStringBuilder;
 
 /**
@@ -23,70 +20,62 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 class SingleLock implements ResourceLock {
 
-	private final List<ExclusiveResource> resources;
-	private final Lock lock;
+    private final List<ExclusiveResource> resources;
 
-	SingleLock(ExclusiveResource resource, Lock lock) {
-		this.resources = List.of(resource);
-		this.lock = lock;
-	}
+    private final Lock lock;
 
-	@Override
-	public List<ExclusiveResource> getResources() {
-		return resources;
-	}
+    SingleLock(ExclusiveResource resource, Lock lock) {
+        this.resources = List.of(resource);
+        this.lock = lock;
+    }
 
-	// for tests only
-	Lock getLock() {
-		return this.lock;
-	}
+    @Override
+    public List<ExclusiveResource> getResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean tryAcquire() {
-		return this.lock.tryLock();
-	}
+    // for tests only
+    Lock getLock() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ResourceLock acquire() throws InterruptedException {
-		ForkJoinPool.managedBlock(new SingleLockManagedBlocker());
-		return this;
-	}
+    @Override
+    public boolean tryAcquire() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void release() {
-		this.lock.unlock();
-	}
+    @Override
+    public ResourceLock acquire() throws InterruptedException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isExclusive() {
-		return resources.get(0).getLockMode() == ExclusiveResource.LockMode.READ_WRITE;
-	}
+    @Override
+    public void release() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this) //
-				.append("resource", getOnlyElement(resources)) //
-				.toString();
-	}
+    @Override
+    public boolean isExclusive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private class SingleLockManagedBlocker implements ForkJoinPool.ManagedBlocker {
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private volatile boolean acquired;
+    private class SingleLockManagedBlocker implements ForkJoinPool.ManagedBlocker {
 
-		@Override
-		public boolean block() throws InterruptedException {
-			if (!this.acquired) {
-				SingleLock.this.lock.lockInterruptibly();
-				this.acquired = true;
-			}
-			return true;
-		}
+        private volatile boolean acquired;
 
-		@Override
-		public boolean isReleasable() {
-			return this.acquired || (this.acquired = SingleLock.this.lock.tryLock());
-		}
+        @Override
+        public boolean block() throws InterruptedException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
-
+        @Override
+        public boolean isReleasable() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static java.util.Collections.unmodifiableList;
-
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
 import org.junit.jupiter.api.extension.ReflectiveInvocationContext;
@@ -24,41 +21,42 @@ import org.junit.jupiter.engine.support.MethodReflectionUtils;
 
 class MethodInvocation<T extends @Nullable Object> implements Invocation<T>, ReflectiveInvocationContext<Method> {
 
-	private final Method method;
-	private final Optional<Object> target;
-	private final @Nullable Object[] arguments;
+    private final Method method;
 
-	MethodInvocation(Method method, Optional<Object> target, @Nullable Object[] arguments) {
-		this.method = method;
-		this.target = target;
-		this.arguments = arguments;
-	}
+    private final Optional<Object> target;
 
-	@Override
-	public Class<?> getTargetClass() {
-		return this.target.<Class<?>> map(Object::getClass).orElseGet(this.method::getDeclaringClass);
-	}
+    @Nullable
+    private final Object[] arguments;
 
-	@Override
-	public Optional<Object> getTarget() {
-		return this.target;
-	}
+    MethodInvocation(Method method, Optional<Object> target, @Nullable Object[] arguments) {
+        this.method = method;
+        this.target = target;
+        this.arguments = arguments;
+    }
 
-	@Override
-	public Method getExecutable() {
-		return this.method;
-	}
+    @Override
+    public Class<?> getTargetClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Object> getArguments() {
-		return unmodifiableList(Arrays.asList(this.arguments));
-	}
+    @Override
+    public Optional<Object> getTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	@SuppressWarnings({ "unchecked", "NullAway" })
-	public T proceed() {
-		var actualTarget = this.target.orElse(null);
-		return (T) MethodReflectionUtils.invoke(this.method, actualTarget, this.arguments);
-	}
+    @Override
+    public Method getExecutable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public List<Object> getArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @SuppressWarnings({ "unchecked", "NullAway" })
+    public T proceed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

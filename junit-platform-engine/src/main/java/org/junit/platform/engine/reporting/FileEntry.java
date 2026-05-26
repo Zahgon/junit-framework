@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.reporting;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.Preconditions;
@@ -32,68 +29,62 @@ import org.junit.platform.commons.util.ToStringBuilder;
 @API(status = MAINTAINED, since = "1.13.3")
 public final class FileEntry {
 
-	/**
-	 * Factory for creating a new {@code FileEntry} from the supplied path and
-	 * media type.
-	 *
-	 * <p>The {@link Path} may represent a file or a directory.
-	 *
-	 * @param path the path to publish; never {@code null}
-	 * @param mediaType the media type of the path to publish; may be
-	 * {@code null} &mdash; for example, if the path represents a directory
-	 */
-	public static FileEntry from(Path path, @Nullable String mediaType) {
-		return new FileEntry(path, mediaType);
-	}
+    /**
+     * Factory for creating a new {@code FileEntry} from the supplied path and
+     * media type.
+     *
+     * <p>The {@link Path} may represent a file or a directory.
+     *
+     * @param path the path to publish; never {@code null}
+     * @param mediaType the media type of the path to publish; may be
+     * {@code null} &mdash; for example, if the path represents a directory
+     */
+    public static FileEntry from(Path path, @Nullable String mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final LocalDateTime timestamp = LocalDateTime.now(ZoneId.systemDefault());
+    private final LocalDateTime timestamp = LocalDateTime.now(ZoneId.systemDefault());
 
-	private final Path path;
+    private final Path path;
 
-	private final @Nullable String mediaType;
+    @Nullable
+    private final String mediaType;
 
-	private FileEntry(Path path, @Nullable String mediaType) {
-		this.path = Preconditions.notNull(path, "path must not be null");
-		this.mediaType = mediaType;
-	}
+    private FileEntry(Path path, @Nullable String mediaType) {
+        this.path = Preconditions.notNull(path, "path must not be null");
+        this.mediaType = mediaType;
+    }
 
-	/**
-	 * Get the timestamp for when this {@code FileEntry} was created.
-	 *
-	 * @return when this entry was created; never {@code null}
-	 */
-	public LocalDateTime getTimestamp() {
-		return this.timestamp;
-	}
+    /**
+     * Get the timestamp for when this {@code FileEntry} was created.
+     *
+     * @return when this entry was created; never {@code null}
+     */
+    public LocalDateTime getTimestamp() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the path for the file or directory to be published.
-	 *
-	 * @return the path to publish; never {@code null}
-	 */
-	public Path getPath() {
-		return path;
-	}
+    /**
+     * Get the path for the file or directory to be published.
+     *
+     * @return the path to publish; never {@code null}
+     */
+    public Path getPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the media type of the path to be published.
-	 *
-	 * @return the media type of the path to publish; never {@code null} but
-	 * potentially empty &mdash; for example, if the path represents a directory
-	 */
-	public Optional<String> getMediaType() {
-		return Optional.ofNullable(mediaType);
-	}
+    /**
+     * Get the media type of the path to be published.
+     *
+     * @return the media type of the path to publish; never {@code null} but
+     * potentially empty &mdash; for example, if the path represents a directory
+     */
+    public Optional<String> getMediaType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		ToStringBuilder builder = new ToStringBuilder(this);
-		builder.append("timestamp", this.timestamp);
-		builder.append("path", this.path);
-		if (this.mediaType != null) {
-			builder.append("mediaType", this.mediaType);
-		}
-		return builder.toString();
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

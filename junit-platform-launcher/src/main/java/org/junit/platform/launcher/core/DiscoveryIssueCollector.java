@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-
 import org.junit.platform.commons.JUnitException;
 import org.junit.platform.engine.ConfigurationParameters;
 import org.junit.platform.engine.DiscoveryIssue;
@@ -24,42 +22,37 @@ import org.junit.platform.launcher.LauncherDiscoveryListener;
 
 class DiscoveryIssueCollector implements LauncherDiscoveryListener {
 
-	final List<DiscoveryIssue> issues = new ArrayList<>();
-	private final Severity criticalSeverity;
+    final List<DiscoveryIssue> issues = new ArrayList<>();
 
-	DiscoveryIssueCollector(ConfigurationParameters configurationParameters) {
-		this.criticalSeverity = getCriticalSeverity(configurationParameters);
-	}
+    private final Severity criticalSeverity;
 
-	@Override
-	public void engineDiscoveryStarted(UniqueId engineId) {
-		this.issues.clear();
-	}
+    DiscoveryIssueCollector(ConfigurationParameters configurationParameters) {
+        this.criticalSeverity = getCriticalSeverity(configurationParameters);
+    }
 
-	@Override
-	public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
-		this.issues.add(issue);
-	}
+    @Override
+    public void engineDiscoveryStarted(UniqueId engineId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	DiscoveryIssueNotifier toNotifier() {
-		if (this.issues.isEmpty()) {
-			return DiscoveryIssueNotifier.NO_ISSUES;
-		}
-		return DiscoveryIssueNotifier.from(criticalSeverity, this.issues);
-	}
+    @Override
+    public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Severity getCriticalSeverity(ConfigurationParameters configurationParameters) {
-		return configurationParameters //
-				.get(LauncherConstants.CRITICAL_DISCOVERY_ISSUE_SEVERITY_PROPERTY_NAME, value -> {
-					try {
-						return Severity.valueOf(value.toUpperCase(Locale.ROOT));
-					}
-					catch (Exception e) {
-						throw new JUnitException(
-							"Invalid DiscoveryIssue.Severity '%s' set via the '%s' configuration parameter.".formatted(
-								value, LauncherConstants.CRITICAL_DISCOVERY_ISSUE_SEVERITY_PROPERTY_NAME));
-					}
-				}) //
-				.orElse(Severity.ERROR);
-	}
+    DiscoveryIssueNotifier toNotifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static Severity getCriticalSeverity(ConfigurationParameters configurationParameters) {
+        return //
+        configurationParameters.get(LauncherConstants.CRITICAL_DISCOVERY_ISSUE_SEVERITY_PROPERTY_NAME, value -> {
+            try {
+                return Severity.valueOf(value.toUpperCase(Locale.ROOT));
+            } catch (Exception e) {
+                throw new JUnitException("Invalid DiscoveryIssue.Severity '%s' set via the '%s' configuration parameter.".formatted(value, LauncherConstants.CRITICAL_DISCOVERY_ISSUE_SEVERITY_PROPERTY_NAME));
+            }
+        }).//
+        orElse(Severity.ERROR);
+    }
 }

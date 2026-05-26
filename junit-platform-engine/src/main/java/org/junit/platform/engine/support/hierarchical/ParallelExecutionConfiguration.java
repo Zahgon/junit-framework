@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.concurrent.ForkJoinPool;
 import java.util.function.Predicate;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -34,44 +31,44 @@ import org.jspecify.annotations.Nullable;
 @API(status = STABLE, since = "1.10")
 public interface ParallelExecutionConfiguration {
 
-	/**
-	 * Get the parallelism to be used.
-	 *
-	 * @see ForkJoinPool#getParallelism()
-	 */
-	int getParallelism();
+    /**
+     * Get the parallelism to be used.
+     *
+     * @see ForkJoinPool#getParallelism()
+     */
+    int getParallelism();
 
-	/**
-	 * Get the minimum number of runnable threads to be used.
-	 */
-	int getMinimumRunnable();
+    /**
+     * Get the minimum number of runnable threads to be used.
+     */
+    int getMinimumRunnable();
 
-	/**
-	 * Get the maximum thread pool size to be used.
-	 */
-	int getMaxPoolSize();
+    /**
+     * Get the maximum thread pool size to be used.
+     */
+    int getMaxPoolSize();
 
-	/**
-	 * Get the core thread pool size to be used.
-	 */
-	int getCorePoolSize();
+    /**
+     * Get the core thread pool size to be used.
+     */
+    int getCorePoolSize();
 
-	/**
-	 * Get the number of seconds for which inactive threads should be kept alive
-	 * before terminating them and shrinking the thread pool.
-	 */
-	int getKeepAliveSeconds();
+    /**
+     * Get the number of seconds for which inactive threads should be kept alive
+     * before terminating them and shrinking the thread pool.
+     */
+    int getKeepAliveSeconds();
 
-	/**
-	 * Get the saturate predicate to be used for the execution's {@link ForkJoinPool}.
-	 * @return the saturate predicate to be passed to the {@code ForkJoinPool} constructor; may be {@code null}
-	 * @since 1.9
-	 * @see ForkJoinPool#ForkJoinPool(int, ForkJoinPool.ForkJoinWorkerThreadFactory, Thread.UncaughtExceptionHandler,
-	 * boolean, int, int, int, Predicate, long, java.util.concurrent.TimeUnit)
-	 */
-	@API(status = STABLE, since = "1.11")
-	default @Nullable Predicate<? super ForkJoinPool> getSaturatePredicate() {
-		return null;
-	}
-
+    /**
+     * Get the saturate predicate to be used for the execution's {@link ForkJoinPool}.
+     * @return the saturate predicate to be passed to the {@code ForkJoinPool} constructor; may be {@code null}
+     * @since 1.9
+     * @see ForkJoinPool#ForkJoinPool(int, ForkJoinPool.ForkJoinWorkerThreadFactory, Thread.UncaughtExceptionHandler,
+     * boolean, int, int, int, Predicate, long, java.util.concurrent.TimeUnit)
+     */
+    @API(status = STABLE, since = "1.11")
+    @Nullable
+    default Predicate<? super ForkJoinPool> getSaturatePredicate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

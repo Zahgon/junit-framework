@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -37,21 +35,18 @@ import org.jspecify.annotations.Nullable;
 @API(status = INTERNAL, since = "1.7")
 public final class UnrecoverableExceptions {
 
-	private UnrecoverableExceptions() {
-		/* no-op */
-	}
+    private UnrecoverableExceptions() {
+        /* no-op */
+    }
 
-	/**
-	 * Rethrow the supplied {@link Throwable exception} if it is
-	 * <em>unrecoverable</em>.
-	 *
-	 * <p>If the supplied {@code exception} is not <em>unrecoverable</em>, this
-	 * method does nothing.
-	 */
-	public static void rethrowIfUnrecoverable(@Nullable Throwable exception) {
-		if (exception instanceof OutOfMemoryError) {
-			throw ExceptionUtils.throwAsUncheckedException(exception);
-		}
-	}
-
+    /**
+     * Rethrow the supplied {@link Throwable exception} if it is
+     * <em>unrecoverable</em>.
+     *
+     * <p>If the supplied {@code exception} is not <em>unrecoverable</em>, this
+     * method does nothing.
+     */
+    public static void rethrowIfUnrecoverable(@Nullable Throwable exception) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

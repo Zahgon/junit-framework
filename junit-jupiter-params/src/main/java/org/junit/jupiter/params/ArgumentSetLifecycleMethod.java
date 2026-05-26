@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.lang.reflect.Method;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ParameterContext;
@@ -23,38 +21,37 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class ArgumentSetLifecycleMethod {
 
-	final Method method;
-	final ParameterResolver parameterResolver;
+    final Method method;
 
-	ArgumentSetLifecycleMethod(Method method) {
-		this(method, ParameterResolver.DISABLED);
-	}
+    final ParameterResolver parameterResolver;
 
-	ArgumentSetLifecycleMethod(Method method, ParameterResolver parameterResolver) {
-		this.method = Preconditions.notNull(method, "method must not be null");
-		this.parameterResolver = Preconditions.notNull(parameterResolver, "parameterResolver must not be null");
-	}
+    ArgumentSetLifecycleMethod(Method method) {
+        this(method, ParameterResolver.DISABLED);
+    }
 
-	interface ParameterResolver {
+    ArgumentSetLifecycleMethod(Method method, ParameterResolver parameterResolver) {
+        this.method = Preconditions.notNull(method, "method must not be null");
+        this.parameterResolver = Preconditions.notNull(parameterResolver, "parameterResolver must not be null");
+    }
 
-		ParameterResolver DISABLED = new ParameterResolver() {
-			@Override
-			public boolean supports(ParameterContext parameterContext) {
-				return false;
-			}
+    interface ParameterResolver {
 
-			@Override
-			public Object resolve(ParameterContext parameterContext, ExtensionContext extensionContext,
-					EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
-				throw new JUnitException("Parameter resolution is disabled");
-			}
-		};
+        ParameterResolver DISABLED = new ParameterResolver() {
 
-		boolean supports(ParameterContext parameterContext);
+            @Override
+            public boolean supports(ParameterContext parameterContext) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
 
-		@Nullable
-		Object resolve(ParameterContext parameterContext, ExtensionContext extensionContext,
-				EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache);
+            @Override
+            public Object resolve(ParameterContext parameterContext, ExtensionContext extensionContext, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
 
-	}
+        boolean supports(ParameterContext parameterContext);
+
+        @Nullable
+        Object resolve(ParameterContext parameterContext, ExtensionContext extensionContext, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache);
+    }
 }

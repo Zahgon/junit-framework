@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import org.junit.jupiter.api.extension.AfterClassTemplateInvocationCallback;
@@ -16,18 +15,14 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 /**
  * @since 5.13
  */
-class AfterParameterizedClassInvocationMethodInvoker extends AbstractParameterizedClassInvocationLifecycleMethodInvoker
-		implements AfterClassTemplateInvocationCallback {
+class AfterParameterizedClassInvocationMethodInvoker extends AbstractParameterizedClassInvocationLifecycleMethodInvoker implements AfterClassTemplateInvocationCallback {
 
-	AfterParameterizedClassInvocationMethodInvoker(ParameterizedClassContext declarationContext,
-			EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache,
-			ArgumentSetLifecycleMethod lifecycleMethod) {
-		super(declarationContext, arguments, invocationIndex, resolutionCache, lifecycleMethod);
-	}
+    AfterParameterizedClassInvocationMethodInvoker(ParameterizedClassContext declarationContext, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache, ArgumentSetLifecycleMethod lifecycleMethod) {
+        super(declarationContext, arguments, invocationIndex, resolutionCache, lifecycleMethod);
+    }
 
-	@Override
-	public void afterClassTemplateInvocation(ExtensionContext context) {
-		invoke(context);
-	}
-
+    @Override
+    public void afterClassTemplateInvocation(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

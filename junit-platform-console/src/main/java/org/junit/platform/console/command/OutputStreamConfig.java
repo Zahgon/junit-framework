@@ -7,25 +7,23 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.io.PrintWriter;
-
 import picocli.CommandLine;
 
 class OutputStreamConfig {
 
-	private final PrintWriter out;
-	private final PrintWriter err;
+    private final PrintWriter out;
 
-	OutputStreamConfig(PrintWriter out, PrintWriter err) {
-		this.out = out;
-		this.err = err;
-	}
+    private final PrintWriter err;
 
-	void applyTo(CommandLine commandLine) {
-		commandLine.setOut(this.out).setErr(this.err);
-	}
+    OutputStreamConfig(PrintWriter out, PrintWriter err) {
+        this.out = out;
+        this.err = err;
+    }
 
+    void applyTo(CommandLine commandLine) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

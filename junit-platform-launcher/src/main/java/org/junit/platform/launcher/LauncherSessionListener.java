@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import org.apiguardian.api.API;
 import org.junit.platform.launcher.core.LauncherConfig;
 import org.junit.platform.launcher.core.LauncherFactory;
@@ -42,26 +40,27 @@ import org.junit.platform.launcher.core.LauncherFactory;
 @API(status = STABLE, since = "1.10")
 public interface LauncherSessionListener {
 
-	/**
-	 * No-op implementation of {@code LauncherSessionListener}
-	 */
-	LauncherSessionListener NOOP = new LauncherSessionListener() {
-	};
+    /**
+     * No-op implementation of {@code LauncherSessionListener}
+     */
+    LauncherSessionListener NOOP = new LauncherSessionListener() {
+    };
 
-	/**
-	 * Called when a launcher session was opened.
-	 *
-	 * @param session the opened session
-	 */
-	default void launcherSessionOpened(LauncherSession session) {
-	}
+    /**
+     * Called when a launcher session was opened.
+     *
+     * @param session the opened session
+     */
+    default void launcherSessionOpened(LauncherSession session) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Called when a launcher session was closed.
-	 *
-	 * @param session the closed session
-	 */
-	default void launcherSessionClosed(LauncherSession session) {
-	}
-
+    /**
+     * Called when a launcher session was closed.
+     *
+     * @param session the closed session
+     */
+    default void launcherSessionClosed(LauncherSession session) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

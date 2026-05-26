@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
@@ -48,123 +45,103 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.0")
 public final class ClassSelector implements DiscoverySelector {
 
-	private final @Nullable ClassLoader classLoader;
+    @Nullable
+    private final ClassLoader classLoader;
 
-	private final String className;
+    private final String className;
 
-	private @Nullable Class<?> javaClass;
+    @Nullable
+    private Class<?> javaClass;
 
-	ClassSelector(@Nullable ClassLoader classLoader, String className) {
-		this.className = className;
-		this.classLoader = classLoader;
-	}
+    ClassSelector(@Nullable ClassLoader classLoader, String className) {
+        this.className = className;
+        this.classLoader = classLoader;
+    }
 
-	ClassSelector(Class<?> javaClass) {
-		this.className = javaClass.getName();
-		this.classLoader = javaClass.getClassLoader();
-		this.javaClass = javaClass;
-	}
+    ClassSelector(Class<?> javaClass) {
+        this.className = javaClass.getName();
+        this.classLoader = javaClass.getClassLoader();
+        this.javaClass = javaClass;
+    }
 
-	/**
-	 * Get the {@link ClassLoader} used to load the selected class.
-	 *
-	 * @return the {@code ClassLoader}; potentially {@code null}
-	 * @since 1.10
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public @Nullable ClassLoader getClassLoader() {
-		return this.classLoader;
-	}
+    /**
+     * Get the {@link ClassLoader} used to load the selected class.
+     *
+     * @return the {@code ClassLoader}; potentially {@code null}
+     * @since 1.10
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    @Nullable
+    public ClassLoader getClassLoader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected class name.
-	 */
-	public String getClassName() {
-		return this.className;
-	}
+    /**
+     * Get the selected class name.
+     */
+    public String getClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected {@link Class}.
-	 *
-	 * <p>If the {@link Class} was not provided, but only the name, this method
-	 * attempts to lazily load the {@link Class} based on its name and throws a
-	 * {@link PreconditionViolationException} if the class cannot be loaded.
-	 */
-	public Class<?> getJavaClass() {
-		if (this.javaClass == null) {
-			// @formatter:off
-			Try<Class<?>> tryToLoadClass = this.classLoader == null
-				? ReflectionSupport.tryToLoadClass(this.className)
-				: ReflectionSupport.tryToLoadClass(this.className, this.classLoader);
-			this.javaClass = tryToLoadClass.getNonNullOrThrow(cause ->
-				new PreconditionViolationException("Could not load class with name: " + this.className, cause));
-			// @formatter:on
-		}
-		return this.javaClass;
-	}
+    /**
+     * Get the selected {@link Class}.
+     *
+     * <p>If the {@link Class} was not provided, but only the name, this method
+     * attempts to lazily load the {@link Class} based on its name and throws a
+     * {@link PreconditionViolationException} if the class cannot be loaded.
+     */
+    public Class<?> getJavaClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		ClassSelector that = (ClassSelector) o;
-		return Objects.equals(this.className, that.className);
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return this.className.hashCode();
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("className", this.className)
-				.append("classLoader", this.classLoader)
-				.toString();
-		// @formatter:on
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, this.className));
-	}
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for {@link ClassSelector
-	 * ClassSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for {@link ClassSelector
+     * ClassSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		private static final String PREFIX = "class";
+        private static final String PREFIX = "class";
 
-		public IdentifierParser() {
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Optional<ClassSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(DiscoverySelectors.selectClass(identifier.getValue()));
-		}
-
-	}
-
+        @Override
+        public Optional<ClassSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

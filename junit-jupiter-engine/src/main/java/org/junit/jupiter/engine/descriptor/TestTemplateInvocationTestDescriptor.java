@@ -7,18 +7,15 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Collections.emptySet;
 import static java.util.Objects.requireNonNull;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.lang.reflect.Method;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.function.UnaryOperator;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -41,64 +38,54 @@ import org.junit.platform.engine.support.hierarchical.ExclusiveResource;
 @API(status = INTERNAL, since = "5.0")
 public class TestTemplateInvocationTestDescriptor extends TestMethodTestDescriptor {
 
-	public static final String SEGMENT_TYPE = "test-template-invocation";
-	private static final VoidMethodInterceptorCall interceptorCall = InvocationInterceptor::interceptTestTemplateMethod;
+    public static final String SEGMENT_TYPE = "test-template-invocation";
 
-	private @Nullable TestTemplateInvocationContext invocationContext;
+    private static final VoidMethodInterceptorCall interceptorCall = InvocationInterceptor::interceptTestTemplateMethod;
 
-	private final int index;
+    @Nullable
+    private TestTemplateInvocationContext invocationContext;
 
-	TestTemplateInvocationTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method templateMethod,
-			TestTemplateInvocationContext invocationContext, int index, JupiterConfiguration configuration) {
-		super(uniqueId, invocationContext.getDisplayName(index), testClass, templateMethod, configuration,
-			interceptorCall);
-		this.invocationContext = invocationContext;
-		this.index = index;
-	}
+    private final int index;
 
-	// --- JupiterTestDescriptor -----------------------------------------------
+    TestTemplateInvocationTestDescriptor(UniqueId uniqueId, Class<?> testClass, Method templateMethod, TestTemplateInvocationContext invocationContext, int index, JupiterConfiguration configuration) {
+        super(uniqueId, invocationContext.getDisplayName(index), testClass, templateMethod, configuration, interceptorCall);
+        this.invocationContext = invocationContext;
+        this.index = index;
+    }
 
-	@Override
-	protected TestTemplateInvocationTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new TestTemplateInvocationTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), getTestClass(),
-			getTestMethod(), requiredInvocationContext(), this.index, this.configuration);
-	}
+    // --- JupiterTestDescriptor -----------------------------------------------
+    @Override
+    protected TestTemplateInvocationTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public Set<ExclusiveResource> getExclusiveResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<ExclusiveResource> getExclusiveResources() {
-		// Resources are already collected and returned by the enclosing container
-		return emptySet();
-	}
+    @Override
+    protected OptionalInt getLegacyReportingIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected OptionalInt getLegacyReportingIndex() {
-		return OptionalInt.of(index);
-	}
+    @Override
+    protected MutableExtensionRegistry populateNewExtensionRegistry(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected MutableExtensionRegistry populateNewExtensionRegistry(JupiterEngineExecutionContext context) {
-		MutableExtensionRegistry registry = super.populateNewExtensionRegistry(context);
-		var invocationContext = requiredInvocationContext();
-		invocationContext.getAdditionalExtensions().forEach(
-			extension -> registry.registerExtension(extension, invocationContext));
-		return registry;
-	}
+    @Override
+    protected void prepareExtensionContext(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected void prepareExtensionContext(ExtensionContext extensionContext) {
-		requiredInvocationContext().prepareInvocation(extensionContext);
-	}
+    @Override
+    public void after(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void after(JupiterEngineExecutionContext context) {
-		// forget invocationContext so it can be garbage collected
-		this.invocationContext = null;
-	}
-
-	private TestTemplateInvocationContext requiredInvocationContext() {
-		return requireNonNull(this.invocationContext);
-	}
-
+    private TestTemplateInvocationContext requiredInvocationContext() {
+        return requireNonNull(this.invocationContext);
+    }
 }

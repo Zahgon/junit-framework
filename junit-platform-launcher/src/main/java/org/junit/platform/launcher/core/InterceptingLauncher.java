@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import org.jspecify.annotations.Nullable;
@@ -24,47 +23,30 @@ import org.junit.platform.launcher.TestPlan;
  */
 class InterceptingLauncher extends DelegatingLauncher {
 
-	private final LauncherInterceptor interceptor;
+    private final LauncherInterceptor interceptor;
 
-	InterceptingLauncher(Launcher delegate, LauncherInterceptor interceptor) {
-		super(delegate);
-		this.interceptor = interceptor;
-	}
+    InterceptingLauncher(Launcher delegate, LauncherInterceptor interceptor) {
+        super(delegate);
+        this.interceptor = interceptor;
+    }
 
-	@Override
-	public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		return interceptor.intercept(() -> super.discover(discoveryRequest));
-	}
+    @Override
+    public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		interceptor.<@Nullable Object> intercept(() -> {
-			super.execute(discoveryRequest, listeners);
-			return null;
-		});
-	}
+    @Override
+    public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
-		Preconditions.notNull(testPlan, "testPlan must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		interceptor.<@Nullable Object> intercept(() -> {
-			super.execute(testPlan, listeners);
-			return null;
-		});
-	}
+    @Override
+    public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(LauncherExecutionRequest executionRequest) {
-		Preconditions.notNull(executionRequest, "executionRequest must not be null");
-		interceptor.<@Nullable Object> intercept(() -> {
-			super.execute(executionRequest);
-			return null;
-		});
-	}
+    @Override
+    public void execute(LauncherExecutionRequest executionRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

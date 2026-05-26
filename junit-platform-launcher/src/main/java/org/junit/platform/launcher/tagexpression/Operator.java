@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import static java.util.Objects.requireNonNull;
@@ -16,10 +15,8 @@ import static org.junit.platform.launcher.tagexpression.ParseStatus.missingOpera
 import static org.junit.platform.launcher.tagexpression.ParseStatus.missingRhsOperand;
 import static org.junit.platform.launcher.tagexpression.ParseStatus.problemParsing;
 import static org.junit.platform.launcher.tagexpression.ParseStatus.success;
-
 import java.util.function.BiFunction;
 import java.util.function.Function;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -27,120 +24,88 @@ import org.jspecify.annotations.Nullable;
  */
 class Operator {
 
-	enum Associativity {
-		Left, Right
-	}
+    enum Associativity {
 
-	interface TagExpressionCreator {
-		ParseStatus createExpressionAndAddTo(Stack<TokenWith<TagExpression>> expressions, Token operatorToken);
-	}
+        Left, Right
+    }
 
-	static Operator nullaryOperator(String representation, int precedence) {
-		return new Operator(representation, precedence, 0, null, (expressions, operatorToken) -> success());
-	}
+    interface TagExpressionCreator {
 
-	@SuppressWarnings("SameParameterValue")
-	static Operator unaryOperator(String representation, int precedence, Associativity associativity,
-			Function<TagExpression, TagExpression> unaryExpression) {
+        ParseStatus createExpressionAndAddTo(Stack<TokenWith<TagExpression>> expressions, Token operatorToken);
+    }
 
-		return new Operator(representation, precedence, 1, associativity, (expressions, operatorToken) -> {
-			TokenWith<TagExpression> rhs = expressions.pop();
-			if (operatorToken.isLeftOf(rhs.token())) {
-				Token combinedToken = operatorToken.concatenate(rhs.token());
-				expressions.push(new TokenWith<>(combinedToken, unaryExpression.apply(rhs.element())));
-				return success();
-			}
-			return missingRhsOperand(operatorToken, representation);
-		});
-	}
+    static Operator nullaryOperator(String representation, int precedence) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("SameParameterValue")
-	static Operator binaryOperator(String representation, int precedence, Associativity associativity,
-			BiFunction<TagExpression, TagExpression, TagExpression> binaryExpression) {
+    @SuppressWarnings("SameParameterValue")
+    static Operator unaryOperator(String representation, int precedence, Associativity associativity, Function<TagExpression, TagExpression> unaryExpression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return new Operator(representation, precedence, 2, associativity, (expressions, operatorToken) -> {
-			TokenWith<TagExpression> rhs = expressions.pop();
-			TokenWith<TagExpression> lhs = expressions.pop();
-			Token lhsToken = lhs.token();
-			if (lhsToken.isLeftOf(operatorToken) && operatorToken.isLeftOf(rhs.token())) {
-				Token combinedToken = lhsToken.concatenate(operatorToken).concatenate(rhs.token());
-				expressions.push(new TokenWith<>(combinedToken, binaryExpression.apply(lhs.element(), rhs.element())));
-				return success();
-			}
-			if (rhs.token().isLeftOf(operatorToken)) {
-				return missingRhsOperand(operatorToken, representation);
-			}
-			if (operatorToken.isLeftOf(lhsToken)) {
-				return missingOperatorBetween(lhs, rhs);
-			}
-			return problemParsing(operatorToken, representation);
-		});
-	}
+    @SuppressWarnings("SameParameterValue")
+    static Operator binaryOperator(String representation, int precedence, Associativity associativity, BiFunction<TagExpression, TagExpression, TagExpression> binaryExpression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final String representation;
-	private final int precedence;
-	private final int arity;
+    private final String representation;
 
-	private final @Nullable Associativity associativity;
+    private final int precedence;
 
-	private final TagExpressionCreator tagExpressionCreator;
+    private final int arity;
 
-	private Operator(String representation, int precedence, int arity, @Nullable Associativity associativity,
-			TagExpressionCreator tagExpressionCreator) {
+    @Nullable
+    private final Associativity associativity;
 
-		this.representation = representation;
-		this.precedence = precedence;
-		this.arity = arity;
-		this.associativity = associativity;
-		this.tagExpressionCreator = tagExpressionCreator;
-	}
+    private final TagExpressionCreator tagExpressionCreator;
 
-	boolean represents(String token) {
-		return representation.equals(token);
-	}
+    private Operator(String representation, int precedence, int arity, @Nullable Associativity associativity, TagExpressionCreator tagExpressionCreator) {
+        this.representation = representation;
+        this.precedence = precedence;
+        this.arity = arity;
+        this.associativity = associativity;
+        this.tagExpressionCreator = tagExpressionCreator;
+    }
 
-	String representation() {
-		return representation;
-	}
+    boolean represents(String token) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean hasLowerPrecedenceThan(Operator operator) {
-		return this.precedence < operator.precedence;
-	}
+    String representation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean hasSamePrecedenceAs(Operator operator) {
-		return this.precedence == operator.precedence;
-	}
+    boolean hasLowerPrecedenceThan(Operator operator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isLeftAssociative() {
-		return Left == associativity;
-	}
+    boolean hasSamePrecedenceAs(Operator operator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	ParseStatus createAndAddExpressionTo(Stack<TokenWith<TagExpression>> expressions, Token operatorToken) {
-		if (expressions.size() < arity) {
-			String message = createMissingOperandMessage(expressions, operatorToken);
-			return ParseStatus.errorAt(operatorToken, representation, message);
-		}
-		return tagExpressionCreator.createExpressionAndAddTo(expressions, operatorToken);
-	}
+    boolean isLeftAssociative() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String createMissingOperandMessage(Stack<TokenWith<TagExpression>> expressions, Token operatorToken) {
-		if (1 == arity) {
-			return missingOneOperand(associativity == Left ? "lhs" : "rhs");
-		}
+    ParseStatus createAndAddExpressionTo(Stack<TokenWith<TagExpression>> expressions, Token operatorToken) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (2 == arity) {
-			int mismatch = arity - expressions.size();
-			if (2 == mismatch) {
-				return "missing lhs and rhs operand";
-			}
-			return missingOneOperand(
-				operatorToken.isLeftOf(requireNonNull(expressions.peek()).token()) ? "lhs" : "rhs");
-		}
-		return "missing operand";
-	}
+    private String createMissingOperandMessage(Stack<TokenWith<TagExpression>> expressions, Token operatorToken) {
+        if (1 == arity) {
+            return missingOneOperand(associativity == Left ? "lhs" : "rhs");
+        }
+        if (2 == arity) {
+            int mismatch = arity - expressions.size();
+            if (2 == mismatch) {
+                return "missing lhs and rhs operand";
+            }
+            return missingOneOperand(operatorToken.isLeftOf(requireNonNull(expressions.peek()).token()) ? "lhs" : "rhs");
+        }
+        return "missing operand";
+    }
 
-	private String missingOneOperand(String side) {
-		return "missing " + side + " operand";
-	}
-
+    private String missingOneOperand(String side) {
+        return "missing " + side + " operand";
+    }
 }

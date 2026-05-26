@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.discovery;
 
 import static java.util.stream.Collectors.toSet;
@@ -16,10 +15,8 @@ import static org.junit.platform.commons.support.ReflectionSupport.findAllClasse
 import static org.junit.platform.commons.support.ReflectionSupport.findAllClassesInPackage;
 import static org.junit.platform.engine.support.discovery.SelectorResolver.Resolution.selectors;
 import static org.junit.platform.engine.support.discovery.SelectorResolver.Resolution.unresolved;
-
 import java.util.List;
 import java.util.function.Predicate;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.discovery.ClasspathRootSelector;
 import org.junit.platform.engine.discovery.DiscoverySelectors;
@@ -31,38 +28,34 @@ import org.junit.platform.engine.discovery.PackageSelector;
  */
 class ClassContainerSelectorResolver implements SelectorResolver {
 
-	private final Predicate<Class<?>> classFilter;
-	private final Predicate<String> classNameFilter;
+    private final Predicate<Class<?>> classFilter;
 
-	ClassContainerSelectorResolver(Predicate<Class<?>> classFilter, Predicate<String> classNameFilter) {
-		this.classFilter = Preconditions.notNull(classFilter, "classFilter must not be null");
-		this.classNameFilter = Preconditions.notNull(classNameFilter, "classNameFilter must not be null");
-	}
+    private final Predicate<String> classNameFilter;
 
-	@Override
-	public Resolution resolve(ClasspathRootSelector selector, Context context) {
-		return classSelectors(findAllClassesInClasspathRoot(selector.getClasspathRoot(), classFilter, classNameFilter));
-	}
+    ClassContainerSelectorResolver(Predicate<Class<?>> classFilter, Predicate<String> classNameFilter) {
+        this.classFilter = Preconditions.notNull(classFilter, "classFilter must not be null");
+        this.classNameFilter = Preconditions.notNull(classNameFilter, "classNameFilter must not be null");
+    }
 
-	@Override
-	public Resolution resolve(ModuleSelector selector, Context context) {
-		if (selector.getModule().isPresent()) {
-			Module module = selector.getModule().get();
-			return classSelectors(findAllClassesInModule(module, classFilter, classNameFilter));
-		}
-		return classSelectors(findAllClassesInModule(selector.getModuleName(), classFilter, classNameFilter));
-	}
+    @Override
+    public Resolution resolve(ClasspathRootSelector selector, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Resolution resolve(PackageSelector selector, Context context) {
-		return classSelectors(findAllClassesInPackage(selector.getPackageName(), classFilter, classNameFilter));
-	}
+    @Override
+    public Resolution resolve(ModuleSelector selector, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Resolution classSelectors(List<Class<?>> classes) {
-		if (classes.isEmpty()) {
-			return unresolved();
-		}
-		return selectors(classes.stream().map(DiscoverySelectors::selectClass).collect(toSet()));
-	}
+    @Override
+    public Resolution resolve(PackageSelector selector, Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private Resolution classSelectors(List<Class<?>> classes) {
+        if (classes.isEmpty()) {
+            return unresolved();
+        }
+        return selectors(classes.stream().map(DiscoverySelectors::selectClass).collect(toSet()));
+    }
 }

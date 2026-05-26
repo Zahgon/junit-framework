@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.open.xml;
 
 import static java.util.Collections.emptyList;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.opentest4j.reporting.schema.Namespace;
 import org.opentest4j.reporting.tooling.spi.htmlreport.Contributor;
@@ -32,46 +29,27 @@ import org.w3c.dom.NodeList;
  *
  * @since 1.12
  */
-@SuppressWarnings("exports") // we don't want to export 'org.opentest4j.reporting.tooling.spi' transitively
+// we don't want to export 'org.opentest4j.reporting.tooling.spi' transitively
+@SuppressWarnings("exports")
 @API(status = INTERNAL, since = "1.12")
 public class JUnitContributor implements Contributor {
 
-	public JUnitContributor() {
-	}
+    public JUnitContributor() {
+    }
 
-	@Override
-	public List<Section> contributeSectionsForTestNode(Context context) {
-		return findChild(context.element(), Namespace.REPORTING_CORE, "metadata") //
-				.map(metadata -> {
-					Map<String, String> table = new LinkedHashMap<>();
-					findChild(metadata, JUnitFactory.NAMESPACE, "type") //
-							.map(Node::getTextContent) //
-							.ifPresent(value -> table.put("Type", value));
-					findChild(metadata, JUnitFactory.NAMESPACE, "uniqueId") //
-							.map(Node::getTextContent) //
-							.ifPresent(value -> table.put("Unique ID", value));
-					findChild(metadata, JUnitFactory.NAMESPACE, "legacyReportingName") //
-							.map(Node::getTextContent) //
-							.ifPresent(value -> table.put("Legacy reporting name", value));
-					return table;
-				}) //
-				.filter(table -> !table.isEmpty()) //
-				.map(table -> List.of(Section.builder() //
-						.title("JUnit metadata") //
-						.order(15) //
-						.addBlock(KeyValuePairs.builder().content(table).build()) //
-						.build())) //
-				.orElse(emptyList());
-	}
+    @Override
+    public List<Section> contributeSectionsForTestNode(Context context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Optional<Node> findChild(Node parent, Namespace namespace, String localName) {
-		NodeList children = parent.getChildNodes();
-		for (int i = 0; i < children.getLength(); i++) {
-			Node child = children.item(i);
-			if (localName.equals(child.getLocalName()) && namespace.getUri().equals(child.getNamespaceURI())) {
-				return Optional.of(child);
-			}
-		}
-		return Optional.empty();
-	}
+    private static Optional<Node> findChild(Node parent, Namespace namespace, String localName) {
+        NodeList children = parent.getChildNodes();
+        for (int i = 0; i < children.getLength(); i++) {
+            Node child = children.item(i);
+            if (localName.equals(child.getLocalName()) && namespace.getUri().equals(child.getNamespaceURI())) {
+                return Optional.of(child);
+            }
+        }
+        return Optional.empty();
+    }
 }

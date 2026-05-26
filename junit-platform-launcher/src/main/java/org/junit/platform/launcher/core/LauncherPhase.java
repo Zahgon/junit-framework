@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static org.junit.platform.launcher.LauncherConstants.DISCOVERY_ISSUE_FAILURE_PHASE_PROPERTY_NAME;
-
 import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.JUnitException;
 import org.junit.platform.engine.ConfigurationParameters;
@@ -27,24 +24,14 @@ import org.junit.platform.engine.ConfigurationParameters;
  */
 enum LauncherPhase {
 
-	DISCOVERY, EXECUTION;
+    DISCOVERY, EXECUTION;
 
-	static Optional<LauncherPhase> getDiscoveryIssueFailurePhase(ConfigurationParameters configurationParameters) {
-		Function<String, @Nullable LauncherPhase> stringLauncherPhaseFunction = value -> {
-			try {
-				return LauncherPhase.valueOf(value.toUpperCase(Locale.ROOT));
-			}
-			catch (Exception e) {
-				throw new JUnitException(
-					"Invalid LauncherPhase '%s' set via the '%s' configuration parameter.".formatted(value,
-						DISCOVERY_ISSUE_FAILURE_PHASE_PROPERTY_NAME));
-			}
-		};
-		return configurationParameters.get(DISCOVERY_ISSUE_FAILURE_PHASE_PROPERTY_NAME, stringLauncherPhaseFunction);
-	}
+    static Optional<LauncherPhase> getDiscoveryIssueFailurePhase(ConfigurationParameters configurationParameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return name().toLowerCase(Locale.ENGLISH);
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

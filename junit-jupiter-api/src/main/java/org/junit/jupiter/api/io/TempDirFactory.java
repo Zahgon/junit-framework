@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.io;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.AnnotatedElementContext;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -48,53 +45,50 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 @API(status = MAINTAINED, since = "5.13.3")
 public interface TempDirFactory extends Closeable {
 
-	/**
-	 * Create a new temporary directory.
-	 *
-	 * <p>Depending on the implementation, the resulting {@link Path} may or may
-	 * not be associated with the {@link java.nio.file.FileSystems#getDefault()
-	 * default FileSystem}.
-	 *
-	 * @param elementContext the context of the field or parameter where
-	 * {@code @TempDir} is declared; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @return the path to the newly created temporary directory; never {@code null}
-	 * @throws Exception in case of failures
-	 */
-	Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext)
-			throws Exception;
+    /**
+     * Create a new temporary directory.
+     *
+     * <p>Depending on the implementation, the resulting {@link Path} may or may
+     * not be associated with the {@link java.nio.file.FileSystems#getDefault()
+     * default FileSystem}.
+     *
+     * @param elementContext the context of the field or parameter where
+     * {@code @TempDir} is declared; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @return the path to the newly created temporary directory; never {@code null}
+     * @throws Exception in case of failures
+     */
+    Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext) throws Exception;
 
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	default void close() throws IOException {
-	}
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    default void close() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Standard {@link TempDirFactory} implementation which delegates to
-	 * {@link Files#createTempDirectory} using {@code "junit-"} as prefix.
-	 *
-	 * <p>The created temporary directory is always created in the default
-	 * file system with the system's default temporary directory as its parent.
-	 *
-	 * @see Files#createTempDirectory(java.lang.String, java.nio.file.attribute.FileAttribute[])
-	 */
-	class Standard implements TempDirFactory {
+    /**
+     * Standard {@link TempDirFactory} implementation which delegates to
+     * {@link Files#createTempDirectory} using {@code "junit-"} as prefix.
+     *
+     * <p>The created temporary directory is always created in the default
+     * file system with the system's default temporary directory as its parent.
+     *
+     * @see Files#createTempDirectory(java.lang.String, java.nio.file.attribute.FileAttribute[])
+     */
+    class Standard implements TempDirFactory {
 
-		public static final TempDirFactory INSTANCE = new Standard();
+        public static final TempDirFactory INSTANCE = new Standard();
 
-		private static final String TEMP_DIR_PREFIX = "junit-";
+        private static final String TEMP_DIR_PREFIX = "junit-";
 
-		public Standard() {
-		}
+        public Standard() {
+        }
 
-		@Override
-		public Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext)
-				throws IOException {
-			return Files.createTempDirectory(TEMP_DIR_PREFIX);
-		}
-
-	}
-
+        @Override
+        public Path createTempDirectory(AnnotatedElementContext elementContext, ExtensionContext extensionContext) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

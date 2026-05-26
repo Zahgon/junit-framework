@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.execution;
 
 import org.junit.platform.engine.CancellationToken;
@@ -20,17 +19,14 @@ import org.junit.runner.notification.StoppedByUserException;
  */
 class CancellationTokenAwareRunNotifier extends RunNotifier {
 
-	private final CancellationToken cancellationToken;
+    private final CancellationToken cancellationToken;
 
-	CancellationTokenAwareRunNotifier(CancellationToken cancellationToken) {
-		this.cancellationToken = cancellationToken;
-	}
+    CancellationTokenAwareRunNotifier(CancellationToken cancellationToken) {
+        this.cancellationToken = cancellationToken;
+    }
 
-	@Override
-	public void fireTestStarted(Description description) throws StoppedByUserException {
-		if (cancellationToken.isCancellationRequested()) {
-			pleaseStop();
-		}
-		super.fireTestStarted(description);
-	}
+    @Override
+    public void fireTestStarted(Description description) throws StoppedByUserException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

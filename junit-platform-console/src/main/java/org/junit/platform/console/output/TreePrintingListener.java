@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.output;
 
 import static java.util.Objects.requireNonNull;
 import static java.util.Objects.requireNonNullElse;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.io.PrintWriter;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.TestExecutionResult;
@@ -33,69 +30,64 @@ import org.junit.platform.launcher.TestPlan;
 @API(status = INTERNAL, since = "1.14")
 public class TreePrintingListener implements DetailsPrintingListener {
 
-	private final Map<UniqueId, TreeNode> nodesByUniqueId = new ConcurrentHashMap<>();
-	private final TreePrinter treePrinter;
+    private final Map<UniqueId, TreeNode> nodesByUniqueId = new ConcurrentHashMap<>();
 
-	private @Nullable TreeNode root;
+    private final TreePrinter treePrinter;
 
-	public TreePrintingListener(PrintWriter out, ColorPalette colorPalette, Theme theme) {
-		this.treePrinter = new TreePrinter(out, theme, colorPalette);
-	}
+    @Nullable
+    private TreeNode root;
 
-	private void addNode(TestIdentifier testIdentifier, TreeNode node) {
-		nodesByUniqueId.put(testIdentifier.getUniqueIdObject(), node);
-		TreeNode parent = testIdentifier.getParentIdObject().map(nodesByUniqueId::get).orElse(null);
-		requireNonNullElse(parent, root).addChild(node);
-	}
+    public TreePrintingListener(PrintWriter out, ColorPalette colorPalette, Theme theme) {
+        this.treePrinter = new TreePrinter(out, theme, colorPalette);
+    }
 
-	private TreeNode getNode(TestIdentifier testIdentifier) {
-		return requireNonNull(nodesByUniqueId.get(testIdentifier.getUniqueIdObject()));
-	}
+    private void addNode(TestIdentifier testIdentifier, TreeNode node) {
+        nodesByUniqueId.put(testIdentifier.getUniqueIdObject(), node);
+        TreeNode parent = testIdentifier.getParentIdObject().map(nodesByUniqueId::get).orElse(null);
+        requireNonNullElse(parent, root).addChild(node);
+    }
 
-	@Override
-	public void testPlanExecutionStarted(TestPlan testPlan) {
-		root = new TreeNode(testPlan.toString());
-	}
+    private TreeNode getNode(TestIdentifier testIdentifier) {
+        return requireNonNull(nodesByUniqueId.get(testIdentifier.getUniqueIdObject()));
+    }
 
-	@Override
-	public void testPlanExecutionFinished(TestPlan testPlan) {
-		treePrinter.print(requireNonNull(root));
-	}
+    @Override
+    public void testPlanExecutionStarted(TestPlan testPlan) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionStarted(TestIdentifier testIdentifier) {
-		addNode(testIdentifier, new TreeNode(testIdentifier));
-	}
+    @Override
+    public void testPlanExecutionFinished(TestPlan testPlan) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult testExecutionResult) {
-		getNode(testIdentifier).setResult(testExecutionResult);
-	}
+    @Override
+    public void executionStarted(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionSkipped(TestIdentifier testIdentifier, String reason) {
-		addNode(testIdentifier, new TreeNode(testIdentifier, reason));
-	}
+    @Override
+    public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult testExecutionResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void reportingEntryPublished(TestIdentifier testIdentifier, ReportEntry entry) {
-		getNode(testIdentifier).addReportEntry(entry);
-	}
+    @Override
+    public void executionSkipped(TestIdentifier testIdentifier, String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void fileEntryPublished(TestIdentifier testIdentifier, FileEntry file) {
-		getNode(testIdentifier).addFileEntry(file);
-	}
+    @Override
+    public void reportingEntryPublished(TestIdentifier testIdentifier, ReportEntry entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void listTests(TestPlan testPlan) {
-		root = new TreeNode(testPlan.toString());
-		testPlan.accept(new TestPlan.Visitor() {
-			@Override
-			public void visit(TestIdentifier testIdentifier) {
-				addNode(testIdentifier, new TreeNode(testIdentifier));
-			}
-		});
-		treePrinter.print(root);
-	}
+    @Override
+    public void fileEntryPublished(TestIdentifier testIdentifier, FileEntry file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void listTests(TestPlan testPlan) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

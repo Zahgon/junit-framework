@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.legacy;
 
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.Preconditions;
@@ -31,57 +29,45 @@ import org.junit.platform.launcher.TestPlan;
 @API(status = MAINTAINED, since = "1.6")
 public final class LegacyReportingUtils {
 
-	private LegacyReportingUtils() {
-		/* no-op */
-	}
+    private LegacyReportingUtils() {
+        /* no-op */
+    }
 
-	/**
-	 * Get the class name for the supplied {@link TestIdentifier} using the
-	 * supplied {@link TestPlan}.
-	 *
-	 * <p>This implementation attempts to find the closest test identifier with
-	 * a {@link ClassSource} by traversing the hierarchy upwards towards the
-	 * root starting with the supplied test identifier. In case no such source
-	 * is found, it falls back to using the parent's
-	 * {@linkplain TestIdentifier#getLegacyReportingName legacy reporting name}.
-	 *
-	 * @param testPlan the test plan that contains the {@code TestIdentifier};
-	 * never {@code null}
-	 * @param testIdentifier the identifier to determine the class name for;
-	 * never {@code null}
-	 * @see TestIdentifier#getLegacyReportingName
-	 */
-	public static String getClassName(TestPlan testPlan, TestIdentifier testIdentifier) {
-		Preconditions.notNull(testPlan, "testPlan must not be null");
-		Preconditions.notNull(testIdentifier, "testIdentifier must not be null");
-		for (TestIdentifier current = testIdentifier; current != null; current = getParent(testPlan, current)) {
-			ClassSource source = getClassSource(current);
-			if (source != null) {
-				return source.getClassName();
-			}
-		}
-		return getParentLegacyReportingName(testPlan, testIdentifier);
-	}
+    /**
+     * Get the class name for the supplied {@link TestIdentifier} using the
+     * supplied {@link TestPlan}.
+     *
+     * <p>This implementation attempts to find the closest test identifier with
+     * a {@link ClassSource} by traversing the hierarchy upwards towards the
+     * root starting with the supplied test identifier. In case no such source
+     * is found, it falls back to using the parent's
+     * {@linkplain TestIdentifier#getLegacyReportingName legacy reporting name}.
+     *
+     * @param testPlan the test plan that contains the {@code TestIdentifier};
+     * never {@code null}
+     * @param testIdentifier the identifier to determine the class name for;
+     * never {@code null}
+     * @see TestIdentifier#getLegacyReportingName
+     */
+    public static String getClassName(TestPlan testPlan, TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static @Nullable TestIdentifier getParent(TestPlan testPlan, TestIdentifier testIdentifier) {
-		return testPlan.getParent(testIdentifier).orElse(null);
-	}
+    @Nullable
+    private static TestIdentifier getParent(TestPlan testPlan, TestIdentifier testIdentifier) {
+        return testPlan.getParent(testIdentifier).orElse(null);
+    }
 
-	private static @Nullable ClassSource getClassSource(TestIdentifier current) {
-		// @formatter:off
-		return current.getSource()
-				.filter(ClassSource.class::isInstance)
-				.map(ClassSource.class::cast)
-				.orElse(null);
-		// @formatter:on
-	}
+    @Nullable
+    private static ClassSource getClassSource(TestIdentifier current) {
+        // @formatter:off
+        return current.getSource().filter(ClassSource.class::isInstance).map(ClassSource.class::cast).orElse(null);
+        // @formatter:on
+    }
 
-	private static String getParentLegacyReportingName(TestPlan testPlan, TestIdentifier testIdentifier) {
-		// @formatter:off
-		return testPlan.getParent(testIdentifier)
-				.map(TestIdentifier::getLegacyReportingName)
-				.orElse("<unrooted>");
-		// @formatter:on
-	}
-
+    private static String getParentLegacyReportingName(TestPlan testPlan, TestIdentifier testIdentifier) {
+        // @formatter:off
+        return testPlan.getParent(testIdentifier).map(TestIdentifier::getLegacyReportingName).orElse("<unrooted>");
+        // @formatter:on
+    }
 }

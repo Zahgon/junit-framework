@@ -7,20 +7,17 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import static java.util.Collections.emptyList;
 import static java.util.Collections.emptyMap;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.platform.engine.discovery.ClassNameFilter.STANDARD_INCLUDE_PATTERN;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.DiscoverySelector;
@@ -43,274 +40,283 @@ import org.junit.platform.engine.discovery.UriSelector;
 @API(status = INTERNAL, since = "1.10")
 public class TestDiscoveryOptions {
 
-	private boolean scanClasspath;
-	private List<Path> additionalClasspathEntries = emptyList();
+    private boolean scanClasspath;
 
-	private @Nullable List<Path> selectedClasspathEntries = emptyList();
+    private List<Path> additionalClasspathEntries = emptyList();
 
-	private boolean scanModulepath;
+    @Nullable
+    private List<Path> selectedClasspathEntries = emptyList();
 
-	private List<ModuleSelector> selectedModules = emptyList();
-	private List<UriSelector> selectedUris = emptyList();
-	private List<FileSelector> selectedFiles = emptyList();
-	private List<DirectorySelector> selectedDirectories = emptyList();
-	private List<PackageSelector> selectedPackages = emptyList();
-	private List<ClassSelector> selectedClasses = emptyList();
-	private List<MethodSelector> selectedMethods = emptyList();
-	private List<ClasspathResourceSelector> selectedClasspathResources = emptyList();
-	private List<IterationSelector> selectedIterations = emptyList();
-	private List<UniqueIdSelector> selectedUniqueIds = emptyList();
-	private List<DiscoverySelectorIdentifier> selectorIdentifiers = emptyList();
+    private boolean scanModulepath;
 
-	private List<String> includedClassNamePatterns = List.of(STANDARD_INCLUDE_PATTERN);
-	private List<String> excludedClassNamePatterns = emptyList();
-	private List<String> includedPackages = emptyList();
-	private List<String> excludedPackages = emptyList();
-	private List<String> includedMethodNamePatterns = emptyList();
-	private List<String> excludedMethodNamePatterns = emptyList();
-	private List<String> includedEngines = emptyList();
-	private List<String> excludedEngines = emptyList();
-	private List<String> includedTagExpressions = emptyList();
-	private List<String> excludedTagExpressions = emptyList();
+    private List<ModuleSelector> selectedModules = emptyList();
 
-	private List<String> configurationParametersResources = emptyList();
-	private Map<String, String> configurationParameters = emptyMap();
+    private List<UriSelector> selectedUris = emptyList();
 
-	public boolean isScanModulepath() {
-		return this.scanModulepath;
-	}
+    private List<FileSelector> selectedFiles = emptyList();
 
-	public void setScanModulepath(boolean scanModulepath) {
-		this.scanModulepath = scanModulepath;
-	}
+    private List<DirectorySelector> selectedDirectories = emptyList();
 
-	public boolean isScanClasspath() {
-		return this.scanClasspath;
-	}
+    private List<PackageSelector> selectedPackages = emptyList();
 
-	public void setScanClasspath(boolean scanClasspath) {
-		this.scanClasspath = scanClasspath;
-	}
+    private List<ClassSelector> selectedClasses = emptyList();
 
-	public List<Path> getExistingAdditionalClasspathEntries() {
-		return this.additionalClasspathEntries.stream().filter(Files::exists).toList();
-	}
+    private List<MethodSelector> selectedMethods = emptyList();
 
-	public List<Path> getAdditionalClasspathEntries() {
-		return this.additionalClasspathEntries;
-	}
+    private List<ClasspathResourceSelector> selectedClasspathResources = emptyList();
 
-	public void setAdditionalClasspathEntries(List<Path> additionalClasspathEntries) {
-		this.additionalClasspathEntries = additionalClasspathEntries;
-	}
+    private List<IterationSelector> selectedIterations = emptyList();
 
-	public @Nullable List<Path> getSelectedClasspathEntries() {
-		return this.selectedClasspathEntries;
-	}
+    private List<UniqueIdSelector> selectedUniqueIds = emptyList();
 
-	public void setSelectedClasspathEntries(@Nullable List<Path> selectedClasspathEntries) {
-		this.selectedClasspathEntries = selectedClasspathEntries;
-	}
+    private List<DiscoverySelectorIdentifier> selectorIdentifiers = emptyList();
 
-	public List<UriSelector> getSelectedUris() {
-		return selectedUris;
-	}
+    private List<String> includedClassNamePatterns = List.of(STANDARD_INCLUDE_PATTERN);
 
-	public void setSelectedUris(List<UriSelector> selectedUris) {
-		this.selectedUris = selectedUris;
-	}
+    private List<String> excludedClassNamePatterns = emptyList();
 
-	public List<FileSelector> getSelectedFiles() {
-		return selectedFiles;
-	}
+    private List<String> includedPackages = emptyList();
 
-	public void setSelectedFiles(List<FileSelector> selectedFiles) {
-		this.selectedFiles = selectedFiles;
-	}
+    private List<String> excludedPackages = emptyList();
 
-	public List<DirectorySelector> getSelectedDirectories() {
-		return selectedDirectories;
-	}
+    private List<String> includedMethodNamePatterns = emptyList();
 
-	public void setSelectedDirectories(List<DirectorySelector> selectedDirectories) {
-		this.selectedDirectories = selectedDirectories;
-	}
+    private List<String> excludedMethodNamePatterns = emptyList();
 
-	public List<ModuleSelector> getSelectedModules() {
-		return selectedModules;
-	}
+    private List<String> includedEngines = emptyList();
 
-	public void setSelectedModules(List<ModuleSelector> selectedModules) {
-		this.selectedModules = selectedModules;
-	}
+    private List<String> excludedEngines = emptyList();
 
-	public List<PackageSelector> getSelectedPackages() {
-		return selectedPackages;
-	}
+    private List<String> includedTagExpressions = emptyList();
 
-	public void setSelectedPackages(List<PackageSelector> selectedPackages) {
-		this.selectedPackages = selectedPackages;
-	}
+    private List<String> excludedTagExpressions = emptyList();
 
-	public List<ClassSelector> getSelectedClasses() {
-		return selectedClasses;
-	}
+    private List<String> configurationParametersResources = emptyList();
 
-	public void setSelectedClasses(List<ClassSelector> selectedClasses) {
-		this.selectedClasses = selectedClasses;
-	}
+    private Map<String, String> configurationParameters = emptyMap();
 
-	public List<MethodSelector> getSelectedMethods() {
-		return selectedMethods;
-	}
+    public boolean isScanModulepath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSelectedMethods(List<MethodSelector> selectedMethods) {
-		this.selectedMethods = selectedMethods;
-	}
+    public void setScanModulepath(boolean scanModulepath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<ClasspathResourceSelector> getSelectedClasspathResources() {
-		return selectedClasspathResources;
-	}
+    public boolean isScanClasspath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSelectedClasspathResources(List<ClasspathResourceSelector> selectedClasspathResources) {
-		this.selectedClasspathResources = selectedClasspathResources;
-	}
+    public void setScanClasspath(boolean scanClasspath) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<IterationSelector> getSelectedIterations() {
-		return selectedIterations;
-	}
+    public List<Path> getExistingAdditionalClasspathEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSelectedIterations(List<IterationSelector> selectedIterations) {
-		this.selectedIterations = selectedIterations;
-	}
+    public List<Path> getAdditionalClasspathEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<UniqueIdSelector> getSelectedUniqueIds() {
-		return selectedUniqueIds;
-	}
+    public void setAdditionalClasspathEntries(List<Path> additionalClasspathEntries) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSelectedUniqueId(List<UniqueIdSelector> selectedUniqueIds) {
-		this.selectedUniqueIds = selectedUniqueIds;
-	}
+    @Nullable
+    public List<Path> getSelectedClasspathEntries() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<DiscoverySelectorIdentifier> getSelectorIdentifiers() {
-		return selectorIdentifiers;
-	}
+    public void setSelectedClasspathEntries(@Nullable List<Path> selectedClasspathEntries) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setSelectorIdentifiers(List<DiscoverySelectorIdentifier> selectorIdentifiers) {
-		this.selectorIdentifiers = selectorIdentifiers;
-	}
+    public List<UriSelector> getSelectedUris() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<DiscoverySelector> getExplicitSelectors() {
-		List<DiscoverySelector> selectors = new ArrayList<>();
-		selectors.addAll(getSelectedUniqueIds());
-		selectors.addAll(getSelectedUris());
-		selectors.addAll(getSelectedFiles());
-		selectors.addAll(getSelectedDirectories());
-		selectors.addAll(getSelectedModules());
-		selectors.addAll(getSelectedPackages());
-		selectors.addAll(getSelectedClasses());
-		selectors.addAll(getSelectedMethods());
-		selectors.addAll(getSelectedClasspathResources());
-		selectors.addAll(getSelectedIterations());
-		DiscoverySelectors.parseAll(getSelectorIdentifiers()).forEach(selectors::add);
-		return selectors;
-	}
+    public void setSelectedUris(List<UriSelector> selectedUris) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getIncludedClassNamePatterns() {
-		return this.includedClassNamePatterns;
-	}
+    public List<FileSelector> getSelectedFiles() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIncludedClassNamePatterns(List<String> includedClassNamePatterns) {
-		this.includedClassNamePatterns = includedClassNamePatterns;
-	}
+    public void setSelectedFiles(List<FileSelector> selectedFiles) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getExcludedClassNamePatterns() {
-		return this.excludedClassNamePatterns;
-	}
+    public List<DirectorySelector> getSelectedDirectories() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExcludedClassNamePatterns(List<String> excludedClassNamePatterns) {
-		this.excludedClassNamePatterns = excludedClassNamePatterns;
-	}
+    public void setSelectedDirectories(List<DirectorySelector> selectedDirectories) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getIncludedPackages() {
-		return this.includedPackages;
-	}
+    public List<ModuleSelector> getSelectedModules() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIncludedPackages(List<String> includedPackages) {
-		this.includedPackages = includedPackages;
-	}
+    public void setSelectedModules(List<ModuleSelector> selectedModules) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getExcludedPackages() {
-		return this.excludedPackages;
-	}
+    public List<PackageSelector> getSelectedPackages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExcludedPackages(List<String> excludedPackages) {
-		this.excludedPackages = excludedPackages;
-	}
+    public void setSelectedPackages(List<PackageSelector> selectedPackages) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getIncludedMethodNamePatterns() {
-		return includedMethodNamePatterns;
-	}
+    public List<ClassSelector> getSelectedClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIncludedMethodNamePatterns(List<String> includedMethodNamePatterns) {
-		this.includedMethodNamePatterns = includedMethodNamePatterns;
-	}
+    public void setSelectedClasses(List<ClassSelector> selectedClasses) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getExcludedMethodNamePatterns() {
-		return excludedMethodNamePatterns;
-	}
+    public List<MethodSelector> getSelectedMethods() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExcludedMethodNamePatterns(List<String> excludedMethodNamePatterns) {
-		this.excludedMethodNamePatterns = excludedMethodNamePatterns;
-	}
+    public void setSelectedMethods(List<MethodSelector> selectedMethods) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getIncludedEngines() {
-		return this.includedEngines;
-	}
+    public List<ClasspathResourceSelector> getSelectedClasspathResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIncludedEngines(List<String> includedEngines) {
-		this.includedEngines = includedEngines;
-	}
+    public void setSelectedClasspathResources(List<ClasspathResourceSelector> selectedClasspathResources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getExcludedEngines() {
-		return this.excludedEngines;
-	}
+    public List<IterationSelector> getSelectedIterations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExcludedEngines(List<String> excludedEngines) {
-		this.excludedEngines = excludedEngines;
-	}
+    public void setSelectedIterations(List<IterationSelector> selectedIterations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getIncludedTagExpressions() {
-		return this.includedTagExpressions;
-	}
+    public List<UniqueIdSelector> getSelectedUniqueIds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setIncludedTagExpressions(List<String> includedTags) {
-		this.includedTagExpressions = includedTags;
-	}
+    public void setSelectedUniqueId(List<UniqueIdSelector> selectedUniqueIds) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getExcludedTagExpressions() {
-		return this.excludedTagExpressions;
-	}
+    public List<DiscoverySelectorIdentifier> getSelectorIdentifiers() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setExcludedTagExpressions(List<String> excludedTags) {
-		this.excludedTagExpressions = excludedTags;
-	}
+    public void setSelectorIdentifiers(List<DiscoverySelectorIdentifier> selectorIdentifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Map<String, String> getConfigurationParameters() {
-		return this.configurationParameters;
-	}
+    public List<DiscoverySelector> getExplicitSelectors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public void setConfigurationParameters(Map<String, String> configurationParameters) {
-		this.configurationParameters = configurationParameters;
-	}
+    public List<String> getIncludedClassNamePatterns() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public List<String> getConfigurationParametersResources() {
-		return this.configurationParametersResources;
-	}
+    public void setIncludedClassNamePatterns(List<String> includedClassNamePatterns) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public TestDiscoveryOptions setConfigurationParametersResources(List<String> configurationParametersResources) {
-		this.configurationParametersResources = configurationParametersResources;
-		return this;
-	}
+    public List<String> getExcludedClassNamePatterns() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public void setExcludedClassNamePatterns(List<String> excludedClassNamePatterns) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getIncludedPackages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIncludedPackages(List<String> includedPackages) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getExcludedPackages() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setExcludedPackages(List<String> excludedPackages) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getIncludedMethodNamePatterns() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIncludedMethodNamePatterns(List<String> includedMethodNamePatterns) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getExcludedMethodNamePatterns() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setExcludedMethodNamePatterns(List<String> excludedMethodNamePatterns) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getIncludedEngines() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIncludedEngines(List<String> includedEngines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getExcludedEngines() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setExcludedEngines(List<String> excludedEngines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getIncludedTagExpressions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setIncludedTagExpressions(List<String> includedTags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getExcludedTagExpressions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setExcludedTagExpressions(List<String> excludedTags) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public Map<String, String> getConfigurationParameters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setConfigurationParameters(Map<String, String> configurationParameters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getConfigurationParametersResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public TestDiscoveryOptions setConfigurationParametersResources(List<String> configurationParametersResources) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

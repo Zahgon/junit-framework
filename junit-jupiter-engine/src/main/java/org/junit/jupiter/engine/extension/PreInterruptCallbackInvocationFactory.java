@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import java.util.List;
-
 import org.junit.jupiter.api.extension.PreInterruptCallback;
 import org.junit.jupiter.api.extension.PreInterruptContext;
 import org.junit.platform.commons.util.UnrecoverableExceptions;
@@ -22,25 +20,10 @@ import org.junit.platform.commons.util.UnrecoverableExceptions;
  */
 final class PreInterruptCallbackInvocationFactory {
 
-	private PreInterruptCallbackInvocationFactory() {
-	}
+    private PreInterruptCallbackInvocationFactory() {
+    }
 
-	static PreInterruptCallbackInvocation create(ExtensionContextInternal extensionContext) {
-		final List<PreInterruptCallback> callbacks = extensionContext.getExtensions(PreInterruptCallback.class);
-		if (callbacks.isEmpty()) {
-			return PreInterruptCallbackInvocation.NOOP;
-		}
-		return (thread, errorHandler) -> {
-			PreInterruptContext preInterruptContext = new DefaultPreInterruptContext(thread);
-			for (PreInterruptCallback callback : callbacks) {
-				try {
-					callback.beforeThreadInterrupt(preInterruptContext, extensionContext);
-				}
-				catch (Throwable ex) {
-					UnrecoverableExceptions.rethrowIfUnrecoverable(ex);
-					errorHandler.accept(ex);
-				}
-			}
-		};
-	}
+    static PreInterruptCallbackInvocation create(ExtensionContextInternal extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

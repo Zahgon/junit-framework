@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.io;
 
 import java.net.URI;
 import java.util.Objects;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
 import org.junit.platform.commons.annotation.Contract;
@@ -24,44 +22,36 @@ import org.junit.platform.commons.annotation.Contract;
  */
 record DefaultResource(String name, URI uri) implements Resource {
 
-	DefaultResource {
-		checkNotNull(name, "name");
-		checkNotNull(uri, "uri");
-	}
+    DefaultResource {
+        checkNotNull(name, "name");
+        checkNotNull(uri, "uri");
+    }
 
-	@Override
-	public String getName() {
-		return this.name;
-	}
+    @Override
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public URI getUri() {
-		return this.uri;
-	}
+    @Override
+    public URI getUri() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object obj) {
-		if (obj == this) {
-			return true;
-		}
-		if (obj instanceof org.junit.platform.commons.io.Resource that) {
-			return this.name.equals(that.getName()) //
-					&& this.uri.equals(that.getUri());
-		}
-		return false;
-	}
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(name, uri);
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// Cannot use Preconditions due to package cycle
-	@Contract("null, _ -> fail; !null, _ -> param1")
-	private static <T> void checkNotNull(@Nullable T input, String title) {
-		if (input == null) {
-			throw new PreconditionViolationException(title + " must not be null");
-		}
-	}
-
+    // Cannot use Preconditions due to package cycle
+    @Contract("null, _ -> fail; !null, _ -> param1")
+    private static <T> void checkNotNull(@Nullable T input, String title) {
+        if (input == null) {
+            throw new PreconditionViolationException(title + " must not be null");
+        }
+    }
 }

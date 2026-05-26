@@ -7,24 +7,19 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.support.conversion;
 
 import org.junit.platform.commons.util.Preconditions;
 
 class StringToBooleanConverter implements StringToObjectConverter {
 
-	@Override
-	public boolean canConvertTo(Class<?> targetType) {
-		return targetType == Boolean.class;
-	}
+    @Override
+    public boolean canConvertTo(Class<?> targetType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Boolean convert(String source, Class<?> targetType) {
-		boolean isTrue = "true".equalsIgnoreCase(source);
-		Preconditions.condition(isTrue || "false".equalsIgnoreCase(source),
-			() -> "String must be 'true' or 'false' (ignoring case): " + source);
-		return isTrue;
-	}
-
+    @Override
+    public Boolean convert(String source, Class<?> targetType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

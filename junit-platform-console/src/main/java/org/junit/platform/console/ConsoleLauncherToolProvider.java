@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.io.PrintWriter;
 import java.util.spi.ToolProvider;
-
 import org.apiguardian.api.API;
 
 /**
@@ -25,13 +22,13 @@ import org.apiguardian.api.API;
 @API(status = STABLE, since = "1.10")
 public class ConsoleLauncherToolProvider implements ToolProvider {
 
-	@Override
-	public String name() {
-		return "junit";
-	}
+    @Override
+    public String name() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int run(PrintWriter out, PrintWriter err, String... args) {
-		return ConsoleLauncher.run(out, err, args).getExitCode();
-	}
+    @Override
+    public int run(PrintWriter out, PrintWriter err, String... args) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

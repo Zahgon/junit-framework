@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.lang.reflect.Method;
-
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.platform.commons.util.Preconditions;
 
@@ -23,67 +21,68 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class ParameterizedTestContext implements ParameterizedDeclarationContext<ParameterizedTestInvocationContext> {
 
-	private final Class<?> testClass;
-	private final Method method;
-	private final ParameterizedTest annotation;
-	private final ResolverFacade resolverFacade;
+    private final Class<?> testClass;
 
-	ParameterizedTestContext(Class<?> testClass, Method method, ParameterizedTest annotation) {
-		this.testClass = testClass;
-		this.method = Preconditions.notNull(method, "method must not be null");
-		this.annotation = Preconditions.notNull(annotation, "annotation must not be null");
-		this.resolverFacade = ResolverFacade.create(method, annotation);
-	}
+    private final Method method;
 
-	@Override
-	public Class<?> getTestClass() {
-		return this.testClass;
-	}
+    private final ParameterizedTest annotation;
 
-	@Override
-	public ParameterizedTest getAnnotation() {
-		return this.annotation;
-	}
+    private final ResolverFacade resolverFacade;
 
-	@Override
-	public Method getAnnotatedElement() {
-		return this.method;
-	}
+    ParameterizedTestContext(Class<?> testClass, Method method, ParameterizedTest annotation) {
+        this.testClass = testClass;
+        this.method = Preconditions.notNull(method, "method must not be null");
+        this.annotation = Preconditions.notNull(annotation, "annotation must not be null");
+        this.resolverFacade = ResolverFacade.create(method, annotation);
+    }
 
-	@Override
-	public String getDisplayNamePattern() {
-		return this.annotation.name();
-	}
+    @Override
+    public Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean quoteTextArguments() {
-		return this.annotation.quoteTextArguments();
-	}
+    @Override
+    public ParameterizedTest getAnnotation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isAutoClosingArguments() {
-		return this.annotation.autoCloseArguments();
-	}
+    @Override
+    public Method getAnnotatedElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isAllowingZeroInvocations() {
-		return this.annotation.allowZeroInvocations();
-	}
+    @Override
+    public String getDisplayNamePattern() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ArgumentCountValidationMode getArgumentCountValidationMode() {
-		return this.annotation.argumentCountValidation();
-	}
+    @Override
+    public boolean quoteTextArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ResolverFacade getResolverFacade() {
-		return this.resolverFacade;
-	}
+    @Override
+    public boolean isAutoClosingArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ParameterizedTestInvocationContext createInvocationContext(ParameterizedInvocationNameFormatter formatter,
-			Arguments arguments, int invocationIndex) {
-		return new ParameterizedTestInvocationContext(this, formatter, arguments, invocationIndex);
-	}
+    @Override
+    public boolean isAllowingZeroInvocations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public ArgumentCountValidationMode getArgumentCountValidationMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ResolverFacade getResolverFacade() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ParameterizedTestInvocationContext createInvocationContext(ParameterizedInvocationNameFormatter formatter, Arguments arguments, int invocationIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -41,3 +41,8 @@ checksums*
 
 # Antora
 /documentation/node_modules/
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules.member;
 
 import org.jspecify.annotations.Nullable;
@@ -19,15 +18,14 @@ import org.junit.rules.TestRule;
  */
 abstract class AbstractTestRuleAnnotatedMember implements TestRuleAnnotatedMember {
 
-	private final TestRule testRule;
+    private final TestRule testRule;
 
-	AbstractTestRuleAnnotatedMember(@Nullable TestRule testRule) {
-		this.testRule = Preconditions.notNull(testRule, "TestRule must not be null");
-	}
+    AbstractTestRuleAnnotatedMember(@Nullable TestRule testRule) {
+        this.testRule = Preconditions.notNull(testRule, "TestRule must not be null");
+    }
 
-	@Override
-	public TestRule getTestRule() {
-		return this.testRule;
-	}
-
+    @Override
+    public TestRule getTestRule() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

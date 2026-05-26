@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Objects.requireNonNull;
-
 import java.util.function.UnaryOperator;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.extension.DynamicTestInvocationContext;
@@ -36,65 +33,53 @@ import org.junit.platform.engine.UniqueId;
  */
 class DynamicTestTestDescriptor extends DynamicNodeTestDescriptor {
 
-	private static final InvocationInterceptorChain interceptorChain = new InvocationInterceptorChain();
+    private static final InvocationInterceptorChain interceptorChain = new InvocationInterceptorChain();
 
-	private @Nullable DynamicTest dynamicTest;
+    @Nullable
+    private DynamicTest dynamicTest;
 
-	DynamicTestTestDescriptor(UniqueId uniqueId, int index, DynamicTest dynamicTest, @Nullable TestSource source,
-			JupiterConfiguration configuration) {
-		super(uniqueId, index, dynamicTest, source, configuration);
-		this.dynamicTest = dynamicTest;
-	}
+    DynamicTestTestDescriptor(UniqueId uniqueId, int index, DynamicTest dynamicTest, @Nullable TestSource source, JupiterConfiguration configuration) {
+        super(uniqueId, index, dynamicTest, source, configuration);
+        this.dynamicTest = dynamicTest;
+    }
 
-	@Override
-	protected DynamicTestTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		return new DynamicTestTestDescriptor(uniqueIdTransformer.apply(getUniqueId()), this.index,
-			requireNonNull(this.dynamicTest), this.getSource().orElse(null), this.configuration);
-	}
+    @Override
+    protected DynamicTestTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Type getType() {
-		return Type.TEST;
-	}
+    @Override
+    public Type getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context,
-			DynamicTestExecutor dynamicTestExecutor) {
-		DynamicTestInvocationContext dynamicTestInvocationContext = new DefaultDynamicTestInvocationContext(
-			requiredDynamicTest().getExecutable());
-		ExtensionContext extensionContext = context.getExtensionContext();
-		ExtensionRegistry extensionRegistry = context.getExtensionRegistry();
-		interceptorChain.<@Nullable Void> invoke(toInvocation(), extensionRegistry, InterceptorCall.ofVoid((
-				InvocationInterceptor interceptor,
-				InvocationInterceptor.Invocation<@Nullable Void> wrappedInvocation) -> interceptor.interceptDynamicTest(
-					wrappedInvocation, dynamicTestInvocationContext, extensionContext)));
-		return context;
-	}
+    @Override
+    public JupiterEngineExecutionContext execute(JupiterEngineExecutionContext context, DynamicTestExecutor dynamicTestExecutor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private InvocationInterceptor.Invocation<@Nullable Void> toInvocation() {
-		return () -> {
-			requiredDynamicTest().getExecutable().execute();
-			return null;
-		};
-	}
+    private InvocationInterceptor.Invocation<@Nullable Void> toInvocation() {
+        return () -> {
+            requiredDynamicTest().getExecutable().execute();
+            return null;
+        };
+    }
 
-	/**
-	 * Avoid an {@link OutOfMemoryError} by releasing the reference to this
-	 * descriptor's {@link DynamicTest} which holds a reference to the user-supplied
-	 * {@link Executable} which may potentially consume large amounts of memory
-	 * on the heap.
-	 *
-	 * @since 5.5
-	 * @see <a href="https://github.com/junit-team/junit-framework/issues/1865">Issue 1865</a>
-	 */
-	@Override
-	public void after(JupiterEngineExecutionContext context) throws Exception {
-		super.after(context);
-		this.dynamicTest = null;
-	}
+    /**
+     * Avoid an {@link OutOfMemoryError} by releasing the reference to this
+     * descriptor's {@link DynamicTest} which holds a reference to the user-supplied
+     * {@link Executable} which may potentially consume large amounts of memory
+     * on the heap.
+     *
+     * @since 5.5
+     * @see <a href="https://github.com/junit-team/junit-framework/issues/1865">Issue 1865</a>
+     */
+    @Override
+    public void after(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private DynamicTest requiredDynamicTest() {
-		return requireNonNull(dynamicTest);
-	}
-
+    private DynamicTest requiredDynamicTest() {
+        return requireNonNull(dynamicTest);
+    }
 }

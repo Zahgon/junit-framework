@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -15,27 +14,28 @@ import org.junit.jupiter.api.extension.TestInstancePostProcessor;
 
 class InstancePostProcessingClassTemplateFieldInjector implements TestInstancePostProcessor {
 
-	private final ResolverFacade resolverFacade;
-	private final EvaluatedArgumentSet arguments;
-	private final int invocationIndex;
-	private final ResolutionCache resolutionCache;
+    private final ResolverFacade resolverFacade;
 
-	InstancePostProcessingClassTemplateFieldInjector(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments,
-			int invocationIndex, ResolutionCache resolutionCache) {
-		this.resolverFacade = resolverFacade;
-		this.arguments = arguments;
-		this.invocationIndex = invocationIndex;
-		this.resolutionCache = resolutionCache;
-	}
+    private final EvaluatedArgumentSet arguments;
 
-	@Override
-	public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
-		return ExtensionContextScope.TEST_METHOD;
-	}
+    private final int invocationIndex;
 
-	@Override
-	public void postProcessTestInstance(Object testInstance, ExtensionContext extensionContext) {
-		this.resolverFacade.resolveAndInjectFields(testInstance, extensionContext, this.arguments, this.invocationIndex,
-			this.resolutionCache);
-	}
+    private final ResolutionCache resolutionCache;
+
+    InstancePostProcessingClassTemplateFieldInjector(ResolverFacade resolverFacade, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
+        this.resolverFacade = resolverFacade;
+        this.arguments = arguments;
+        this.invocationIndex = invocationIndex;
+        this.resolutionCache = resolutionCache;
+    }
+
+    @Override
+    public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void postProcessTestInstance(Object testInstance, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

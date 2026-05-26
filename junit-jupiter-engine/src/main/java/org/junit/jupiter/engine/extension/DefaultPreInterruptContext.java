@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import org.junit.jupiter.api.extension.PreInterruptContext;
@@ -19,21 +18,17 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 record DefaultPreInterruptContext(Thread threadToInterrupt) implements PreInterruptContext {
 
-	DefaultPreInterruptContext {
-		Preconditions.notNull(threadToInterrupt, "threadToInterrupt must not be null");
-	}
+    DefaultPreInterruptContext {
+        Preconditions.notNull(threadToInterrupt, "threadToInterrupt must not be null");
+    }
 
-	@Override
-	public Thread getThreadToInterrupt() {
-		return threadToInterrupt;
-	}
+    @Override
+    public Thread getThreadToInterrupt() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("threadToInterrupt", this.threadToInterrupt)
-				.toString();
-		// @formatter:on
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

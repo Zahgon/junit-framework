@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import java.lang.reflect.Method;
 import java.util.function.Predicate;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.Ignore;
 import org.junit.internal.builders.AllDefaultPossibilitiesBuilder;
@@ -39,118 +37,108 @@ import org.junit.runners.model.RunnerBuilder;
  */
 class DefensiveAllDefaultPossibilitiesBuilder extends AllDefaultPossibilitiesBuilder {
 
-	private static final Logger logger = LoggerFactory.getLogger(DefensiveAllDefaultPossibilitiesBuilder.class);
+    private static final Logger logger = LoggerFactory.getLogger(DefensiveAllDefaultPossibilitiesBuilder.class);
 
-	private final AnnotatedBuilder annotatedBuilder;
-	private final JUnit4Builder junit4Builder;
-	private final IgnoredBuilder ignoredBuilder;
+    private final AnnotatedBuilder annotatedBuilder;
 
-	@SuppressWarnings("deprecation")
-	DefensiveAllDefaultPossibilitiesBuilder() {
-		super(true);
-		annotatedBuilder = new DefensiveAnnotatedBuilder(this);
-		junit4Builder = new DefensiveJUnit4Builder();
-		ignoredBuilder = new NullIgnoredBuilder();
-	}
+    private final JUnit4Builder junit4Builder;
 
-	@Override
-	public Runner runnerForClass(Class<?> testClass) throws Throwable {
-		Runner runner = super.runnerForClass(testClass);
-		if (testClass.getAnnotation(Ignore.class) != null) {
-			if (runner == null) {
-				return new IgnoredClassRunner(testClass);
-			}
-			return decorateIgnoredTestClass(runner);
-		}
-		return runner;
-	}
+    private final IgnoredBuilder ignoredBuilder;
 
-	boolean isIgnored(Runner runner) {
-		return runner instanceof IgnoredClassRunner || runner instanceof IgnoringRunnerDecorator;
-	}
+    @SuppressWarnings("deprecation")
+    DefensiveAllDefaultPossibilitiesBuilder() {
+        super(true);
+        annotatedBuilder = new DefensiveAnnotatedBuilder(this);
+        junit4Builder = new DefensiveJUnit4Builder();
+        ignoredBuilder = new NullIgnoredBuilder();
+    }
 
-	/**
-	 * Instead of checking for the {@link Ignore} annotation and returning an
-	 * {@link IgnoredClassRunner} from {@link IgnoredBuilder}, we've let the
-	 * super class determine the regular runner that would have been used if
-	 * {@link Ignore} hadn't been present. Now, we decorate the runner to
-	 * override its runtime behavior (i.e. skip execution) but return its
-	 * regular {@link org.junit.runner.Description}.
-	 */
-	private IgnoringRunnerDecorator decorateIgnoredTestClass(Runner runner) {
-		if (runner instanceof Filterable) {
-			return new FilterableIgnoringRunnerDecorator(runner);
-		}
-		return new IgnoringRunnerDecorator(runner);
-	}
+    @Override
+    public Runner runnerForClass(Class<?> testClass) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected AnnotatedBuilder annotatedBuilder() {
-		return annotatedBuilder;
-	}
+    boolean isIgnored(Runner runner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected JUnit4Builder junit4Builder() {
-		return junit4Builder;
-	}
+    /**
+     * Instead of checking for the {@link Ignore} annotation and returning an
+     * {@link IgnoredClassRunner} from {@link IgnoredBuilder}, we've let the
+     * super class determine the regular runner that would have been used if
+     * {@link Ignore} hadn't been present. Now, we decorate the runner to
+     * override its runtime behavior (i.e. skip execution) but return its
+     * regular {@link org.junit.runner.Description}.
+     */
+    private IgnoringRunnerDecorator decorateIgnoredTestClass(Runner runner) {
+        if (runner instanceof Filterable) {
+            return new FilterableIgnoringRunnerDecorator(runner);
+        }
+        return new IgnoringRunnerDecorator(runner);
+    }
 
-	@Override
-	protected IgnoredBuilder ignoredBuilder() {
-		return ignoredBuilder;
-	}
+    @Override
+    protected AnnotatedBuilder annotatedBuilder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Customization of {@link AnnotatedBuilder} that ignores classes annotated
-	 * with {@code @RunWith(JUnitPlatform.class)} to avoid infinite recursion.
-	 */
-	private static class DefensiveAnnotatedBuilder extends AnnotatedBuilder {
+    @Override
+    protected JUnit4Builder junit4Builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		DefensiveAnnotatedBuilder(RunnerBuilder suiteBuilder) {
-			super(suiteBuilder);
-		}
+    @Override
+    protected IgnoredBuilder ignoredBuilder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public @Nullable Runner buildRunner(Class<? extends Runner> runnerClass, Class<?> testClass) throws Exception {
-			// Referenced by name because it might not be available at runtime.
-			if ("org.junit.platform.runner.JUnitPlatform".equals(runnerClass.getName())) {
-				logger.warn(() -> "Ignoring test class using JUnitPlatform runner: " + testClass.getName());
-				return null;
-			}
-			return super.buildRunner(runnerClass, testClass);
-		}
-	}
+    /**
+     * Customization of {@link AnnotatedBuilder} that ignores classes annotated
+     * with {@code @RunWith(JUnitPlatform.class)} to avoid infinite recursion.
+     */
+    private static class DefensiveAnnotatedBuilder extends AnnotatedBuilder {
 
-	/**
-	 * Customization of {@link JUnit4Builder} that ignores classes that do not
-	 * contain any test methods in order not to report errors for them.
-	 */
-	private static class DefensiveJUnit4Builder extends JUnit4Builder {
+        DefensiveAnnotatedBuilder(RunnerBuilder suiteBuilder) {
+            super(suiteBuilder);
+        }
 
-		private static final Predicate<Method> isPotentialJUnit4TestMethod = new IsPotentialJUnit4TestMethod();
+        @Override
+        @Nullable
+        public Runner buildRunner(Class<? extends Runner> runnerClass, Class<?> testClass) throws Exception {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		@Override
-		public @Nullable Runner runnerForClass(Class<?> testClass) throws Throwable {
-			if (containsTestMethods(testClass)) {
-				return super.runnerForClass(testClass);
-			}
-			return null;
-		}
+    /**
+     * Customization of {@link JUnit4Builder} that ignores classes that do not
+     * contain any test methods in order not to report errors for them.
+     */
+    private static class DefensiveJUnit4Builder extends JUnit4Builder {
 
-		private boolean containsTestMethods(Class<?> testClass) {
-			return ReflectionUtils.isMethodPresent(testClass, isPotentialJUnit4TestMethod);
-		}
-	}
+        private static final Predicate<Method> isPotentialJUnit4TestMethod = new IsPotentialJUnit4TestMethod();
 
-	/**
-	 * Customization of {@link IgnoredBuilder} that always returns {@code null}.
-	 *
-	 * @since 5.1
-	 */
-	private static class NullIgnoredBuilder extends IgnoredBuilder {
-		@Override
-		public @Nullable Runner runnerForClass(Class<?> testClass) {
-			// don't ignore entire test classes just yet
-			return null;
-		}
-	}
+        @Override
+        @Nullable
+        public Runner runnerForClass(Class<?> testClass) throws Throwable {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private boolean containsTestMethods(Class<?> testClass) {
+            return ReflectionUtils.isMethodPresent(testClass, isPotentialJUnit4TestMethod);
+        }
+    }
+
+    /**
+     * Customization of {@link IgnoredBuilder} that always returns {@code null}.
+     *
+     * @since 5.1
+     */
+    private static class NullIgnoredBuilder extends IgnoredBuilder {
+
+        @Override
+        @Nullable
+        public Runner runnerForClass(Class<?> testClass) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

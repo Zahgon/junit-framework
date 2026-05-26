@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static java.util.stream.Collectors.joining;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -30,7 +28,6 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.logging.Logger;
 import org.junit.platform.commons.logging.LoggerFactory;
@@ -46,280 +43,168 @@ import org.junit.platform.engine.ConfigurationParameters;
  */
 class LauncherConfigurationParameters implements ConfigurationParameters {
 
-	private static final Logger logger = LoggerFactory.getLogger(LauncherConfigurationParameters.class);
+    private static final Logger logger = LoggerFactory.getLogger(LauncherConfigurationParameters.class);
 
-	static Builder builder() {
-		return new Builder();
-	}
+    static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final List<ParameterProvider> providers;
+    private final List<ParameterProvider> providers;
 
-	private LauncherConfigurationParameters(List<ParameterProvider> providers) {
-		this.providers = providers;
-	}
+    private LauncherConfigurationParameters(List<ParameterProvider> providers) {
+        this.providers = providers;
+    }
 
-	@Override
-	public Optional<String> get(String key) {
-		return Optional.ofNullable(getProperty(key));
-	}
+    @Override
+    public Optional<String> get(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Boolean> getBoolean(String key) {
-		return get(key).map(Boolean::parseBoolean);
-	}
+    @Override
+    public Optional<Boolean> getBoolean(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<String> keySet() {
-		return providers.stream().map(ParameterProvider::keySet).flatMap(Collection::stream).collect(
-			Collectors.toSet());
-	}
+    @Override
+    public Set<String> keySet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private @Nullable String getProperty(String key) {
-		Preconditions.notBlank(key, "key must not be null or blank");
-		return providers.stream() //
-				.map(parameterProvider -> parameterProvider.getValue(key)) //
-				.filter(Objects::nonNull) //
-				.findFirst() //
-				.orElse(null);
-	}
+    @Nullable
+    private String getProperty(String key) {
+        Preconditions.notBlank(key, "key must not be null or blank");
+        return //
+        providers.stream().map(//
+        parameterProvider -> parameterProvider.getValue(key)).filter(//
+        Objects::nonNull).//
+        findFirst().orElse(null);
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this) //
-				.append("lookups", providers) //
-				.toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static final class Builder {
+    static final class Builder {
 
-		private final Map<String, String> explicitParameters = new HashMap<>();
-		private final List<String> configResources = new ArrayList<>();
-		private boolean implicitProvidersEnabled = true;
-		private String configFileName = ConfigurationParameters.CONFIG_FILE_NAME;
+        private final Map<String, String> explicitParameters = new HashMap<>();
 
-		@Nullable
-		private ConfigurationParameters parentConfigurationParameters;
+        private final List<String> configResources = new ArrayList<>();
 
-		private Builder() {
-		}
+        private boolean implicitProvidersEnabled = true;
 
-		Builder explicitParameters(Map<String, String> parameters) {
-			Preconditions.notNull(parameters, "configuration parameters must not be null");
-			explicitParameters.putAll(parameters);
-			return this;
-		}
+        private String configFileName = ConfigurationParameters.CONFIG_FILE_NAME;
 
-		Builder configurationResources(List<String> configResources) {
-			Preconditions.notNull(configResources, "configResources must not be null");
-			this.configResources.addAll(configResources);
-			return this;
-		}
+        @Nullable
+        private ConfigurationParameters parentConfigurationParameters;
 
-		Builder enableImplicitProviders(boolean enabled) {
-			this.implicitProvidersEnabled = enabled;
-			return this;
-		}
+        private Builder() {
+        }
 
-		Builder configFileName(String configFileName) {
-			Preconditions.notBlank(configFileName, "configFileName must not be null or blank");
-			this.configFileName = configFileName;
-			return this;
-		}
+        Builder explicitParameters(Map<String, String> parameters) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		Builder parentConfigurationParameters(ConfigurationParameters parameters) {
-			Preconditions.notNull(parameters, "parent configuration parameters must not be null");
-			this.parentConfigurationParameters = parameters;
-			return this;
-		}
+        Builder configurationResources(List<String> configResources) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		LauncherConfigurationParameters build() {
-			List<ParameterProvider> parameterProviders = new ArrayList<>();
-			if (!explicitParameters.isEmpty()) {
-				parameterProviders.add(ParameterProvider.explicit(explicitParameters));
-			}
+        Builder enableImplicitProviders(boolean enabled) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			CollectionUtils.forEachInReverseOrder(configResources,
-				configResource -> parameterProviders.add(ParameterProvider.propertiesFile(configResource)));
+        Builder configFileName(String configFileName) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			if (parentConfigurationParameters != null) {
-				parameterProviders.add(ParameterProvider.inherited(parentConfigurationParameters));
-			}
+        Builder parentConfigurationParameters(ConfigurationParameters parameters) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			if (implicitProvidersEnabled) {
-				parameterProviders.add(ParameterProvider.systemProperties());
-				parameterProviders.add(ParameterProvider.propertiesFile(configFileName));
-			}
-			return new LauncherConfigurationParameters(parameterProviders);
-		}
-	}
+        LauncherConfigurationParameters build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	private interface ParameterProvider {
+    private interface ParameterProvider {
 
-		@Nullable
-		String getValue(String key);
+        @Nullable
+        String getValue(String key);
 
-		Set<String> keySet();
+        Set<String> keySet();
 
-		static ParameterProvider explicit(Map<String, String> configParams) {
-			return new ParameterProvider() {
-				@Override
-				public @Nullable String getValue(String key) {
-					return configParams.get(key);
-				}
+        static ParameterProvider explicit(Map<String, String> configParams) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-				@Override
-				public Set<String> keySet() {
-					return configParams.keySet();
-				}
+        static ParameterProvider systemProperties() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-				@Override
-				public String toString() {
-					ToStringBuilder builder = new ToStringBuilder("explicit");
-					configParams.forEach(builder::append);
-					return builder.toString();
-				}
-			};
-		}
+        static ParameterProvider propertiesFile(String configFileName) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		static ParameterProvider systemProperties() {
-			return new ParameterProvider() {
-				@Override
-				public @Nullable String getValue(String key) {
-					try {
-						return System.getProperty(key);
-					}
-					catch (Exception ignore) {
-						return null;
-					}
-				}
+        static ParameterProvider inherited(ConfigurationParameters configParams) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-				@Override
-				public Set<String> keySet() {
-					return System.getProperties().stringPropertyNames();
-				}
+    private static Properties loadClasspathResource(String configFileName) {
+        Properties props = new Properties();
+        try {
+            URL configFileUrl = findConfigFile(configFileName);
+            if (configFileUrl != null) {
+                loadClasspathResource(configFileUrl, props);
+            }
+        } catch (Exception ex) {
+            logger.warn(ex, () -> "Failed to load JUnit Platform configuration parameters from classpath resource [%s].".formatted(configFileName));
+        }
+        return props;
+    }
 
-				@Override
-				public String toString() {
-					return "systemProperties [...]";
-				}
-			};
-		}
+    @Nullable
+    private static URL findConfigFile(String configFileName) throws IOException {
+        ClassLoader classLoader = ClassLoaderUtils.getDefaultClassLoader();
+        List<URL> urls = Collections.list(classLoader.getResources(configFileName));
+        if (urls.size() == 1) {
+            return urls.get(0);
+        }
+        if (urls.size() > 1) {
+            List<URI> resources = //
+            urls.stream().map(//
+            LauncherConfigurationParameters::toURI).//
+            distinct().toList();
+            URL configFileUrl = resources.get(0).toURL();
+            if (resources.size() > 1) {
+                logger.warn(() -> {
+                    String formattedResourceList = //
+                    Stream.//
+                    concat(//
+                    Stream.of(configFileUrl + " (*)"), //
+                    resources.stream().skip(1).map(URI::toString)).collect(joining("\n- ", "\n- ", ""));
+                    return "Discovered %d '%s' configuration files on the classpath (see below); only the first (*) will be used.%s".formatted(resources.size(), configFileName, formattedResourceList);
+                });
+            }
+            return configFileUrl;
+        }
+        return null;
+    }
 
-		static ParameterProvider propertiesFile(String configFileName) {
-			Preconditions.notBlank(configFileName, "configFileName must not be null or blank");
-			Properties properties = loadClasspathResource(configFileName.strip());
-			return new ParameterProvider() {
-				@Override
-				public String getValue(String key) {
-					return properties.getProperty(key);
-				}
+    private static void loadClasspathResource(URL configFileUrl, Properties props) throws IOException {
+        logger.config(() -> "Loading JUnit Platform configuration parameters from classpath resource [%s].".formatted(configFileUrl));
+        URLConnection urlConnection = configFileUrl.openConnection();
+        urlConnection.setUseCaches(false);
+        try (InputStream inputStream = urlConnection.getInputStream()) {
+            props.load(inputStream);
+        }
+    }
 
-				@Override
-				public Set<String> keySet() {
-					return properties.stringPropertyNames();
-				}
-
-				@Override
-				public String toString() {
-					ToStringBuilder builder = new ToStringBuilder("propertiesFile");
-					properties.stringPropertyNames().forEach(key -> builder.append(key, getValue(key)));
-					return builder.toString();
-				}
-			};
-		}
-
-		static ParameterProvider inherited(ConfigurationParameters configParams) {
-			return new ParameterProvider() {
-				@Override
-				public @Nullable String getValue(String key) {
-					return configParams.get(key).orElse(null);
-				}
-
-				@Override
-				public Set<String> keySet() {
-					return configParams.keySet();
-				}
-
-				@Override
-				public String toString() {
-					ToStringBuilder builder = new ToStringBuilder("inherited");
-					builder.append("parent", configParams);
-					return builder.toString();
-				}
-			};
-		}
-
-	}
-
-	private static Properties loadClasspathResource(String configFileName) {
-		Properties props = new Properties();
-
-		try {
-			URL configFileUrl = findConfigFile(configFileName);
-			if (configFileUrl != null) {
-				loadClasspathResource(configFileUrl, props);
-			}
-		}
-		catch (Exception ex) {
-			logger.warn(ex,
-				() -> "Failed to load JUnit Platform configuration parameters from classpath resource [%s].".formatted(
-					configFileName));
-		}
-
-		return props;
-	}
-
-	private static @Nullable URL findConfigFile(String configFileName) throws IOException {
-
-		ClassLoader classLoader = ClassLoaderUtils.getDefaultClassLoader();
-		List<URL> urls = Collections.list(classLoader.getResources(configFileName));
-
-		if (urls.size() == 1) {
-			return urls.get(0);
-		}
-
-		if (urls.size() > 1) {
-
-			List<URI> resources = urls.stream() //
-					.map(LauncherConfigurationParameters::toURI) //
-					.distinct() //
-					.toList();
-
-			URL configFileUrl = resources.get(0).toURL();
-
-			if (resources.size() > 1) {
-				logger.warn(() -> {
-					String formattedResourceList = Stream.concat( //
-						Stream.of(configFileUrl + " (*)"), //
-						resources.stream().skip(1).map(URI::toString) //
-					).collect(joining("\n- ", "\n- ", ""));
-					return "Discovered %d '%s' configuration files on the classpath (see below); only the first (*) will be used.%s".formatted(
-						resources.size(), configFileName, formattedResourceList);
-				});
-			}
-			return configFileUrl;
-		}
-
-		return null;
-	}
-
-	private static void loadClasspathResource(URL configFileUrl, Properties props) throws IOException {
-		logger.config(() -> "Loading JUnit Platform configuration parameters from classpath resource [%s].".formatted(
-			configFileUrl));
-		URLConnection urlConnection = configFileUrl.openConnection();
-		urlConnection.setUseCaches(false);
-		try (InputStream inputStream = urlConnection.getInputStream()) {
-			props.load(inputStream);
-		}
-	}
-
-	private static URI toURI(URL url) {
-		try {
-			return url.toURI();
-		}
-		catch (URISyntaxException e) {
-			throw ExceptionUtils.throwAsUncheckedException(e);
-		}
-	}
-
+    private static URI toURI(URL url) {
+        try {
+            return url.toURI();
+        } catch (URISyntaxException e) {
+            throw ExceptionUtils.throwAsUncheckedException(e);
+        }
+    }
 }

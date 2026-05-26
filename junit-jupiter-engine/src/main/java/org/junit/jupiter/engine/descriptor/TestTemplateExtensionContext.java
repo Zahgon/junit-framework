@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -30,60 +28,56 @@ import org.junit.platform.engine.support.hierarchical.Node;
  */
 final class TestTemplateExtensionContext extends AbstractExtensionContext<TestTemplateTestDescriptor> {
 
-	private final @Nullable TestInstances testInstances;
+    @Nullable
+    private final TestInstances testInstances;
 
-	TestTemplateExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener,
-			TestTemplateTestDescriptor testDescriptor, JupiterConfiguration configuration,
-			ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade,
-			@Nullable TestInstances testInstances) {
+    TestTemplateExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener, TestTemplateTestDescriptor testDescriptor, JupiterConfiguration configuration, ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade, @Nullable TestInstances testInstances) {
+        super(parent, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
+        this.testInstances = testInstances;
+    }
 
-		super(parent, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
-		this.testInstances = testInstances;
-	}
+    @Override
+    public Optional<AnnotatedElement> getElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<AnnotatedElement> getElement() {
-		return Optional.of(getTestDescriptor().getTestMethod());
-	}
+    @Override
+    public Optional<Class<?>> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Class<?>> getTestClass() {
-		return Optional.of(getTestDescriptor().getTestClass());
-	}
+    @Override
+    public List<Class<?>> getEnclosingTestClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> getEnclosingTestClasses() {
-		return getTestDescriptor().getEnclosingTestClasses();
-	}
+    @Override
+    public Optional<Lifecycle> getTestInstanceLifecycle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Lifecycle> getTestInstanceLifecycle() {
-		return getParent().flatMap(ExtensionContext::getTestInstanceLifecycle);
-	}
+    @Override
+    public Optional<Object> getTestInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getTestInstance() {
-		return getTestInstances().map(TestInstances::getInnermostInstance);
-	}
+    @Override
+    public Optional<TestInstances> getTestInstances() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<TestInstances> getTestInstances() {
-		return Optional.ofNullable(this.testInstances);
-	}
+    @Override
+    public Optional<Method> getTestMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Method> getTestMethod() {
-		return Optional.of(getTestDescriptor().getTestMethod());
-	}
+    @Override
+    public Optional<Throwable> getExecutionException() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Throwable> getExecutionException() {
-		return Optional.empty();
-	}
-
-	@Override
-	protected Node.ExecutionMode getPlatformExecutionMode() {
-		return getTestDescriptor().getExecutionMode();
-	}
-
+    @Override
+    protected Node.ExecutionMode getPlatformExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

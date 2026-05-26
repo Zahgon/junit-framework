@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 /**
@@ -15,17 +14,18 @@ package org.junit.platform.engine;
  */
 final class DisabledCancellationToken implements CancellationToken {
 
-	static final DisabledCancellationToken INSTANCE = new DisabledCancellationToken();
+    static final DisabledCancellationToken INSTANCE = new DisabledCancellationToken();
 
-	private DisabledCancellationToken() {
-	}
+    private DisabledCancellationToken() {
+    }
 
-	@Override
-	public boolean isCancellationRequested() {
-		return false;
-	}
+    @Override
+    public boolean isCancellationRequested() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void cancel() {
-	}
+    @Override
+    public void cancel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

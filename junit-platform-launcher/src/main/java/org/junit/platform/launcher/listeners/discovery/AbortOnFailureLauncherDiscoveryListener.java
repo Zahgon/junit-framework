@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.listeners.discovery;
 
 import org.junit.platform.commons.util.ExceptionUtils;
@@ -21,25 +20,18 @@ import org.junit.platform.launcher.LauncherDiscoveryListener;
  */
 final class AbortOnFailureLauncherDiscoveryListener implements LauncherDiscoveryListener {
 
-	@Override
-	public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
-		result.getThrowable().ifPresent(ExceptionUtils::throwAsUncheckedException);
-	}
+    @Override
+    public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if (obj == null) {
-			return false;
-		}
-		return getClass() == obj.getClass();
-	}
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return 0;
-	}
-
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

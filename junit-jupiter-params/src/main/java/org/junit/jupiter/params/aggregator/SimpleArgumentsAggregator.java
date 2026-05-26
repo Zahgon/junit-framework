@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.aggregator;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.AnnotatedElementContext;
@@ -29,21 +27,21 @@ import org.junit.jupiter.params.support.FieldContext;
 @API(status = EXPERIMENTAL, since = "6.0")
 public abstract class SimpleArgumentsAggregator implements ArgumentsAggregator {
 
-	public SimpleArgumentsAggregator() {
-	}
+    public SimpleArgumentsAggregator() {
+    }
 
-	@Override
-	public @Nullable Object aggregateArguments(ArgumentsAccessor accessor, ParameterContext context)
-			throws ArgumentsAggregationException {
-		return aggregateArguments(accessor, context.getParameter().getType(), context, context.getIndex());
-	}
+    @Override
+    @Nullable
+    public Object aggregateArguments(ArgumentsAccessor accessor, ParameterContext context) throws ArgumentsAggregationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public @Nullable Object aggregateArguments(ArgumentsAccessor accessor, FieldContext context)
-			throws ArgumentsAggregationException {
-		return aggregateArguments(accessor, context.getField().getType(), context, context.getParameterIndex());
-	}
+    @Override
+    @Nullable
+    public Object aggregateArguments(ArgumentsAccessor accessor, FieldContext context) throws ArgumentsAggregationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected abstract @Nullable Object aggregateArguments(ArgumentsAccessor accessor, Class<?> targetType,
-			AnnotatedElementContext context, int parameterIndex) throws ArgumentsAggregationException;
+    @Nullable
+    protected abstract Object aggregateArguments(ArgumentsAccessor accessor, Class<?> targetType, AnnotatedElementContext context, int parameterIndex) throws ArgumentsAggregationException;
 }

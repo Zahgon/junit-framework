@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
@@ -19,9 +18,7 @@ import static org.junit.platform.engine.discovery.DiscoverySelectors.selectModul
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectPackage;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectUniqueId;
 import static org.junit.platform.engine.discovery.DiscoverySelectors.selectUri;
-
 import java.net.URI;
-
 import org.junit.platform.commons.PreconditionViolationException;
 import org.junit.platform.commons.util.ResourceUtils;
 import org.junit.platform.engine.DiscoverySelectorIdentifier;
@@ -37,97 +34,97 @@ import org.junit.platform.engine.discovery.ModuleSelector;
 import org.junit.platform.engine.discovery.PackageSelector;
 import org.junit.platform.engine.discovery.UniqueIdSelector;
 import org.junit.platform.engine.discovery.UriSelector;
-
 import picocli.CommandLine.ITypeConverter;
 
 class SelectorConverter {
 
-	static class Module implements ITypeConverter<ModuleSelector> {
-		@Override
-		public ModuleSelector convert(String value) {
-			return selectModule(value);
-		}
-	}
+    static class Module implements ITypeConverter<ModuleSelector> {
 
-	static class Uri implements ITypeConverter<UriSelector> {
-		@Override
-		public UriSelector convert(String value) {
-			return selectUri(value);
-		}
-	}
+        @Override
+        public ModuleSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	static class File implements ITypeConverter<FileSelector> {
-		@Override
-		public FileSelector convert(String value) {
-			URI uri = URI.create(value);
-			String path = ResourceUtils.stripQueryComponent(uri).getPath();
-			FilePosition filePosition = FilePosition.fromQuery(uri.getQuery()).orElse(null);
-			return selectFile(path, filePosition);
-		}
-	}
+    static class Uri implements ITypeConverter<UriSelector> {
 
-	static class Directory implements ITypeConverter<DirectorySelector> {
-		@Override
-		public DirectorySelector convert(String value) {
-			return selectDirectory(value);
-		}
-	}
+        @Override
+        public UriSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	@SuppressWarnings("JavaLangClash")
-	static class Package implements ITypeConverter<PackageSelector> {
-		@Override
-		public PackageSelector convert(String value) {
-			return selectPackage(value);
-		}
-	}
+    static class File implements ITypeConverter<FileSelector> {
 
-	@SuppressWarnings("JavaLangClash")
-	static class Class implements ITypeConverter<ClassSelector> {
-		@Override
-		public ClassSelector convert(String value) {
-			return selectClass(value);
-		}
-	}
+        @Override
+        public FileSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	static class Method implements ITypeConverter<MethodSelector> {
-		@Override
-		public MethodSelector convert(String value) {
-			return selectMethod(value);
-		}
-	}
+    static class Directory implements ITypeConverter<DirectorySelector> {
 
-	static class ClasspathResource implements ITypeConverter<ClasspathResourceSelector> {
-		@Override
-		public ClasspathResourceSelector convert(String value) {
-			URI uri = URI.create(value);
-			String path = ResourceUtils.stripQueryComponent(uri).getPath();
-			FilePosition filePosition = FilePosition.fromQuery(uri.getQuery()).orElse(null);
-			return selectClasspathResource(path, filePosition);
-		}
-	}
+        @Override
+        public DirectorySelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	static class Iteration implements ITypeConverter<IterationSelector> {
-		@Override
-		public IterationSelector convert(String value) {
-			DiscoverySelectorIdentifier identifier = DiscoverySelectorIdentifier.create(
-				IterationSelector.IdentifierParser.PREFIX, value);
-			return (IterationSelector) DiscoverySelectors.parse(identifier) //
-					.orElseThrow(() -> new PreconditionViolationException("Invalid format: Failed to parse selector"));
-		}
-	}
+    @SuppressWarnings("JavaLangClash")
+    static class Package implements ITypeConverter<PackageSelector> {
 
-	static class UniqueId implements ITypeConverter<UniqueIdSelector> {
-		@Override
-		public UniqueIdSelector convert(String value) {
-			return selectUniqueId(value);
-		}
-	}
+        @Override
+        public PackageSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-	static class Identifier implements ITypeConverter<DiscoverySelectorIdentifier> {
-		@Override
-		public DiscoverySelectorIdentifier convert(String value) {
-			return DiscoverySelectorIdentifier.parse(value);
-		}
-	}
+    @SuppressWarnings("JavaLangClash")
+    static class Class implements ITypeConverter<ClassSelector> {
 
+        @Override
+        public ClassSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class Method implements ITypeConverter<MethodSelector> {
+
+        @Override
+        public MethodSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class ClasspathResource implements ITypeConverter<ClasspathResourceSelector> {
+
+        @Override
+        public ClasspathResourceSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class Iteration implements ITypeConverter<IterationSelector> {
+
+        @Override
+        public IterationSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class UniqueId implements ITypeConverter<UniqueIdSelector> {
+
+        @Override
+        public UniqueIdSelector convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    static class Identifier implements ITypeConverter<DiscoverySelectorIdentifier> {
+
+        @Override
+        public DiscoverySelectorIdentifier convert(String value) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

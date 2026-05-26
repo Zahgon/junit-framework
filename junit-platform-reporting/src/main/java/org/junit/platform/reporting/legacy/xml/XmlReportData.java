@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.legacy.xml;
 
 import static java.util.Collections.emptyList;
 import static org.junit.platform.engine.TestExecutionResult.Status.ABORTED;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -23,7 +21,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.ExceptionUtils;
 import org.junit.platform.engine.TestExecutionResult;
@@ -36,109 +33,94 @@ import org.junit.platform.launcher.TestPlan;
  */
 class XmlReportData {
 
-	private static final int MILLIS_PER_SECOND = 1000;
+    private static final int MILLIS_PER_SECOND = 1000;
 
-	private final Map<TestIdentifier, TestExecutionResult> finishedTests = new ConcurrentHashMap<>();
-	private final Map<TestIdentifier, String> skippedTests = new ConcurrentHashMap<>();
-	private final Map<TestIdentifier, Instant> startInstants = new ConcurrentHashMap<>();
-	private final Map<TestIdentifier, Instant> endInstants = new ConcurrentHashMap<>();
-	private final Map<TestIdentifier, List<ReportEntry>> reportEntries = new ConcurrentHashMap<>();
+    private final Map<TestIdentifier, TestExecutionResult> finishedTests = new ConcurrentHashMap<>();
 
-	private final TestPlan testPlan;
-	private final Clock clock;
+    private final Map<TestIdentifier, String> skippedTests = new ConcurrentHashMap<>();
 
-	XmlReportData(TestPlan testPlan, Clock clock) {
-		this.testPlan = testPlan;
-		this.clock = clock;
-	}
+    private final Map<TestIdentifier, Instant> startInstants = new ConcurrentHashMap<>();
 
-	TestPlan getTestPlan() {
-		return this.testPlan;
-	}
+    private final Map<TestIdentifier, Instant> endInstants = new ConcurrentHashMap<>();
 
-	Clock getClock() {
-		return this.clock;
-	}
+    private final Map<TestIdentifier, List<ReportEntry>> reportEntries = new ConcurrentHashMap<>();
 
-	void markSkipped(TestIdentifier testIdentifier, @Nullable String reason) {
-		this.skippedTests.put(testIdentifier, reason == null ? "" : reason);
-	}
+    private final TestPlan testPlan;
 
-	void markStarted(TestIdentifier testIdentifier) {
-		this.startInstants.put(testIdentifier, this.clock.instant());
-	}
+    private final Clock clock;
 
-	void markFinished(TestIdentifier testIdentifier, TestExecutionResult result) {
-		this.endInstants.put(testIdentifier, this.clock.instant());
-		if (result.getStatus() == ABORTED) {
-			String reason = result.getThrowable().map(ExceptionUtils::readStackTrace).orElse("");
-			this.skippedTests.put(testIdentifier, reason);
-		}
-		else {
-			this.finishedTests.put(testIdentifier, result);
-		}
-	}
+    XmlReportData(TestPlan testPlan, Clock clock) {
+        this.testPlan = testPlan;
+        this.clock = clock;
+    }
 
-	void addReportEntry(TestIdentifier testIdentifier, ReportEntry entry) {
-		List<ReportEntry> entries = this.reportEntries.computeIfAbsent(testIdentifier, key -> new ArrayList<>());
-		entries.add(entry);
-	}
+    TestPlan getTestPlan() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean wasSkipped(TestIdentifier testIdentifier) {
-		return findSkippedAncestor(testIdentifier).isPresent();
-	}
+    Clock getClock() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	double getDurationInSeconds(TestIdentifier testIdentifier) {
-		Instant startInstant = this.startInstants.getOrDefault(testIdentifier, Instant.EPOCH);
-		Instant endInstant = this.endInstants.getOrDefault(testIdentifier, startInstant);
-		return Duration.between(startInstant, endInstant).toMillis() / (double) MILLIS_PER_SECOND;
-	}
+    void markSkipped(TestIdentifier testIdentifier, @Nullable String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Nullable
-	String getSkipReason(TestIdentifier testIdentifier) {
-		return findSkippedAncestor(testIdentifier).map(skippedTestIdentifier -> {
-			String reason = this.skippedTests.get(skippedTestIdentifier);
-			if (!testIdentifier.equals(skippedTestIdentifier)) {
-				reason = "parent was skipped: " + reason;
-			}
-			return reason;
-		}).orElse(null);
-	}
+    void markStarted(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	List<TestExecutionResult> getResults(TestIdentifier testIdentifier) {
-		return getAncestors(testIdentifier).stream() //
-				.map(this.finishedTests::get) //
-				.filter(Objects::nonNull) //
-				.toList();
-	}
+    void markFinished(TestIdentifier testIdentifier, TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	List<ReportEntry> getReportEntries(TestIdentifier testIdentifier) {
-		return this.reportEntries.getOrDefault(testIdentifier, emptyList());
-	}
+    void addReportEntry(TestIdentifier testIdentifier, ReportEntry entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TestIdentifier> findSkippedAncestor(TestIdentifier testIdentifier) {
-		return findAncestor(testIdentifier, this.skippedTests::containsKey);
-	}
+    boolean wasSkipped(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<TestIdentifier> findAncestor(TestIdentifier testIdentifier, Predicate<TestIdentifier> predicate) {
-		Optional<TestIdentifier> current = Optional.of(testIdentifier);
-		while (current.isPresent()) {
-			if (predicate.test(current.get())) {
-				return current;
-			}
-			current = this.testPlan.getParent(current.get());
-		}
-		return Optional.empty();
-	}
+    double getDurationInSeconds(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private List<TestIdentifier> getAncestors(TestIdentifier testIdentifier) {
-		TestIdentifier current = testIdentifier;
-		List<TestIdentifier> ancestors = new ArrayList<>();
-		while (current != null) {
-			ancestors.add(current);
-			current = this.testPlan.getParent(current).orElse(null);
-		}
-		return ancestors;
-	}
+    @Nullable
+    String getSkipReason(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    List<TestExecutionResult> getResults(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    List<ReportEntry> getReportEntries(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private Optional<TestIdentifier> findSkippedAncestor(TestIdentifier testIdentifier) {
+        return findAncestor(testIdentifier, this.skippedTests::containsKey);
+    }
+
+    private Optional<TestIdentifier> findAncestor(TestIdentifier testIdentifier, Predicate<TestIdentifier> predicate) {
+        Optional<TestIdentifier> current = Optional.of(testIdentifier);
+        while (current.isPresent()) {
+            if (predicate.test(current.get())) {
+                return current;
+            }
+            current = this.testPlan.getParent(current.get());
+        }
+        return Optional.empty();
+    }
+
+    private List<TestIdentifier> getAncestors(TestIdentifier testIdentifier) {
+        TestIdentifier current = testIdentifier;
+        List<TestIdentifier> ancestors = new ArrayList<>();
+        while (current != null) {
+            ancestors.add(current);
+            current = this.testPlan.getParent(current).orElse(null);
+        }
+        return ancestors;
+    }
 }

@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import java.lang.reflect.Parameter;
 import java.util.Optional;
-
 import org.junit.jupiter.api.extension.ParameterContext;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.ToStringBuilder;
@@ -22,36 +20,29 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 record DefaultParameterContext(Parameter parameter, int index, Optional<Object> target) implements ParameterContext {
 
-	DefaultParameterContext {
-		Preconditions.condition(index >= 0, "index must be greater than or equal to zero");
-		Preconditions.notNull(parameter, "parameter must not be null");
-		Preconditions.notNull(target, "target must not be null");
-	}
+    DefaultParameterContext {
+        Preconditions.condition(index >= 0, "index must be greater than or equal to zero");
+        Preconditions.notNull(parameter, "parameter must not be null");
+        Preconditions.notNull(target, "target must not be null");
+    }
 
-	@Override
-	public Parameter getParameter() {
-		return this.parameter;
-	}
+    @Override
+    public Parameter getParameter() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getIndex() {
-		return this.index;
-	}
+    @Override
+    public int getIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getTarget() {
-		return this.target;
-	}
+    @Override
+    public Optional<Object> getTarget() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("parameter", this.parameter)
-				.append("index", this.index)
-				.append("target", this.target)
-				.toString();
-		// @formatter:on
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

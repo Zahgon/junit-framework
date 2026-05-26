@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import static org.junit.platform.engine.TestExecutionResult.Status.FAILED;
-
 import org.junit.platform.engine.CancellationToken;
 import org.junit.platform.engine.TestExecutionResult;
 import org.junit.platform.launcher.TestExecutionListener;
@@ -22,16 +20,14 @@ import org.junit.platform.launcher.TestIdentifier;
  */
 class FailFastListener implements TestExecutionListener {
 
-	private final CancellationToken cancellationToken;
+    private final CancellationToken cancellationToken;
 
-	FailFastListener(CancellationToken cancellationToken) {
-		this.cancellationToken = cancellationToken;
-	}
+    FailFastListener(CancellationToken cancellationToken) {
+        this.cancellationToken = cancellationToken;
+    }
 
-	@Override
-	public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult testExecutionResult) {
-		if (testExecutionResult.getStatus() == FAILED) {
-			cancellationToken.cancel();
-		}
-	}
+    @Override
+    public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult testExecutionResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

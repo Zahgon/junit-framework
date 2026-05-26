@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -17,15 +16,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 final class RegularCancellationToken implements CancellationToken {
 
-	private final AtomicBoolean cancelled = new AtomicBoolean();
+    private final AtomicBoolean cancelled = new AtomicBoolean();
 
-	@Override
-	public boolean isCancellationRequested() {
-		return cancelled.get();
-	}
+    @Override
+    public boolean isCancellationRequested() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void cancel() {
-		cancelled.set(true);
-	}
+    @Override
+    public void cancel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

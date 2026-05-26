@@ -7,22 +7,19 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.support.conversion;
 
 import org.junit.platform.commons.util.Preconditions;
 
 class StringToCharacterConverter implements StringToObjectConverter {
 
-	@Override
-	public boolean canConvertTo(Class<?> targetType) {
-		return targetType == Character.class;
-	}
+    @Override
+    public boolean canConvertTo(Class<?> targetType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Character convert(String source, Class<?> targetType) {
-		Preconditions.condition(source.length() == 1, () -> "String must have length of 1: " + source);
-		return source.charAt(0);
-	}
-
+    @Override
+    public Character convert(String source, Class<?> targetType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import java.util.Optional;
 import java.util.function.Function;
-
 import org.junit.platform.commons.logging.Logger;
 
 /**
@@ -24,32 +22,28 @@ import org.junit.platform.commons.logging.Logger;
  */
 class RandomOrdererUtils {
 
-	static final String RANDOM_SEED_PROPERTY_NAME = "junit.jupiter.execution.order.random.seed";
+    static final String RANDOM_SEED_PROPERTY_NAME = "junit.jupiter.execution.order.random.seed";
 
-	static final long DEFAULT_SEED = System.nanoTime();
+    static final long DEFAULT_SEED = System.nanoTime();
 
-	static Long getSeed(Function<String, Optional<String>> configurationParameterLookup, Logger logger) {
-		return getCustomSeed(configurationParameterLookup, logger).orElse(DEFAULT_SEED);
-	}
+    static Long getSeed(Function<String, Optional<String>> configurationParameterLookup, Logger logger) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Optional<Long> getCustomSeed(Function<String, Optional<String>> configurationParameterLookup,
-			Logger logger) {
-		return configurationParameterLookup.apply(RANDOM_SEED_PROPERTY_NAME).map(configurationParameter -> {
-			try {
-				logger.config(() -> "Using custom seed for configuration parameter [%s] with value [%s].".formatted(
-					RANDOM_SEED_PROPERTY_NAME, configurationParameter));
-				return Long.valueOf(configurationParameter);
-			}
-			catch (NumberFormatException ex) {
-				logger.warn(ex, () -> """
-						Failed to convert configuration parameter [%s] with value [%s] to a long. \
-						Using default seed [%s] as fallback.""".formatted(RANDOM_SEED_PROPERTY_NAME,
-					configurationParameter, DEFAULT_SEED));
-				return null;
-			}
-		});
-	}
+    private static Optional<Long> getCustomSeed(Function<String, Optional<String>> configurationParameterLookup, Logger logger) {
+        return configurationParameterLookup.apply(RANDOM_SEED_PROPERTY_NAME).map(configurationParameter -> {
+            try {
+                logger.config(() -> "Using custom seed for configuration parameter [%s] with value [%s].".formatted(RANDOM_SEED_PROPERTY_NAME, configurationParameter));
+                return Long.valueOf(configurationParameter);
+            } catch (NumberFormatException ex) {
+                logger.warn(ex, () -> """
+                    Failed to convert configuration parameter [%s] with value [%s] to a long. \
+                    Using default seed [%s] as fallback.""".formatted(RANDOM_SEED_PROPERTY_NAME, configurationParameter, DEFAULT_SEED));
+                return null;
+            }
+        });
+    }
 
-	private RandomOrdererUtils() {
-	}
+    private RandomOrdererUtils() {
+    }
 }

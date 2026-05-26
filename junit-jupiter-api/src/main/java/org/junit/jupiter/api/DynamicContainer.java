@@ -7,19 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.parallel.ExecutionMode;
@@ -43,193 +40,184 @@ import org.junit.platform.commons.util.Preconditions;
 @API(status = MAINTAINED, since = "5.3")
 public class DynamicContainer extends DynamicNode {
 
-	private final @Nullable ExecutionMode childExecutionMode;
+    @Nullable
+    private final ExecutionMode childExecutionMode;
 
-	/**
-	 * Factory for creating a new {@code DynamicContainer} for the supplied display
-	 * name and collection of dynamic nodes.
-	 *
-	 * <p>The collection of dynamic nodes must not contain {@code null} elements.
-	 *
-	 * @param displayName the display name for the dynamic container; never
-	 * {@code null} or blank
-	 * @param dynamicNodes collection of dynamic nodes to execute;
-	 * never {@code null}
-	 * @see #dynamicContainer(String, Stream)
-	 */
-	public static DynamicContainer dynamicContainer(String displayName, Iterable<? extends DynamicNode> dynamicNodes) {
-		return dynamicContainer(config -> config.displayName(displayName).children(dynamicNodes));
-	}
+    /**
+     * Factory for creating a new {@code DynamicContainer} for the supplied display
+     * name and collection of dynamic nodes.
+     *
+     * <p>The collection of dynamic nodes must not contain {@code null} elements.
+     *
+     * @param displayName the display name for the dynamic container; never
+     * {@code null} or blank
+     * @param dynamicNodes collection of dynamic nodes to execute;
+     * never {@code null}
+     * @see #dynamicContainer(String, Stream)
+     */
+    public static DynamicContainer dynamicContainer(String displayName, Iterable<? extends DynamicNode> dynamicNodes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Factory for creating a new {@code DynamicContainer} for the supplied display
-	 * name and stream of dynamic nodes.
-	 *
-	 * <p>The stream of dynamic nodes must not contain {@code null} elements.
-	 *
-	 * @param displayName the display name for the dynamic container; never
-	 * {@code null} or blank
-	 * @param dynamicNodes stream of dynamic nodes to execute;
-	 * never {@code null}
-	 * @see #dynamicContainer(String, Iterable)
-	 */
-	public static DynamicContainer dynamicContainer(String displayName, Stream<? extends DynamicNode> dynamicNodes) {
-		return dynamicContainer(config -> config.displayName(displayName).children(dynamicNodes));
-	}
+    /**
+     * Factory for creating a new {@code DynamicContainer} for the supplied display
+     * name and stream of dynamic nodes.
+     *
+     * <p>The stream of dynamic nodes must not contain {@code null} elements.
+     *
+     * @param displayName the display name for the dynamic container; never
+     * {@code null} or blank
+     * @param dynamicNodes stream of dynamic nodes to execute;
+     * never {@code null}
+     * @see #dynamicContainer(String, Iterable)
+     */
+    public static DynamicContainer dynamicContainer(String displayName, Stream<? extends DynamicNode> dynamicNodes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Factory for creating a new {@code DynamicContainer} for the supplied display
-	 * name, custom test source {@link URI}, and stream of dynamic nodes.
-	 *
-	 * <p>The stream of dynamic nodes must not contain {@code null} elements.
-	 *
-	 * @param displayName the display name for the dynamic container; never
-	 * {@code null} or blank
-	 * @param testSourceUri a custom test source URI for the dynamic container;
-	 * may be {@code null} if the framework should generate the test source based
-	 * on the {@code @TestFactory} method
-	 * @param dynamicNodes stream of dynamic nodes to execute; never {@code null}
-	 * @since 5.3
-	 * @see #dynamicContainer(String, Iterable)
-	 */
-	public static DynamicContainer dynamicContainer(String displayName, @Nullable URI testSourceUri,
-			Stream<? extends DynamicNode> dynamicNodes) {
+    /**
+     * Factory for creating a new {@code DynamicContainer} for the supplied display
+     * name, custom test source {@link URI}, and stream of dynamic nodes.
+     *
+     * <p>The stream of dynamic nodes must not contain {@code null} elements.
+     *
+     * @param displayName the display name for the dynamic container; never
+     * {@code null} or blank
+     * @param testSourceUri a custom test source URI for the dynamic container;
+     * may be {@code null} if the framework should generate the test source based
+     * on the {@code @TestFactory} method
+     * @param dynamicNodes stream of dynamic nodes to execute; never {@code null}
+     * @since 5.3
+     * @see #dynamicContainer(String, Iterable)
+     */
+    public static DynamicContainer dynamicContainer(String displayName, @Nullable URI testSourceUri, Stream<? extends DynamicNode> dynamicNodes) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return dynamicContainer(
-			config -> config.displayName(displayName).testSourceUri(testSourceUri).children(dynamicNodes));
-	}
+    /**
+     * Factory for creating a new {@code DynamicTest} that is configured via the
+     * supplied {@link Consumer} of {@link DynamicTest.Configuration}.
+     *
+     * @param configurer callback for configuring the resulting
+     * {@code DynamicTest}; never {@code null}.
+     *
+     * @since 6.1
+     */
+    @API(status = EXPERIMENTAL, since = "6.1")
+    public static DynamicContainer dynamicContainer(Consumer<? super Configuration> configurer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Factory for creating a new {@code DynamicTest} that is configured via the
-	 * supplied {@link Consumer} of {@link DynamicTest.Configuration}.
-	 *
-	 * @param configurer callback for configuring the resulting
-	 * {@code DynamicTest}; never {@code null}.
-	 *
-	 * @since 6.1
-	 */
-	@API(status = EXPERIMENTAL, since = "6.1")
-	public static DynamicContainer dynamicContainer(Consumer<? super Configuration> configurer) {
-		var configuration = new DefaultConfiguration();
-		configurer.accept(configuration);
-		return new DynamicContainer(configuration);
-	}
+    private final Stream<? extends DynamicNode> children;
 
-	private final Stream<? extends DynamicNode> children;
+    private DynamicContainer(DefaultConfiguration configuration) {
+        super(configuration);
+        this.children = Preconditions.notNull(configuration.children, "children must not be null");
+        this.childExecutionMode = configuration.childExecutionMode;
+    }
 
-	private DynamicContainer(DefaultConfiguration configuration) {
-		super(configuration);
-		this.children = Preconditions.notNull(configuration.children, "children must not be null");
-		this.childExecutionMode = configuration.childExecutionMode;
-	}
+    /**
+     * Get the {@link Stream} of {@link DynamicNode DynamicNodes} associated
+     * with this {@code DynamicContainer}.
+     */
+    public Stream<? extends DynamicNode> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the {@link Stream} of {@link DynamicNode DynamicNodes} associated
-	 * with this {@code DynamicContainer}.
-	 */
-	public Stream<? extends DynamicNode> getChildren() {
-		return children;
-	}
+    /**
+     * {@return the {@link ExecutionMode} for
+     * {@linkplain #getChildren() children} of this {@code DynamicContainer}
+     * that is used unless they are
+     * {@linkplain DynamicTest#getExecutionMode() configured} differently}.
+     *
+     * @since 6.1
+     * @see DynamicTest#getExecutionMode()
+     */
+    @API(status = EXPERIMENTAL, since = "6.1")
+    public Optional<ExecutionMode> getChildExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * {@return the {@link ExecutionMode} for
-	 * {@linkplain #getChildren() children} of this {@code DynamicContainer}
-	 * that is used unless they are
-	 * {@linkplain DynamicTest#getExecutionMode() configured} differently}.
-	 *
-	 * @since 6.1
-	 * @see DynamicTest#getExecutionMode()
-	 */
-	@API(status = EXPERIMENTAL, since = "6.1")
-	public Optional<ExecutionMode> getChildExecutionMode() {
-		return Optional.ofNullable(childExecutionMode);
-	}
+    /**
+     * {@code Configuration} of a {@link DynamicContainer}.
+     *
+     * @since 6.1
+     * @see DynamicContainer#dynamicContainer(Consumer)
+     */
+    @API(status = EXPERIMENTAL, since = "6.1")
+    public sealed interface Configuration extends DynamicNode.Configuration<Configuration> {
 
-	/**
-	 * {@code Configuration} of a {@link DynamicContainer}.
-	 *
-	 * @since 6.1
-	 * @see DynamicContainer#dynamicContainer(Consumer)
-	 */
-	@API(status = EXPERIMENTAL, since = "6.1")
-	public sealed interface Configuration extends DynamicNode.Configuration<Configuration> {
+        /**
+         * Set the
+         * {@linkplain DynamicContainer#getChildExecutionMode() child execution mode}
+         * to use for the configured {@link DynamicContainer}.
+         *
+         * @return this configuration for method chaining
+         */
+        Configuration childExecutionMode(ExecutionMode executionMode);
 
-		/**
-		 * Set the
-		 * {@linkplain DynamicContainer#getChildExecutionMode() child execution mode}
-		 * to use for the configured {@link DynamicContainer}.
-		 *
-		 * @return this configuration for method chaining
-		 */
-		Configuration childExecutionMode(ExecutionMode executionMode);
+        /**
+         * Set the {@linkplain DynamicContainer#getChildren() children} of the
+         * configured {@link DynamicContainer}.
+         *
+         * <p>Any previously configured value is overridden.
+         *
+         * @param children the children; never {@code null} or containing
+         * {@code null} elements
+         * @return this configuration for method chaining
+         */
+        default Configuration children(Iterable<? extends DynamicNode> children) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Set the {@linkplain DynamicContainer#getChildren() children} of the
-		 * configured {@link DynamicContainer}.
-		 *
-		 * <p>Any previously configured value is overridden.
-		 *
-		 * @param children the children; never {@code null} or containing
-		 * {@code null} elements
-		 * @return this configuration for method chaining
-		 */
-		default Configuration children(Iterable<? extends DynamicNode> children) {
-			Preconditions.notNull(children, "children must not be null");
-			return children(StreamSupport.stream(children.spliterator(), false));
-		}
+        /**
+         * Set the {@linkplain DynamicContainer#getChildren() children} of the
+         * configured {@link DynamicContainer}.
+         *
+         * <p>Any previously configured value is overridden.
+         *
+         * @param children the children; never {@code null} or containing
+         * {@code null} elements
+         * @return this configuration for method chaining
+         */
+        default Configuration children(DynamicNode... children) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Set the {@linkplain DynamicContainer#getChildren() children} of the
-		 * configured {@link DynamicContainer}.
-		 *
-		 * <p>Any previously configured value is overridden.
-		 *
-		 * @param children the children; never {@code null} or containing
-		 * {@code null} elements
-		 * @return this configuration for method chaining
-		 */
-		default Configuration children(DynamicNode... children) {
-			Preconditions.notNull(children, "children must not be null");
-			Preconditions.containsNoNullElements(children, "children must not contain null elements");
-			return children(List.of(children));
-		}
+        /**
+         * Set the {@linkplain DynamicContainer#getChildren() children} of the
+         * configured {@link DynamicContainer}.
+         *
+         * <p>Any previously configured value is overridden.
+         *
+         * @param children the children; never {@code null} or containing
+         * {@code null} elements
+         * @return this configuration for method chaining
+         */
+        Configuration children(Stream<? extends DynamicNode> children);
+    }
 
-		/**
-		 * Set the {@linkplain DynamicContainer#getChildren() children} of the
-		 * configured {@link DynamicContainer}.
-		 *
-		 * <p>Any previously configured value is overridden.
-		 *
-		 * @param children the children; never {@code null} or containing
-		 * {@code null} elements
-		 * @return this configuration for method chaining
-		 */
-		Configuration children(Stream<? extends DynamicNode> children);
+    static final class DefaultConfiguration extends AbstractConfiguration<Configuration> implements Configuration {
 
-	}
+        @Nullable
+        private Stream<? extends DynamicNode> children;
 
-	static final class DefaultConfiguration extends AbstractConfiguration<Configuration> implements Configuration {
+        @Nullable
+        private ExecutionMode childExecutionMode;
 
-		private @Nullable Stream<? extends DynamicNode> children;
-		private @Nullable ExecutionMode childExecutionMode;
+        @Override
+        public Configuration childExecutionMode(ExecutionMode executionMode) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Configuration childExecutionMode(ExecutionMode executionMode) {
-			this.childExecutionMode = Preconditions.notNull(executionMode, "executionMode must not be null");
-			return this;
-		}
+        @Override
+        public Configuration children(Stream<? extends DynamicNode> children) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Configuration children(Stream<? extends DynamicNode> children) {
-			Preconditions.notNull(children, "children must not be null");
-			Preconditions.condition(this.children == null, "children can only be set once");
-			this.children = children;
-			return this;
-		}
-
-		@Override
-		protected Configuration self() {
-			return this;
-		}
-	}
+        @Override
+        protected Configuration self() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

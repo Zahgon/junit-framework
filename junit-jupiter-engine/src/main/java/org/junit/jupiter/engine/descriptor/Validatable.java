@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.List;
-
 import org.apiguardian.api.API;
 import org.junit.platform.engine.DiscoveryIssue;
 import org.junit.platform.engine.support.discovery.DiscoveryIssueReporter;
@@ -26,19 +23,17 @@ import org.junit.platform.engine.support.discovery.DiscoveryIssueReporter;
 @API(status = INTERNAL, since = "5.13")
 public interface Validatable {
 
-	/**
-	 * Validate the state of this descriptor and report any issues found to the
-	 * supplied {@link DiscoveryIssueReporter}.
-	 */
-	void validate(DiscoveryIssueReporter reporter);
+    /**
+     * Validate the state of this descriptor and report any issues found to the
+     * supplied {@link DiscoveryIssueReporter}.
+     */
+    void validate(DiscoveryIssueReporter reporter);
 
-	/**
-	 * Report and clear the given list of {@link DiscoveryIssue}s using the
-	 * supplied {@link DiscoveryIssueReporter}.
-	 */
-	static void reportAndClear(List<DiscoveryIssue> issues, DiscoveryIssueReporter reporter) {
-		issues.forEach(reporter::reportIssue);
-		issues.clear();
-	}
-
+    /**
+     * Report and clear the given list of {@link DiscoveryIssue}s using the
+     * supplied {@link DiscoveryIssueReporter}.
+     */
+    static void reportAndClear(List<DiscoveryIssue> issues, DiscoveryIssueReporter reporter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

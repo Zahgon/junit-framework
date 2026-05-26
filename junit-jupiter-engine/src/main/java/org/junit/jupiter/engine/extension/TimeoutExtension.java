@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static org.junit.jupiter.api.Timeout.ThreadMode.SAME_THREAD;
 import static org.junit.jupiter.api.extension.PreInterruptCallback.THREAD_DUMP_ENABLED_PROPERTY_NAME;
-
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import java.util.Optional;
 import java.util.function.Function;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.Timeout.ThreadMode;
@@ -35,194 +32,147 @@ import org.junit.platform.commons.util.ReflectionUtils;
  */
 class TimeoutExtension implements BeforeAllCallback, BeforeEachCallback, InvocationInterceptor {
 
-	private static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(Timeout.class);
-	private static final String TESTABLE_METHOD_TIMEOUT_KEY = "testable_method_timeout_from_annotation";
-	private static final String TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY = "testable_method_timeout_thread_mode_from_annotation";
-	private static final String GLOBAL_TIMEOUT_CONFIG_KEY = "global_timeout_config";
+    private static final ExtensionContext.Namespace NAMESPACE = ExtensionContext.Namespace.create(Timeout.class);
 
-	@Override
-	public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
-		return ExtensionContextScope.TEST_METHOD;
-	}
+    private static final String TESTABLE_METHOD_TIMEOUT_KEY = "testable_method_timeout_from_annotation";
 
-	@Override
-	public void beforeAll(ExtensionContext context) {
-		readAndStoreTimeoutSoChildrenInheritIt(context);
-	}
+    private static final String TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY = "testable_method_timeout_thread_mode_from_annotation";
 
-	@Override
-	public void beforeEach(ExtensionContext context) {
-		readAndStoreTimeoutSoChildrenInheritIt(context);
-	}
+    private static final String GLOBAL_TIMEOUT_CONFIG_KEY = "global_timeout_config";
 
-	private void readAndStoreTimeoutSoChildrenInheritIt(ExtensionContext context) {
-		readTimeoutFromAnnotation(context.getElement()).ifPresent(
-			timeout -> context.getStore(NAMESPACE).put(TESTABLE_METHOD_TIMEOUT_KEY, timeout));
-		readTimeoutThreadModeFromAnnotation(context.getElement()).ifPresent(
-			timeoutThreadMode -> context.getStore(NAMESPACE).put(TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY,
-				timeoutThreadMode));
-	}
+    @Override
+    public ExtensionContextScope getTestInstantiationExtensionContextScope(ExtensionContext rootContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void interceptBeforeAllMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    @Override
+    public void beforeAll(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		interceptLifecycleMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultBeforeAllMethodTimeout);
-	}
+    @Override
+    public void beforeEach(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void interceptBeforeEachMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    private void readAndStoreTimeoutSoChildrenInheritIt(ExtensionContext context) {
+        readTimeoutFromAnnotation(context.getElement()).ifPresent(timeout -> context.getStore(NAMESPACE).put(TESTABLE_METHOD_TIMEOUT_KEY, timeout));
+        readTimeoutThreadModeFromAnnotation(context.getElement()).ifPresent(timeoutThreadMode -> context.getStore(NAMESPACE).put(TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY, timeoutThreadMode));
+    }
 
-		interceptLifecycleMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultBeforeEachMethodTimeout);
-	}
+    @Override
+    public void interceptBeforeAllMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void interceptTestMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    @Override
+    public void interceptBeforeEachMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		this.<@Nullable Void> interceptTestableMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultTestMethodTimeout);
-	}
+    @Override
+    public void interceptTestMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void interceptTestTemplateMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    @Override
+    public void interceptTestTemplateMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		this.<@Nullable Void> interceptTestableMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultTestTemplateMethodTimeout);
-	}
+    @Override
+    public <T extends @Nullable Object> T interceptTestFactoryMethod(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public <T extends @Nullable Object> T interceptTestFactoryMethod(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    @Override
+    public void interceptAfterEachMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return this.<T> interceptTestableMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultTestFactoryMethodTimeout);
-	}
+    @Override
+    public void interceptAfterAllMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void interceptAfterEachMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    private void interceptLifecycleMethod(Invocation<@Nullable Void> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext, TimeoutProvider defaultTimeoutProvider) throws Throwable {
+        TimeoutDuration timeout = readTimeoutFromAnnotation(Optional.of(invocationContext.getExecutable())).orElse(null);
+        this.<@Nullable Void>intercept(invocation, invocationContext, extensionContext, timeout, defaultTimeoutProvider);
+    }
 
-		interceptLifecycleMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultAfterEachMethodTimeout);
-	}
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    private Optional<TimeoutDuration> readTimeoutFromAnnotation(Optional<AnnotatedElement> element) {
+        return AnnotationSupport.findAnnotation(element, Timeout.class).map(TimeoutDuration::from);
+    }
 
-	@Override
-	public void interceptAfterAllMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) throws Throwable {
+    @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
+    private Optional<ThreadMode> readTimeoutThreadModeFromAnnotation(Optional<AnnotatedElement> element) {
+        return AnnotationSupport.findAnnotation(element, Timeout.class).map(Timeout::threadMode);
+    }
 
-		interceptLifecycleMethod(invocation, invocationContext, extensionContext,
-			TimeoutConfiguration::getDefaultAfterAllMethodTimeout);
-	}
+    private <T extends @Nullable Object> T interceptTestableMethod(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext, TimeoutProvider defaultTimeoutProvider) throws Throwable {
+        TimeoutDuration timeout = extensionContext.getStore(NAMESPACE).get(TESTABLE_METHOD_TIMEOUT_KEY, TimeoutDuration.class);
+        return intercept(invocation, invocationContext, extensionContext, timeout, defaultTimeoutProvider);
+    }
 
-	private void interceptLifecycleMethod(Invocation<@Nullable Void> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext,
-			TimeoutProvider defaultTimeoutProvider) throws Throwable {
+    private <T extends @Nullable Object> T intercept(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext, @Nullable TimeoutDuration explicitTimeout, TimeoutProvider defaultTimeoutProvider) throws Throwable {
+        TimeoutConfiguration timeoutConfiguration = getGlobalTimeoutConfiguration(extensionContext);
+        if (timeoutConfiguration.isTimeoutDisabled()) {
+            return invocation.proceed();
+        }
+        TimeoutDuration timeout = explicitTimeout == null ? getDefaultTimeout(defaultTimeoutProvider, timeoutConfiguration) : explicitTimeout;
+        return decorate(invocation, invocationContext, extensionContext, timeout, timeoutConfiguration).proceed();
+    }
 
-		TimeoutDuration timeout = readTimeoutFromAnnotation(Optional.of(invocationContext.getExecutable())).orElse(
-			null);
-		this.<@Nullable Void> intercept(invocation, invocationContext, extensionContext, timeout,
-			defaultTimeoutProvider);
-	}
+    @Nullable
+    private TimeoutDuration getDefaultTimeout(TimeoutProvider defaultTimeoutProvider, TimeoutConfiguration timeoutConfiguration) {
+        return defaultTimeoutProvider.apply(timeoutConfiguration).orElse(null);
+    }
 
-	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	private Optional<TimeoutDuration> readTimeoutFromAnnotation(Optional<AnnotatedElement> element) {
-		return AnnotationSupport.findAnnotation(element, Timeout.class).map(TimeoutDuration::from);
-	}
+    private TimeoutConfiguration getGlobalTimeoutConfiguration(ExtensionContext extensionContext) {
+        ExtensionContext root = extensionContext.getRoot();
+        return root.getStore(NAMESPACE).computeIfAbsent(GLOBAL_TIMEOUT_CONFIG_KEY, __ -> new TimeoutConfiguration(root), TimeoutConfiguration.class);
+    }
 
-	@SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-	private Optional<ThreadMode> readTimeoutThreadModeFromAnnotation(Optional<AnnotatedElement> element) {
-		return AnnotationSupport.findAnnotation(element, Timeout.class).map(Timeout::threadMode);
-	}
+    private <T extends @Nullable Object> Invocation<T> decorate(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext, @Nullable TimeoutDuration timeout, TimeoutConfiguration timeoutConfiguration) {
+        if (timeout == null) {
+            return invocation;
+        }
+        var threadMode = resolveTimeoutThreadMode(extensionContext, timeoutConfiguration);
+        return //
+        new TimeoutInvocationFactory(extensionContext.getRoot().getStore(NAMESPACE)).create(threadMode, createParameters(invocation, invocationContext, extensionContext, timeout));
+    }
 
-	private <T extends @Nullable Object> T interceptTestableMethod(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext,
-			TimeoutProvider defaultTimeoutProvider) throws Throwable {
+    private <T extends @Nullable Object> TimeoutInvocationParameters<T> createParameters(Invocation<T> invocation, ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext, TimeoutDuration timeout) {
+        var threadDumpEnabled = //
+        extensionContext.getConfigurationParameter(THREAD_DUMP_ENABLED_PROPERTY_NAME).map(//
+        Boolean::parseBoolean).orElse(false);
+        return new TimeoutInvocationParameters<>(invocation, timeout, () -> describe(invocationContext, extensionContext), PreInterruptCallbackInvocationFactory.create((ExtensionContextInternal) extensionContext), threadDumpEnabled);
+    }
 
-		TimeoutDuration timeout = extensionContext.getStore(NAMESPACE).get(TESTABLE_METHOD_TIMEOUT_KEY,
-			TimeoutDuration.class);
-		return intercept(invocation, invocationContext, extensionContext, timeout, defaultTimeoutProvider);
-	}
+    private ThreadMode resolveTimeoutThreadMode(ExtensionContext extensionContext, TimeoutConfiguration timeoutConfiguration) {
+        ThreadMode annotationThreadMode = getAnnotationThreadMode(extensionContext);
+        if (annotationThreadMode == null || annotationThreadMode == ThreadMode.INFERRED) {
+            return timeoutConfiguration.getDefaultTimeoutThreadMode().orElse(SAME_THREAD);
+        }
+        return annotationThreadMode;
+    }
 
-	private <T extends @Nullable Object> T intercept(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext,
-			@Nullable TimeoutDuration explicitTimeout, TimeoutProvider defaultTimeoutProvider) throws Throwable {
+    @Nullable
+    private ThreadMode getAnnotationThreadMode(ExtensionContext extensionContext) {
+        return extensionContext.getStore(NAMESPACE).get(TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY, ThreadMode.class);
+    }
 
-		TimeoutConfiguration timeoutConfiguration = getGlobalTimeoutConfiguration(extensionContext);
-		if (timeoutConfiguration.isTimeoutDisabled()) {
-			return invocation.proceed();
-		}
+    private String describe(ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) {
+        Method method = invocationContext.getExecutable();
+        Optional<Class<?>> testClass = extensionContext.getTestClass();
+        if (testClass.isPresent() && invocationContext.getTargetClass().equals(testClass.get())) {
+            return "%s(%s)".formatted(method.getName(), ClassUtils.nullSafeToString(method.getParameterTypes()));
+        }
+        return ReflectionUtils.getFullyQualifiedMethodName(invocationContext.getTargetClass(), method);
+    }
 
-		TimeoutDuration timeout = explicitTimeout == null
-				? getDefaultTimeout(defaultTimeoutProvider, timeoutConfiguration)
-				: explicitTimeout;
-		return decorate(invocation, invocationContext, extensionContext, timeout, timeoutConfiguration).proceed();
-	}
-
-	private @Nullable TimeoutDuration getDefaultTimeout(TimeoutProvider defaultTimeoutProvider,
-			TimeoutConfiguration timeoutConfiguration) {
-
-		return defaultTimeoutProvider.apply(timeoutConfiguration).orElse(null);
-	}
-
-	private TimeoutConfiguration getGlobalTimeoutConfiguration(ExtensionContext extensionContext) {
-		ExtensionContext root = extensionContext.getRoot();
-		return root.getStore(NAMESPACE).computeIfAbsent(GLOBAL_TIMEOUT_CONFIG_KEY, __ -> new TimeoutConfiguration(root),
-			TimeoutConfiguration.class);
-	}
-
-	private <T extends @Nullable Object> Invocation<T> decorate(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext,
-			@Nullable TimeoutDuration timeout, TimeoutConfiguration timeoutConfiguration) {
-
-		if (timeout == null) {
-			return invocation;
-		}
-
-		var threadMode = resolveTimeoutThreadMode(extensionContext, timeoutConfiguration);
-		return new TimeoutInvocationFactory(extensionContext.getRoot().getStore(NAMESPACE)) //
-				.create(threadMode, createParameters(invocation, invocationContext, extensionContext, timeout));
-	}
-
-	private <T extends @Nullable Object> TimeoutInvocationParameters<T> createParameters(Invocation<T> invocation,
-			ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext,
-			TimeoutDuration timeout) {
-		var threadDumpEnabled = extensionContext.getConfigurationParameter(THREAD_DUMP_ENABLED_PROPERTY_NAME) //
-				.map(Boolean::parseBoolean) //
-				.orElse(false);
-		return new TimeoutInvocationParameters<>(invocation, timeout,
-			() -> describe(invocationContext, extensionContext),
-			PreInterruptCallbackInvocationFactory.create((ExtensionContextInternal) extensionContext),
-			threadDumpEnabled);
-	}
-
-	private ThreadMode resolveTimeoutThreadMode(ExtensionContext extensionContext,
-			TimeoutConfiguration timeoutConfiguration) {
-		ThreadMode annotationThreadMode = getAnnotationThreadMode(extensionContext);
-		if (annotationThreadMode == null || annotationThreadMode == ThreadMode.INFERRED) {
-			return timeoutConfiguration.getDefaultTimeoutThreadMode().orElse(SAME_THREAD);
-		}
-		return annotationThreadMode;
-	}
-
-	private @Nullable ThreadMode getAnnotationThreadMode(ExtensionContext extensionContext) {
-		return extensionContext.getStore(NAMESPACE).get(TESTABLE_METHOD_TIMEOUT_THREAD_MODE_KEY, ThreadMode.class);
-	}
-
-	private String describe(ReflectiveInvocationContext<Method> invocationContext, ExtensionContext extensionContext) {
-		Method method = invocationContext.getExecutable();
-		Optional<Class<?>> testClass = extensionContext.getTestClass();
-		if (testClass.isPresent() && invocationContext.getTargetClass().equals(testClass.get())) {
-			return "%s(%s)".formatted(method.getName(), ClassUtils.nullSafeToString(method.getParameterTypes()));
-		}
-		return ReflectionUtils.getFullyQualifiedMethodName(invocationContext.getTargetClass(), method);
-	}
-
-	@FunctionalInterface
-	private interface TimeoutProvider extends Function<TimeoutConfiguration, Optional<TimeoutDuration>> {
-	}
+    @FunctionalInterface
+    private interface TimeoutProvider extends Function<TimeoutConfiguration, Optional<TimeoutDuration>> {
+    }
 }

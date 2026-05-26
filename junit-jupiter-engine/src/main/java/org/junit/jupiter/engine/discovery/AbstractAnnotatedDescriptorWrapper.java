@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.discovery;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.platform.commons.support.AnnotationSupport;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.TestDescriptor;
@@ -27,39 +25,36 @@ import org.junit.platform.engine.TestDescriptor;
  */
 abstract class AbstractAnnotatedDescriptorWrapper<E extends AnnotatedElement> {
 
-	private final TestDescriptor testDescriptor;
-	private final E annotatedElement;
+    private final TestDescriptor testDescriptor;
 
-	AbstractAnnotatedDescriptorWrapper(TestDescriptor testDescriptor, E annotatedElement) {
-		this.testDescriptor = testDescriptor;
-		this.annotatedElement = annotatedElement;
-	}
+    private final E annotatedElement;
 
-	E getAnnotatedElement() {
-		return this.annotatedElement;
-	}
+    AbstractAnnotatedDescriptorWrapper(TestDescriptor testDescriptor, E annotatedElement) {
+        this.testDescriptor = testDescriptor;
+        this.annotatedElement = annotatedElement;
+    }
 
-	TestDescriptor getTestDescriptor() {
-		return this.testDescriptor;
-	}
+    E getAnnotatedElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public final String getDisplayName() {
-		return this.testDescriptor.getDisplayName();
-	}
+    TestDescriptor getTestDescriptor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public final boolean isAnnotated(Class<? extends Annotation> annotationType) {
-		Preconditions.notNull(annotationType, "annotationType must not be null");
-		return AnnotationSupport.isAnnotated(getAnnotatedElement(), annotationType);
-	}
+    public final String getDisplayName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public final <A extends Annotation> Optional<A> findAnnotation(Class<A> annotationType) {
-		Preconditions.notNull(annotationType, "annotationType must not be null");
-		return AnnotationSupport.findAnnotation(getAnnotatedElement(), annotationType);
-	}
+    public final boolean isAnnotated(Class<? extends Annotation> annotationType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public final <A extends Annotation> List<A> findRepeatableAnnotations(Class<A> annotationType) {
-		Preconditions.notNull(annotationType, "annotationType must not be null");
-		return AnnotationSupport.findRepeatableAnnotations(getAnnotatedElement(), annotationType);
-	}
+    public final <A extends Annotation> Optional<A> findAnnotation(Class<A> annotationType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public final <A extends Annotation> List<A> findRepeatableAnnotations(Class<A> annotationType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

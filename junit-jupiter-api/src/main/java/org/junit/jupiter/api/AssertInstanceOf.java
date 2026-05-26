@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.annotation.Contract;
 
@@ -26,39 +23,36 @@ import org.junit.platform.commons.annotation.Contract;
  */
 class AssertInstanceOf {
 
-	private AssertInstanceOf() {
-		/* no-op */
-	}
+    private AssertInstanceOf() {
+        /* no-op */
+    }
 
-	@Contract("_, null -> fail")
-	static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue) {
-		return assertInstanceOf(expectedType, actualValue, (Object) null);
-	}
+    @Contract("_, null -> fail")
+    static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("_, null, _ -> fail")
-	static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue, @Nullable String message) {
-		return assertInstanceOf(expectedType, actualValue, (Object) message);
-	}
+    @Contract("_, null, _ -> fail")
+    static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("_, null, _ -> fail")
-	static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue,
-			Supplier<@Nullable String> messageSupplier) {
-		return assertInstanceOf(expectedType, actualValue, (Object) messageSupplier);
-	}
+    @Contract("_, null, _ -> fail")
+    static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue,
-			@Nullable Object messageOrSupplier) {
-		if (!expectedType.isInstance(actualValue)) {
-			throw assertionFailure() //
-					.message(messageOrSupplier) //
-					.reason(actualValue == null ? "Unexpected null value" : "Unexpected type") //
-					.expected(expectedType) //
-					.actual(actualValue == null ? null : actualValue.getClass()) //
-					.cause(actualValue instanceof Throwable t ? t : null) //
-					.trimStacktrace(Assertions.class) //
-					.build();
-		}
-		return expectedType.cast(actualValue);
-	}
-
+    private static <T> T assertInstanceOf(Class<T> expectedType, @Nullable Object actualValue, @Nullable Object messageOrSupplier) {
+        if (!expectedType.isInstance(actualValue)) {
+            throw //
+            assertionFailure().message(//
+            messageOrSupplier).reason(//
+            actualValue == null ? "Unexpected null value" : "Unexpected type").expected(//
+            expectedType).actual(//
+            actualValue == null ? null : actualValue.getClass()).cause(//
+            actualValue instanceof Throwable t ? t : null).trimStacktrace(//
+            Assertions.class).build();
+        }
+        return expectedType.cast(actualValue);
+    }
 }

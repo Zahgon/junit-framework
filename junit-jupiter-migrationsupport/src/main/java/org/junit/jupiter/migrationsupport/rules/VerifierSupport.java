@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -43,14 +41,13 @@ import org.junit.rules.Verifier;
 @Deprecated(since = "6.0", forRemoval = true)
 public class VerifierSupport implements AfterEachCallback {
 
-	private final TestRuleSupport support = new TestRuleSupport(VerifierAdapter::new, Verifier.class);
+    private final TestRuleSupport support = new TestRuleSupport(VerifierAdapter::new, Verifier.class);
 
-	public VerifierSupport() {
-	}
+    public VerifierSupport() {
+    }
 
-	@Override
-	public void afterEach(ExtensionContext context) throws Exception {
-		this.support.afterEach(context);
-	}
-
+    @Override
+    public void afterEach(ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

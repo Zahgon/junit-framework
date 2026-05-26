@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.conditions;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
-
 import java.lang.reflect.AnnotatedElement;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.Ignore;
@@ -38,28 +35,25 @@ import org.junit.platform.commons.util.StringUtils;
 @Deprecated(since = "6.0", forRemoval = true)
 public class IgnoreCondition implements ExecutionCondition {
 
-	private static final ConditionEvaluationResult ENABLED = //
-		ConditionEvaluationResult.enabled("@org.junit.Ignore is not present");
+    private static final //
+    ConditionEvaluationResult //
+    ENABLED = ConditionEvaluationResult.enabled("@org.junit.Ignore is not present");
 
-	public IgnoreCondition() {
-	}
+    public IgnoreCondition() {
+    }
 
-	/**
-	 * Containers/tests are disabled if {@link Ignore @Ignore} is present on
-	 * the test class or method.
-	 */
-	@Override
-	public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
-		AnnotatedElement element = context.getElement().orElse(null);
-		return findAnnotation(element, Ignore.class) //
-				.map(annotation -> toResult(element, annotation)) //
-				.orElse(ENABLED);
-	}
+    /**
+     * Containers/tests are disabled if {@link Ignore @Ignore} is present on
+     * the test class or method.
+     */
+    @Override
+    public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private ConditionEvaluationResult toResult(@Nullable AnnotatedElement element, Ignore annotation) {
-		String value = annotation.value();
-		String reason = StringUtils.isNotBlank(value) ? value : element + " is disabled via @org.junit.Ignore";
-		return ConditionEvaluationResult.disabled(reason);
-	}
-
+    private ConditionEvaluationResult toResult(@Nullable AnnotatedElement element, Ignore annotation) {
+        String value = annotation.value();
+        String reason = StringUtils.isNotBlank(value) ? value : element + " is disabled via @org.junit.Ignore";
+        return ConditionEvaluationResult.disabled(reason);
+    }
 }

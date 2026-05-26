@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import org.junit.jupiter.api.extension.ExecutionCondition;
@@ -20,13 +19,12 @@ import org.junit.jupiter.api.extension.ExecutionCondition;
  */
 class DisabledOnJreCondition extends AbstractJreCondition<DisabledOnJre> {
 
-	DisabledOnJreCondition() {
-		super(DisabledOnJre.class, DisabledOnJre::disabledReason);
-	}
+    DisabledOnJreCondition() {
+        super(DisabledOnJre.class, DisabledOnJre::disabledReason);
+    }
 
-	@Override
-	boolean isEnabled(DisabledOnJre annotation) {
-		return validatedVersions(annotation.value(), annotation.versions()).noneMatch(JRE::isCurrentVersion);
-	}
-
+    @Override
+    boolean isEnabled(DisabledOnJre annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

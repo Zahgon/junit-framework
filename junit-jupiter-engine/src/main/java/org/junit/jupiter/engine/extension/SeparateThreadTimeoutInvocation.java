@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import static org.junit.jupiter.api.timeout.PreemptiveTimeoutUtils.executeWithPreemptiveTimeout;
-
 import java.util.concurrent.TimeoutException;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
 
@@ -22,29 +19,24 @@ import org.junit.jupiter.api.extension.InvocationInterceptor.Invocation;
  */
 class SeparateThreadTimeoutInvocation<T extends @Nullable Object> implements Invocation<T> {
 
-	private final TimeoutInvocationParameters<T> parameters;
+    private final TimeoutInvocationParameters<T> parameters;
 
-	SeparateThreadTimeoutInvocation(TimeoutInvocationParameters<T> parameters) {
-		this.parameters = parameters;
-	}
+    SeparateThreadTimeoutInvocation(TimeoutInvocationParameters<T> parameters) {
+        this.parameters = parameters;
+    }
 
-	@Override
-	@SuppressWarnings("NullAway")
-	public T proceed() throws Throwable {
-		var timeout = parameters.timeout();
-		var delegate = parameters.invocation();
-		var descriptionSupplier = parameters.descriptionSupplier();
-		return executeWithPreemptiveTimeout(timeout.toDuration(), delegate::proceed, descriptionSupplier,
-			(__, ___, cause, testThread) -> newTimeoutException(cause, testThread));
-	}
+    @Override
+    @SuppressWarnings("NullAway")
+    public T proceed() throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private TimeoutException newTimeoutException(@Nullable Throwable cause, @Nullable Thread testThread) {
-		TimeoutException exception = TimeoutExceptionFactory.create(parameters.descriptionSupplier().get(),
-			parameters.timeout(), parameters.threadDumpEnabled(), null);
-		if (testThread != null) {
-			parameters.preInterruptCallback().executePreInterruptCallback(testThread, exception::addSuppressed);
-		}
-		exception.initCause(cause);
-		return exception;
-	}
+    private TimeoutException newTimeoutException(@Nullable Throwable cause, @Nullable Thread testThread) {
+        TimeoutException exception = TimeoutExceptionFactory.create(parameters.descriptionSupplier().get(), parameters.timeout(), parameters.threadDumpEnabled(), null);
+        if (testThread != null) {
+            parameters.preInterruptCallback().executePreInterruptCallback(testThread, exception::addSuppressed);
+        }
+        exception.initCause(cause);
+        return exception;
+    }
 }

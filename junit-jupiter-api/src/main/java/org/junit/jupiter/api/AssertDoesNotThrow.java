@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.function.Executable;
@@ -31,68 +28,58 @@ import org.opentest4j.AssertionFailedError;
  */
 class AssertDoesNotThrow {
 
-	private AssertDoesNotThrow() {
-		/* no-op */
-	}
+    private AssertDoesNotThrow() {
+        /* no-op */
+    }
 
-	static void assertDoesNotThrow(Executable executable) {
-		assertDoesNotThrow(executable, (Object) null);
-	}
+    static void assertDoesNotThrow(Executable executable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertDoesNotThrow(Executable executable, @Nullable String message) {
-		assertDoesNotThrow(executable, (Object) message);
-	}
+    static void assertDoesNotThrow(Executable executable, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertDoesNotThrow(Executable executable, Supplier<@Nullable String> messageSupplier) {
-		assertDoesNotThrow(executable, (Object) messageSupplier);
-	}
+    static void assertDoesNotThrow(Executable executable, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void assertDoesNotThrow(Executable executable, @Nullable Object messageOrSupplier) {
-		try {
-			executable.execute();
-		}
-		catch (Throwable t) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(t);
-			throw createAssertionFailedError(messageOrSupplier, t);
-		}
-	}
+    private static void assertDoesNotThrow(Executable executable, @Nullable Object messageOrSupplier) {
+        try {
+            executable.execute();
+        } catch (Throwable t) {
+            UnrecoverableExceptions.rethrowIfUnrecoverable(t);
+            throw createAssertionFailedError(messageOrSupplier, t);
+        }
+    }
 
-	static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier) {
-		return assertDoesNotThrow(supplier, (Object) null);
-	}
+    static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier, @Nullable String message) {
-		return assertDoesNotThrow(supplier, (Object) message);
-	}
+    static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier,
-			Supplier<@Nullable String> messageSupplier) {
-		return assertDoesNotThrow(supplier, (Object) messageSupplier);
-	}
+    static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier,
-			@Nullable Object messageOrSupplier) {
-		try {
-			return supplier.get();
-		}
-		catch (Throwable t) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(t);
-			throw createAssertionFailedError(messageOrSupplier, t);
-		}
-	}
+    private static <T extends @Nullable Object> T assertDoesNotThrow(ThrowingSupplier<T> supplier, @Nullable Object messageOrSupplier) {
+        try {
+            return supplier.get();
+        } catch (Throwable t) {
+            UnrecoverableExceptions.rethrowIfUnrecoverable(t);
+            throw createAssertionFailedError(messageOrSupplier, t);
+        }
+    }
 
-	@API(status = INTERNAL, since = "6.0")
-	public static AssertionFailedError createAssertionFailedError(@Nullable Object messageOrSupplier, Throwable t) {
-		return assertionFailure() //
-				.message(messageOrSupplier) //
-				.reason("Unexpected exception thrown: " + t.getClass().getName() + buildSuffix(t.getMessage())) //
-				.cause(t) //
-				.trimStacktrace(Assertions.class) //
-				.build();
-	}
+    @API(status = INTERNAL, since = "6.0")
+    public static AssertionFailedError createAssertionFailedError(@Nullable Object messageOrSupplier, Throwable t) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static String buildSuffix(@Nullable String message) {
-		return StringUtils.isNotBlank(message) ? ": " + message : "";
-	}
-
+    private static String buildSuffix(@Nullable String message) {
+        return StringUtils.isNotBlank(message) ? ": " + message : "";
+    }
 }

@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.open.xml;
 
 import java.io.BufferedReader;
@@ -23,7 +22,6 @@ import java.nio.file.Path;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
-
 import org.junit.platform.commons.util.ExceptionUtils;
 import org.junit.platform.commons.util.StringUtils;
 
@@ -32,178 +30,144 @@ import org.junit.platform.commons.util.StringUtils;
  */
 interface GitInfoCollector {
 
-	static Optional<GitInfoCollector> get(Path workingDir) {
-		ProcessExecutor executor = new ProcessExecutor(workingDir);
-		boolean gitInstalled = executor.exec("git", "--version").isPresent();
-		return gitInstalled ? Optional.of(new CliGitInfoCollector(executor)) : Optional.empty();
-	}
+    static Optional<GitInfoCollector> get(Path workingDir) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<String> getOriginUrl();
+    Optional<String> getOriginUrl();
 
-	Optional<String> getBranch();
+    Optional<String> getBranch();
 
-	Optional<String> getCommitHash();
+    Optional<String> getCommitHash();
 
-	Optional<String> getStatus();
+    Optional<String> getStatus();
 
-	class CliGitInfoCollector implements GitInfoCollector {
+    class CliGitInfoCollector implements GitInfoCollector {
 
-		private static final String ALLOWED_USERNAME = "git";
-		private static final String USER_INFO_REPLACEMENT = "***";
-		private static final String USER_INFO_SEPARATOR = "@";
+        private static final String ALLOWED_USERNAME = "git";
 
-		private final ProcessExecutor executor;
+        private static final String USER_INFO_REPLACEMENT = "***";
 
-		CliGitInfoCollector(ProcessExecutor executor) {
-			this.executor = executor;
-		}
+        private static final String USER_INFO_SEPARATOR = "@";
 
-		@Override
-		public Optional<String> getOriginUrl() {
-			return executor.exec("git", "config", "--get", "remote.origin.url") //
-					.filter(StringUtils::isNotBlank) //
-					.flatMap(this::toGitUrl) //
-					.flatMap(this::obfuscateUserInfo);
-		}
+        private final ProcessExecutor executor;
 
-		@Override
-		public Optional<String> getBranch() {
-			return executor.exec("git", "rev-parse", "--abbrev-ref", "HEAD") //
-					.filter(StringUtils::isNotBlank);
-		}
+        CliGitInfoCollector(ProcessExecutor executor) {
+            this.executor = executor;
+        }
 
-		@Override
-		public Optional<String> getCommitHash() {
-			return executor.exec("git", "rev-parse", "--verify", "HEAD") //
-					.filter(StringUtils::isNotBlank);
-		}
+        @Override
+        public Optional<String> getOriginUrl() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Optional<String> getStatus() {
-			return executor.exec("git", "status", "--porcelain");
-		}
+        @Override
+        public Optional<String> getBranch() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private Optional<String> obfuscateUserInfo(GitUrl gitUrl) {
-			try {
-				if (gitUrl.uri.getUserInfo() != null) {
-					URI newUri = new URI(gitUrl.uri.getScheme(), USER_INFO_REPLACEMENT, gitUrl.uri.getHost(),
-						gitUrl.uri.getPort(), gitUrl.uri.getPath(), gitUrl.uri.getQuery(), gitUrl.uri.getFragment());
-					return Optional.of(newUri.toString().substring(gitUrl.addedPrefix.length()));
-				}
-				if (gitUrl.uri.getAuthority() != null && gitUrl.uri.getAuthority().contains(USER_INFO_SEPARATOR)) {
-					String oldAuthority = gitUrl.uri.getAuthority();
-					String[] parts = oldAuthority.split(USER_INFO_SEPARATOR, 2);
-					if (!ALLOWED_USERNAME.equals(parts[0])) {
-						String newAuthority = USER_INFO_REPLACEMENT + USER_INFO_SEPARATOR + parts[1];
-						URI newUri = new URI(gitUrl.uri.getScheme(), newAuthority, gitUrl.uri.getPath(),
-							gitUrl.uri.getQuery(), gitUrl.uri.getFragment());
-						return Optional.of(newUri.toString().substring(gitUrl.addedPrefix.length()));
-					}
-				}
-				return Optional.of(gitUrl.rawValue);
-			}
-			catch (URISyntaxException e) {
-				return Optional.empty();
-			}
-		}
+        @Override
+        public Optional<String> getCommitHash() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private Optional<GitUrl> toGitUrl(String remoteUrl) {
-			try {
-				return Optional.of(new GitUrl(remoteUrl, new URI(remoteUrl), ""));
-			}
-			catch (URISyntaxException ex) {
-				try {
-					return Optional.of(new GitUrl(remoteUrl, new URI("ssh://" + remoteUrl), "ssh://"));
-				}
-				catch (URISyntaxException ignore) {
-					return Optional.empty();
-				}
-			}
-		}
-	}
+        @Override
+        public Optional<String> getStatus() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	class ProcessExecutor {
+        private Optional<String> obfuscateUserInfo(GitUrl gitUrl) {
+            try {
+                if (gitUrl.uri.getUserInfo() != null) {
+                    URI newUri = new URI(gitUrl.uri.getScheme(), USER_INFO_REPLACEMENT, gitUrl.uri.getHost(), gitUrl.uri.getPort(), gitUrl.uri.getPath(), gitUrl.uri.getQuery(), gitUrl.uri.getFragment());
+                    return Optional.of(newUri.toString().substring(gitUrl.addedPrefix.length()));
+                }
+                if (gitUrl.uri.getAuthority() != null && gitUrl.uri.getAuthority().contains(USER_INFO_SEPARATOR)) {
+                    String oldAuthority = gitUrl.uri.getAuthority();
+                    String[] parts = oldAuthority.split(USER_INFO_SEPARATOR, 2);
+                    if (!ALLOWED_USERNAME.equals(parts[0])) {
+                        String newAuthority = USER_INFO_REPLACEMENT + USER_INFO_SEPARATOR + parts[1];
+                        URI newUri = new URI(gitUrl.uri.getScheme(), newAuthority, gitUrl.uri.getPath(), gitUrl.uri.getQuery(), gitUrl.uri.getFragment());
+                        return Optional.of(newUri.toString().substring(gitUrl.addedPrefix.length()));
+                    }
+                }
+                return Optional.of(gitUrl.rawValue);
+            } catch (URISyntaxException e) {
+                return Optional.empty();
+            }
+        }
 
-		private final Path workingDir;
+        private Optional<GitUrl> toGitUrl(String remoteUrl) {
+            try {
+                return Optional.of(new GitUrl(remoteUrl, new URI(remoteUrl), ""));
+            } catch (URISyntaxException ex) {
+                try {
+                    return Optional.of(new GitUrl(remoteUrl, new URI("ssh://" + remoteUrl), "ssh://"));
+                } catch (URISyntaxException ignore) {
+                    return Optional.empty();
+                }
+            }
+        }
+    }
 
-		ProcessExecutor(Path workingDir) {
-			this.workingDir = workingDir;
-		}
+    class ProcessExecutor {
 
-		Optional<String> exec(String... args) {
+        private final Path workingDir;
 
-			Process process = startProcess(args);
+        ProcessExecutor(Path workingDir) {
+            this.workingDir = workingDir;
+        }
 
-			try (Reader out = newBufferedReader(process.getInputStream());
-					Reader err = newBufferedReader(process.getErrorStream())) {
+        Optional<String> exec(String... args) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-				StringBuilder output = new StringBuilder();
-				readAllChars(out, (chars, numChars) -> output.append(chars, 0, numChars));
+        private static BufferedReader newBufferedReader(InputStream stream) {
+            return new BufferedReader(new InputStreamReader(stream, Charset.defaultCharset()));
+        }
 
-				readAllChars(err, (__, ___) -> {
-					// ignore
-				});
+        private Process startProcess(String[] command) {
+            Process process;
+            try {
+                process = new ProcessBuilder().directory(workingDir.toFile()).command(command).start();
+            } catch (IOException e) {
+                throw new UncheckedIOException("Failed to start process", e);
+            }
+            return process;
+        }
 
-				boolean terminated = process.waitFor(10, TimeUnit.SECONDS);
-				return terminated && process.exitValue() == 0 ? Optional.of(trimAtEnd(output)) : Optional.empty();
-			}
-			catch (InterruptedException e) {
-				throw ExceptionUtils.throwAsUncheckedException(e);
-			}
-			catch (IOException ignore) {
-				return Optional.empty();
-			}
-			finally {
-				process.destroyForcibly();
-			}
-		}
+        private static void readAllChars(Reader reader, BiConsumer<char[], Integer> consumer) throws IOException {
+            char[] buffer = new char[1024];
+            int numChars;
+            while ((numChars = reader.read(buffer)) != -1) {
+                consumer.accept(buffer, numChars);
+            }
+        }
 
-		private static BufferedReader newBufferedReader(InputStream stream) {
-			return new BufferedReader(new InputStreamReader(stream, Charset.defaultCharset()));
-		}
+        private static String trimAtEnd(StringBuilder value) {
+            int endIndex = value.length();
+            for (int i = value.length() - 1; i >= 0; i--) {
+                if (Character.isWhitespace(value.charAt(i))) {
+                    endIndex--;
+                    break;
+                }
+            }
+            return value.substring(0, endIndex);
+        }
+    }
 
-		private Process startProcess(String[] command) {
-			Process process;
-			try {
-				process = new ProcessBuilder().directory(workingDir.toFile()).command(command).start();
-			}
-			catch (IOException e) {
-				throw new UncheckedIOException("Failed to start process", e);
-			}
-			return process;
-		}
+    class GitUrl {
 
-		private static void readAllChars(Reader reader, BiConsumer<char[], Integer> consumer) throws IOException {
-			char[] buffer = new char[1024];
-			int numChars;
-			while ((numChars = reader.read(buffer)) != -1) {
-				consumer.accept(buffer, numChars);
-			}
-		}
+        private final String rawValue;
 
-		private static String trimAtEnd(StringBuilder value) {
-			int endIndex = value.length();
-			for (int i = value.length() - 1; i >= 0; i--) {
-				if (Character.isWhitespace(value.charAt(i))) {
-					endIndex--;
-					break;
-				}
-			}
-			return value.substring(0, endIndex);
-		}
-	}
+        private final URI uri;
 
-	class GitUrl {
+        private final String addedPrefix;
 
-		private final String rawValue;
-		private final URI uri;
-		private final String addedPrefix;
-
-		GitUrl(String rawValue, URI uri, String addedPrefix) {
-			this.rawValue = rawValue;
-			this.uri = uri;
-			this.addedPrefix = addedPrefix;
-		}
-	}
-
+        GitUrl(String rawValue, URI uri, String addedPrefix) {
+            this.rawValue = rawValue;
+            this.uri = uri;
+            this.addedPrefix = addedPrefix;
+        }
+    }
 }

@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static java.util.Collections.emptySet;
@@ -19,7 +18,6 @@ import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.engine.descriptor.DisplayNameUtils.determineDisplayName;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
 import static org.junit.platform.commons.support.AnnotationSupport.findRepeatableAnnotations;
-
 import java.lang.reflect.AnnotatedElement;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -33,7 +31,6 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Tag;
@@ -61,223 +58,168 @@ import org.junit.platform.engine.support.hierarchical.Node;
  * @since 5.0
  */
 @API(status = INTERNAL, since = "5.0")
-public abstract class JupiterTestDescriptor extends AbstractTestDescriptor
-		implements Node<JupiterEngineExecutionContext> {
+public abstract class JupiterTestDescriptor extends AbstractTestDescriptor implements Node<JupiterEngineExecutionContext> {
 
-	private static final ConditionEvaluator conditionEvaluator = new ConditionEvaluator();
+    private static final ConditionEvaluator conditionEvaluator = new ConditionEvaluator();
 
-	final JupiterConfiguration configuration;
+    final JupiterConfiguration configuration;
 
-	JupiterTestDescriptor(UniqueId uniqueId, AnnotatedElement element, Supplier<String> displayNameSupplier,
-			@Nullable TestSource source, JupiterConfiguration configuration) {
-		this(uniqueId, determineDisplayName(element, displayNameSupplier), source, configuration);
-	}
+    JupiterTestDescriptor(UniqueId uniqueId, AnnotatedElement element, Supplier<String> displayNameSupplier, @Nullable TestSource source, JupiterConfiguration configuration) {
+        this(uniqueId, determineDisplayName(element, displayNameSupplier), source, configuration);
+    }
 
-	JupiterTestDescriptor(UniqueId uniqueId, String displayName, @Nullable TestSource source,
-			JupiterConfiguration configuration) {
-		super(uniqueId, displayName, source);
-		this.configuration = configuration;
-	}
+    JupiterTestDescriptor(UniqueId uniqueId, String displayName, @Nullable TestSource source, JupiterConfiguration configuration) {
+        super(uniqueId, displayName, source);
+        this.configuration = configuration;
+    }
 
-	// --- TestDescriptor ------------------------------------------------------
+    // --- TestDescriptor ------------------------------------------------------
+    @Override
+    public final String getLegacyReportingName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final String getLegacyReportingName() {
-		return getLegacyReportingBaseName()
-				+ getLegacyReportingIndexes().mapToObj(i -> "[" + i + "]").collect(joining());
-	}
+    protected String getLegacyReportingBaseName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected String getLegacyReportingBaseName() {
-		return getDisplayName();
-	}
+    private IntStream getLegacyReportingIndexes() {
+        var ownIndex = getLegacyReportingIndex();
+        return //
+        getParent().map(it -> //
+        it instanceof JupiterTestDescriptor parent ? //
+        parent.getLegacyReportingIndexes() : //
+        null).map(//
+        parentIndexes -> IntStream.concat(parentIndexes, ownIndex.stream())).orElseGet(ownIndex::stream);
+    }
 
-	private IntStream getLegacyReportingIndexes() {
-		var ownIndex = getLegacyReportingIndex();
-		return getParent() //
-				.map(it -> it instanceof JupiterTestDescriptor parent //
-						? parent.getLegacyReportingIndexes() //
-						: null) //
-				.map(parentIndexes -> IntStream.concat(parentIndexes, ownIndex.stream())) //
-				.orElseGet(ownIndex::stream);
-	}
+    protected OptionalInt getLegacyReportingIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	protected OptionalInt getLegacyReportingIndex() {
-		return OptionalInt.empty();
-	}
+    static Set<TestTag> getTags(AnnotatedElement element, Supplier<String> elementDescription, Supplier<TestSource> sourceProvider, Consumer<DiscoveryIssue> issueCollector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Set<TestTag> getTags(AnnotatedElement element, Supplier<String> elementDescription,
-			Supplier<TestSource> sourceProvider, Consumer<DiscoveryIssue> issueCollector) {
-		AtomicReference<@Nullable TestSource> source = new AtomicReference<>();
-		return findRepeatableAnnotations(element, Tag.class).stream() //
-				.map(Tag::value) //
-				.filter(tag -> {
-					boolean isValid = TestTag.isValid(tag);
-					if (!isValid) {
-						String message = "Invalid tag syntax in @Tag(\"%s\") declaration on %s. Tag will be ignored.".formatted(
-							tag, elementDescription.get());
-						if (source.get() == null) {
-							source.set(sourceProvider.get());
-						}
-						issueCollector.accept(
-							DiscoveryIssue.builder(Severity.WARNING, message).source(source.get()).build());
-					}
-					return isValid;
-				}) //
-				.map(TestTag::create) //
-				.collect(collectingAndThen(toCollection(LinkedHashSet::new), Collections::unmodifiableSet));
-	}
+    /**
+     * Invoke exception handlers for the supplied {@code Throwable} one-by-one
+     * until none are left or the throwable to handle has been swallowed.
+     */
+    <E extends Extension> void invokeExecutionExceptionHandlers(Class<E> handlerType, ExtensionRegistry registry, Throwable throwable, ExceptionHandlerInvoker<E> handlerInvoker) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Invoke exception handlers for the supplied {@code Throwable} one-by-one
-	 * until none are left or the throwable to handle has been swallowed.
-	 */
-	<E extends Extension> void invokeExecutionExceptionHandlers(Class<E> handlerType, ExtensionRegistry registry,
-			Throwable throwable, ExceptionHandlerInvoker<E> handlerInvoker) {
+    private <E extends Extension> void invokeExecutionExceptionHandlers(List<E> exceptionHandlers, Throwable throwable, ExceptionHandlerInvoker<E> handlerInvoker) {
+        // No handlers left?
+        if (exceptionHandlers.isEmpty()) {
+            throw ExceptionUtils.throwAsUncheckedException(throwable);
+        }
+        try {
+            // Invoke next available handler
+            handlerInvoker.invoke(exceptionHandlers.remove(0), throwable);
+        } catch (Throwable handledThrowable) {
+            UnrecoverableExceptions.rethrowIfUnrecoverable(handledThrowable);
+            invokeExecutionExceptionHandlers(exceptionHandlers, handledThrowable, handlerInvoker);
+        }
+    }
 
-		List<E> extensions = registry.getExtensions(handlerType);
-		Collections.reverse(extensions);
-		invokeExecutionExceptionHandlers(extensions, throwable, handlerInvoker);
-	}
+    // --- Node ----------------------------------------------------------------
+    @Override
+    public final ExecutionMode getExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private <E extends Extension> void invokeExecutionExceptionHandlers(List<E> exceptionHandlers, Throwable throwable,
-			ExceptionHandlerInvoker<E> handlerInvoker) {
+    private Optional<ExecutionMode> determineExecutionModeFromAncestors() {
+        return //
+        ancestors().takeWhile(//
+        JupiterTestDescriptor.class::isInstance).flatMap(//
+        ancestor -> determineExecutionModeFromAncestor((JupiterTestDescriptor) ancestor).stream()).findFirst();
+    }
 
-		// No handlers left?
-		if (exceptionHandlers.isEmpty()) {
-			throw ExceptionUtils.throwAsUncheckedException(throwable);
-		}
+    private static Optional<ExecutionMode> determineExecutionModeFromAncestor(JupiterTestDescriptor ancestor) {
+        return //
+        ancestor.getExplicitChildExecutionMode().or(//
+        ancestor::getExplicitExecutionMode).or(ancestor::getDefaultChildExecutionMode);
+    }
 
-		try {
-			// Invoke next available handler
-			handlerInvoker.invoke(exceptionHandlers.remove(0), throwable);
-		}
-		catch (Throwable handledThrowable) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(handledThrowable);
-			invokeExecutionExceptionHandlers(exceptionHandlers, handledThrowable, handlerInvoker);
-		}
-	}
+    Stream<TestDescriptor> ancestors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	// --- Node ----------------------------------------------------------------
+    Optional<ExecutionMode> getExplicitChildExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public final ExecutionMode getExecutionMode() {
-		return getExplicitExecutionMode() //
-				.or(this::determineExecutionModeFromAncestors) //
-				.orElseGet(this::getDefaultExecutionMode);
-	}
+    Optional<ExecutionMode> getExplicitExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<ExecutionMode> determineExecutionModeFromAncestors() {
-		return ancestors() //
-				.takeWhile(JupiterTestDescriptor.class::isInstance) //
-				.flatMap(ancestor -> determineExecutionModeFromAncestor((JupiterTestDescriptor) ancestor).stream()) //
-				.findFirst();
-	}
+    Optional<ExecutionMode> getDefaultChildExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Optional<ExecutionMode> determineExecutionModeFromAncestor(JupiterTestDescriptor ancestor) {
-		return ancestor.getExplicitChildExecutionMode() //
-				.or(ancestor::getExplicitExecutionMode) //
-				.or(ancestor::getDefaultChildExecutionMode);
-	}
+    ExecutionMode getDefaultExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Stream<TestDescriptor> ancestors() {
-		return Stream.iterate(getParent(), Optional::isPresent, it -> it.flatMap(TestDescriptor::getParent)) //
-				.map(Optional::orElseThrow);
-	}
+    Optional<ExecutionMode> getExecutionModeFromAnnotation(AnnotatedElement element) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<ExecutionMode> getExplicitChildExecutionMode() {
-		return Optional.empty();
-	}
+    public static ExecutionMode toExecutionMode(org.junit.jupiter.api.parallel.ExecutionMode mode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<ExecutionMode> getExplicitExecutionMode() {
-		return Optional.empty();
-	}
+    @Override
+    public Set<ExclusiveResource> getExclusiveResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<ExecutionMode> getDefaultChildExecutionMode() {
-		return getExplicitChildExecutionMode();
-	}
+    @Override
+    public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	ExecutionMode getDefaultExecutionMode() {
-		return toExecutionMode(configuration.getDefaultExecutionMode());
-	}
+    private SkipResult toSkipResult(ConditionEvaluationResult evaluationResult) {
+        if (evaluationResult.isDisabled()) {
+            return SkipResult.skip(evaluationResult.getReason().orElse("<unknown>"));
+        }
+        return SkipResult.doNotSkip();
+    }
 
-	Optional<ExecutionMode> getExecutionModeFromAnnotation(AnnotatedElement element) {
-		// @formatter:off
-		return findAnnotation(element, Execution.class)
-				.map(Execution::value)
-				.map(JupiterTestDescriptor::toExecutionMode);
-		// @formatter:on
-	}
+    /**
+     * Must be overridden and return a new context with a new {@link ExtensionContext}
+     * so cleanUp() does not accidentally close the parent context.
+     */
+    @Override
+    public abstract JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) throws Exception;
 
-	public static ExecutionMode toExecutionMode(org.junit.jupiter.api.parallel.ExecutionMode mode) {
-		return switch (mode) {
-			case CONCURRENT -> ExecutionMode.CONCURRENT;
-			case SAME_THREAD -> ExecutionMode.SAME_THREAD;
-		};
-	}
+    @Override
+    public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Set<ExclusiveResource> getExclusiveResources() {
-		if (this instanceof ResourceLockAware resourceLockAware) {
-			return resourceLockAware.determineExclusiveResources().collect(toSet());
-		}
-		return emptySet();
-	}
+    /**
+     * {@return a deep copy (with copies of children) of this descriptor with the supplied unique ID}
+     */
+    protected JupiterTestDescriptor copyIncludingDescendants(UnaryOperator<UniqueId> uniqueIdTransformer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public SkipResult shouldBeSkipped(JupiterEngineExecutionContext context) {
-		context.getThrowableCollector().assertEmpty();
-		ConditionEvaluationResult evaluationResult = conditionEvaluator.evaluate(context.getExtensionRegistry(),
-			context.getConfiguration(), context.getExtensionContext());
-		return toSkipResult(evaluationResult);
-	}
+    /**
+     * {@return shallow copy (without children) of this descriptor with the supplied unique ID}
+     */
+    protected abstract JupiterTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer);
 
-	private SkipResult toSkipResult(ConditionEvaluationResult evaluationResult) {
-		if (evaluationResult.isDisabled()) {
-			return SkipResult.skip(evaluationResult.getReason().orElse("<unknown>"));
-		}
-		return SkipResult.doNotSkip();
-	}
+    /**
+     * @since 5.5
+     */
+    @FunctionalInterface
+    interface ExceptionHandlerInvoker<E extends Extension> {
 
-	/**
-	 * Must be overridden and return a new context with a new {@link ExtensionContext}
-	 * so cleanUp() does not accidentally close the parent context.
-	 */
-	@Override
-	public abstract JupiterEngineExecutionContext prepare(JupiterEngineExecutionContext context) throws Exception;
-
-	@Override
-	public void cleanUp(JupiterEngineExecutionContext context) throws Exception {
-		context.close();
-	}
-
-	/**
-	 * {@return a deep copy (with copies of children) of this descriptor with the supplied unique ID}
-	 */
-	protected JupiterTestDescriptor copyIncludingDescendants(UnaryOperator<UniqueId> uniqueIdTransformer) {
-		JupiterTestDescriptor result = withUniqueId(uniqueIdTransformer);
-		getChildren().forEach(oldChild -> {
-			TestDescriptor newChild = ((JupiterTestDescriptor) oldChild).copyIncludingDescendants(uniqueIdTransformer);
-			result.addChild(newChild);
-		});
-		return result;
-	}
-
-	/**
-	 * {@return shallow copy (without children) of this descriptor with the supplied unique ID}
-	 */
-	protected abstract JupiterTestDescriptor withUniqueId(UnaryOperator<UniqueId> uniqueIdTransformer);
-
-	/**
-	 * @since 5.5
-	 */
-	@FunctionalInterface
-	interface ExceptionHandlerInvoker<E extends Extension> {
-
-		/**
-		 * Invoke the supplied {@code exceptionHandler} with the supplied {@code throwable}.
-		 */
-		void invoke(E exceptionHandler, Throwable throwable) throws Throwable;
-
-	}
-
+        /**
+         * Invoke the supplied {@code exceptionHandler} with the supplied {@code throwable}.
+         */
+        void invoke(E exceptionHandler, Throwable throwable) throws Throwable;
+    }
 }

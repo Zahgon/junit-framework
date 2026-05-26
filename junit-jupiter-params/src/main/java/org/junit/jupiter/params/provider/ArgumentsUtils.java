@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.provider;
 
 import static org.junit.jupiter.params.provider.Arguments.arguments;
-
 import org.junit.platform.commons.util.ReflectionUtils;
 
 /**
@@ -21,33 +19,14 @@ import org.junit.platform.commons.util.ReflectionUtils;
  */
 final class ArgumentsUtils {
 
-	private ArgumentsUtils() {
-		/* no-op */
-	}
+    private ArgumentsUtils() {
+        /* no-op */
+    }
 
-	/**
-	 * Convert the supplied object into an {@link Arguments} instance.
-	 */
-	static Arguments toArguments(Object item) {
-		// Nothing to do except cast.
-		if (item instanceof Arguments arguments) {
-			return arguments;
-		}
-
-		// Pass all multidimensional arrays "as is", in contrast to Object[].
-		// See https://github.com/junit-team/junit-framework/issues/1665
-		if (ReflectionUtils.isMultidimensionalArray(item)) {
-			return arguments(item);
-		}
-
-		// Special treatment for one-dimensional reference arrays.
-		// See https://github.com/junit-team/junit-framework/issues/1665
-		if (item instanceof Object[] objects) {
-			return arguments(objects);
-		}
-
-		// Pass everything else "as is".
-		return arguments(item);
-	}
-
+    /**
+     * Convert the supplied object into an {@link Arguments} instance.
+     */
+    static Arguments toArguments(Object item) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

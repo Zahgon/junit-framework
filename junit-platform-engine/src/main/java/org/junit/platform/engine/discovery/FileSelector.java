@@ -7,19 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.io.File;
 import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.StringUtils;
@@ -44,122 +41,102 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.0")
 public final class FileSelector implements DiscoverySelector {
 
-	private final String path;
+    private final String path;
 
-	private final @Nullable FilePosition position;
+    @Nullable
+    private final FilePosition position;
 
-	FileSelector(String path, @Nullable FilePosition position) {
-		this.path = path;
-		this.position = position;
-	}
+    FileSelector(String path, @Nullable FilePosition position) {
+        this.path = path;
+        this.position = position;
+    }
 
-	/**
-	 * Get the selected file as a {@link java.io.File}.
-	 *
-	 * @see #getPath()
-	 * @see #getRawPath()
-	 */
-	public File getFile() {
-		return new File(this.path);
-	}
+    /**
+     * Get the selected file as a {@link java.io.File}.
+     *
+     * @see #getPath()
+     * @see #getRawPath()
+     */
+    public File getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected file as a {@link java.nio.file.Path} using the
-	 * {@linkplain FileSystems#getDefault default} {@link FileSystem}.
-	 *
-	 * @see #getFile()
-	 * @see #getRawPath()
-	 */
-	public Path getPath() {
-		return Path.of(this.path);
-	}
+    /**
+     * Get the selected file as a {@link java.nio.file.Path} using the
+     * {@linkplain FileSystems#getDefault default} {@link FileSystem}.
+     *
+     * @see #getFile()
+     * @see #getRawPath()
+     */
+    public Path getPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected file as a <em>raw path</em>.
-	 *
-	 * @see #getFile()
-	 * @see #getPath()
-	 */
-	public String getRawPath() {
-		return this.path;
-	}
+    /**
+     * Get the selected file as a <em>raw path</em>.
+     *
+     * @see #getFile()
+     * @see #getPath()
+     */
+    public String getRawPath() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected position within the file as a {@link FilePosition}.
-	 */
-	public Optional<FilePosition> getPosition() {
-		return Optional.ofNullable(this.position);
-	}
+    /**
+     * Get the selected position within the file as a {@link FilePosition}.
+     */
+    public Optional<FilePosition> getPosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		FileSelector that = (FileSelector) o;
-		return Objects.equals(this.path, that.path) && Objects.equals(this.position, that.position);
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.path, this.position);
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("path", this.path).append("position", this.position).toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		if (this.position == null) {
-			return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, this.path));
-		}
-		else {
-			return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX,
-				"%s?%s".formatted(this.path, this.position.toQueryPart())));
-		}
-	}
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for {@link FileSelector
-	 * FileSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for {@link FileSelector
+     * FileSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		private static final String PREFIX = "file";
+        private static final String PREFIX = "file";
 
-		public IdentifierParser() {
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Optional<FileSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(StringUtils.splitIntoTwo('?', identifier.getValue()).map( //
-				DiscoverySelectors::selectFile, //
-				(path, query) -> {
-					FilePosition position = FilePosition.fromQuery(query).orElse(null);
-					return DiscoverySelectors.selectFile(path, position);
-				} //
-			));
-		}
-
-	}
-
+        @Override
+        public Optional<FileSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

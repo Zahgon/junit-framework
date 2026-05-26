@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.descriptor;
 
 import java.io.Serial;
 import java.net.URI;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.ToStringBuilder;
 
@@ -23,21 +21,20 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 record DefaultUriSource(URI uri) implements UriSource {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	DefaultUriSource {
-		Preconditions.notNull(uri, "URI must not be null");
-	}
+    DefaultUriSource {
+        Preconditions.notNull(uri, "URI must not be null");
+    }
 
-	@Override
-	public URI getUri() {
-		return uri;
-	}
+    @Override
+    public URI getUri() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("uri", this.uri).toString();
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

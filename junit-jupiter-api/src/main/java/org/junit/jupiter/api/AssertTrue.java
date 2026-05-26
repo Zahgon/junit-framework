@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.annotation.Contract;
 
@@ -25,36 +22,31 @@ import org.junit.platform.commons.annotation.Contract;
  */
 class AssertTrue {
 
-	private AssertTrue() {
-		/* no-op */
-	}
+    private AssertTrue() {
+        /* no-op */
+    }
 
-	@Contract("false -> fail")
-	static void assertTrue(boolean condition) {
-		assertTrue(condition, (String) null);
-	}
+    @Contract("false -> fail")
+    static void assertTrue(boolean condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("false, _ -> fail")
-	static void assertTrue(boolean condition, @Nullable String message) {
-		if (!condition) {
-			failNotTrue(message);
-		}
-	}
+    @Contract("false, _ -> fail")
+    static void assertTrue(boolean condition, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("false, _ -> fail")
-	static void assertTrue(boolean condition, Supplier<@Nullable String> messageSupplier) {
-		if (!condition) {
-			failNotTrue(messageSupplier);
-		}
-	}
+    @Contract("false, _ -> fail")
+    static void assertTrue(boolean condition, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failNotTrue(@Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.expected(true) //
-				.actual(false) //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
-
+    private static void failNotTrue(@Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).expected(//
+        true).actual(//
+        false).trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

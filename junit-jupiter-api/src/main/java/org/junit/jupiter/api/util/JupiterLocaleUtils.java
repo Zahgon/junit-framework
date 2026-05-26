@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.util;
 
 import java.util.Locale;
@@ -19,20 +18,19 @@ import java.util.Locale;
  */
 final class JupiterLocaleUtils {
 
-	private JupiterLocaleUtils() {
-		// private constructor to prevent instantiation of utility class
-	}
+    private JupiterLocaleUtils() {
+        // private constructor to prevent instantiation of utility class
+    }
 
-	public static Locale createLocale(String language, String country, String variant) {
-		return new Locale.Builder().setLanguage(language).setRegion(country).setVariant(variant).build();
-	}
+    public static Locale createLocale(String language, String country, String variant) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Locale createLocale(String language, String country) {
-		return new Locale.Builder().setLanguage(language).setRegion(country).build();
-	}
+    public static Locale createLocale(String language, String country) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public static Locale createLocale(String language) {
-		return new Locale.Builder().setLanguage(language).build();
-	}
-
+    public static Locale createLocale(String language) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

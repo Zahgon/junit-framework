@@ -7,44 +7,36 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.io.PrintWriter;
-
 import org.junit.platform.console.options.TestConsoleOutputOptions;
 import org.junit.platform.console.options.TestConsoleOutputOptionsMixin;
 import org.junit.platform.console.options.TestDiscoveryOptions;
 import org.junit.platform.console.options.TestDiscoveryOptionsMixin;
-
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 
-@Command(//
-		name = "discover", //
-		description = "Discover tests" //
-)
+@//
+Command(//
+name = "discover", //
+description = "Discover tests")
 class DiscoverTestsCommand extends BaseCommand<Void> {
 
-	private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
+    private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
 
-	@Mixin
-	TestDiscoveryOptionsMixin discoveryOptions;
+    @Mixin
+    TestDiscoveryOptionsMixin discoveryOptions;
 
-	@Mixin
-	TestConsoleOutputOptionsMixin testOutputOptions;
+    @Mixin
+    TestConsoleOutputOptionsMixin testOutputOptions;
 
-	DiscoverTestsCommand(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
-		this.consoleTestExecutorFactory = consoleTestExecutorFactory;
-	}
+    DiscoverTestsCommand(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
+        this.consoleTestExecutorFactory = consoleTestExecutorFactory;
+    }
 
-	@Override
-	protected Void execute(PrintWriter out) {
-		TestDiscoveryOptions discoveryOptions = this.discoveryOptions.toTestDiscoveryOptions();
-		TestConsoleOutputOptions testOutputOptions = this.testOutputOptions.toTestConsoleOutputOptions();
-		testOutputOptions.setAnsiColorOutputDisabled(this.ansiColorOption.isDisableAnsiColors());
-		this.consoleTestExecutorFactory.create(discoveryOptions, testOutputOptions).discover(out);
-		return null;
-	}
-
+    @Override
+    protected Void execute(PrintWriter out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

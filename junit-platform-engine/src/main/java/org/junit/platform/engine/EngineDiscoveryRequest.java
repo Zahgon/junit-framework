@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.List;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.JUnitException;
 
@@ -42,75 +39,73 @@ import org.junit.platform.commons.JUnitException;
 @API(status = STABLE, since = "1.0")
 public interface EngineDiscoveryRequest {
 
-	/**
-	 * Get the {@link DiscoverySelector DiscoverySelectors} for this request,
-	 * filtered by a particular type.
-	 *
-	 * @param selectorType the type of {@link DiscoverySelector} to filter by;
-	 * never {@code null}
-	 * @return all selectors of this request that are instances of
-	 * {@code selectorType}; never {@code null} but potentially empty
-	 */
-	<T extends DiscoverySelector> List<T> getSelectorsByType(Class<T> selectorType);
+    /**
+     * Get the {@link DiscoverySelector DiscoverySelectors} for this request,
+     * filtered by a particular type.
+     *
+     * @param selectorType the type of {@link DiscoverySelector} to filter by;
+     * never {@code null}
+     * @return all selectors of this request that are instances of
+     * {@code selectorType}; never {@code null} but potentially empty
+     */
+    <T extends DiscoverySelector> List<T> getSelectorsByType(Class<T> selectorType);
 
-	/**
-	 * Get the {@link DiscoveryFilter DiscoveryFilters} for this request,
-	 * filtered by a particular type.
-	 *
-	 * <p>The returned filters are to be combined using AND semantics, i.e. all
-	 * of them have to include a resource for it to end up in the test plan.
-	 *
-	 * @param filterType the type of {@link DiscoveryFilter} to filter by;
-	 * never {@code null}
-	 * @return all filters of this request that are instances of
-	 * {@code filterType}; never {@code null} but potentially empty
-	 */
-	<T extends DiscoveryFilter<?>> List<T> getFiltersByType(Class<T> filterType);
+    /**
+     * Get the {@link DiscoveryFilter DiscoveryFilters} for this request,
+     * filtered by a particular type.
+     *
+     * <p>The returned filters are to be combined using AND semantics, i.e. all
+     * of them have to include a resource for it to end up in the test plan.
+     *
+     * @param filterType the type of {@link DiscoveryFilter} to filter by;
+     * never {@code null}
+     * @return all filters of this request that are instances of
+     * {@code filterType}; never {@code null} but potentially empty
+     */
+    <T extends DiscoveryFilter<?>> List<T> getFiltersByType(Class<T> filterType);
 
-	/**
-	 * Get the {@link ConfigurationParameters} for this request.
-	 *
-	 * @return the configuration parameters; never {@code null}
-	 */
-	ConfigurationParameters getConfigurationParameters();
+    /**
+     * Get the {@link ConfigurationParameters} for this request.
+     *
+     * @return the configuration parameters; never {@code null}
+     */
+    ConfigurationParameters getConfigurationParameters();
 
-	/**
-	 * Get the {@link EngineDiscoveryListener} for this request.
-	 *
-	 * @return the discovery listener; never {@code null}
-	 * @since 1.6
-	 */
-	@API(status = STABLE, since = "1.10")
-	default EngineDiscoveryListener getDiscoveryListener() {
-		return EngineDiscoveryListener.NOOP;
-	}
+    /**
+     * Get the {@link EngineDiscoveryListener} for this request.
+     *
+     * @return the discovery listener; never {@code null}
+     * @since 1.6
+     */
+    @API(status = STABLE, since = "1.10")
+    default EngineDiscoveryListener getDiscoveryListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the
-	 * {@link org.junit.platform.engine.reporting.OutputDirectoryProvider} for
-	 * this request.
-	 *
-	 * @return the output directory provider; never {@code null}
-	 * @since 1.12
-	 * @deprecated Please use {@link #getOutputDirectoryCreator()} instead
-	 */
-	@SuppressWarnings("removal")
-	@Deprecated(since = "1.14", forRemoval = true)
-	@API(status = DEPRECATED, since = "1.14")
-	default org.junit.platform.engine.reporting.OutputDirectoryProvider getOutputDirectoryProvider() {
-		return org.junit.platform.engine.reporting.OutputDirectoryProvider.castOrAdapt(getOutputDirectoryCreator());
-	}
+    /**
+     * Get the
+     * {@link org.junit.platform.engine.reporting.OutputDirectoryProvider} for
+     * this request.
+     *
+     * @return the output directory provider; never {@code null}
+     * @since 1.12
+     * @deprecated Please use {@link #getOutputDirectoryCreator()} instead
+     */
+    @SuppressWarnings("removal")
+    @Deprecated(since = "1.14", forRemoval = true)
+    @API(status = DEPRECATED, since = "1.14")
+    default org.junit.platform.engine.reporting.OutputDirectoryProvider getOutputDirectoryProvider() {
+        return org.junit.platform.engine.reporting.OutputDirectoryProvider.castOrAdapt(getOutputDirectoryCreator());
+    }
 
-	/**
-	 * Get the {@link OutputDirectoryCreator} for this request.
-	 *
-	 * @return the output directory creator; never {@code null}
-	 * @since 1.14
-	 */
-	@API(status = MAINTAINED, since = "1.14")
-	default OutputDirectoryCreator getOutputDirectoryCreator() {
-		throw new JUnitException(
-			"OutputDirectoryCreator not available; probably due to unaligned versions of the junit-platform-engine and junit-platform-launcher jars on the classpath/module path.");
-	}
-
+    /**
+     * Get the {@link OutputDirectoryCreator} for this request.
+     *
+     * @return the output directory creator; never {@code null}
+     * @since 1.14
+     */
+    @API(status = MAINTAINED, since = "1.14")
+    default OutputDirectoryCreator getOutputDirectoryCreator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import static java.util.Objects.requireNonNull;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
-
 import java.util.Optional;
 import java.util.stream.Stream;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.ExtensionContext.Namespace;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContextProvider;
@@ -23,45 +20,31 @@ import org.junit.jupiter.api.extension.TestTemplateInvocationContextProvider;
 /**
  * @since 5.0
  */
-class ParameterizedTestExtension extends ParameterizedInvocationContextProvider<ParameterizedTestInvocationContext>
-		implements TestTemplateInvocationContextProvider {
+class ParameterizedTestExtension extends ParameterizedInvocationContextProvider<ParameterizedTestInvocationContext> implements TestTemplateInvocationContextProvider {
 
-	static final String DECLARATION_CONTEXT_KEY = "context";
+    static final String DECLARATION_CONTEXT_KEY = "context";
 
-	@Override
-	public boolean supportsTestTemplate(ExtensionContext context) {
-		Optional<ParameterizedTest> annotation = findAnnotation(context.getTestMethod(), ParameterizedTest.class);
-		if (annotation.isEmpty()) {
-			return false;
-		}
+    @Override
+    public boolean supportsTestTemplate(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		ParameterizedTestContext methodContext = new ParameterizedTestContext(context.getRequiredTestClass(),
-			context.getRequiredTestMethod(), annotation.get());
+    @Override
+    public Stream<ParameterizedTestInvocationContext> provideTestTemplateInvocationContexts(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		getStore(context).put(DECLARATION_CONTEXT_KEY, methodContext);
+    @Override
+    public boolean mayReturnZeroTestTemplateInvocationContexts(ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return true;
-	}
+    private ParameterizedTestContext getDeclarationContext(ExtensionContext extensionContext) {
+        return requireNonNull(//
+        getStore(extensionContext).get(DECLARATION_CONTEXT_KEY, ParameterizedTestContext.class));
+    }
 
-	@Override
-	public Stream<ParameterizedTestInvocationContext> provideTestTemplateInvocationContexts(
-			ExtensionContext extensionContext) {
-
-		return provideInvocationContexts(extensionContext, getDeclarationContext(extensionContext));
-	}
-
-	@Override
-	public boolean mayReturnZeroTestTemplateInvocationContexts(ExtensionContext extensionContext) {
-		return getDeclarationContext(extensionContext).isAllowingZeroInvocations();
-	}
-
-	private ParameterizedTestContext getDeclarationContext(ExtensionContext extensionContext) {
-		return requireNonNull(getStore(extensionContext)//
-				.get(DECLARATION_CONTEXT_KEY, ParameterizedTestContext.class));
-	}
-
-	private ExtensionContext.Store getStore(ExtensionContext context) {
-		return context.getStore(Namespace.create(ParameterizedTestExtension.class, context.getRequiredTestMethod()));
-	}
-
+    private ExtensionContext.Store getStore(ExtensionContext context) {
+        return context.getStore(Namespace.create(ParameterizedTestExtension.class, context.getRequiredTestMethod()));
+    }
 }

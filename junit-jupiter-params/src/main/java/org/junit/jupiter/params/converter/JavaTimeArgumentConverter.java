@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.converter;
 
 import java.time.LocalDate;
@@ -26,7 +25,6 @@ import java.time.temporal.TemporalQuery;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -34,41 +32,27 @@ import org.jspecify.annotations.Nullable;
  */
 class JavaTimeArgumentConverter extends AnnotationBasedArgumentConverter<JavaTimeConversionPattern> {
 
-	private static final Map<Class<?>, TemporalQuery<?>> TEMPORAL_QUERIES;
-	static {
-		Map<Class<?>, TemporalQuery<?>> queries = new LinkedHashMap<>();
-		queries.put(ChronoLocalDate.class, ChronoLocalDate::from);
-		queries.put(ChronoLocalDateTime.class, ChronoLocalDateTime::from);
-		queries.put(ChronoZonedDateTime.class, ChronoZonedDateTime::from);
-		queries.put(LocalDate.class, LocalDate::from);
-		queries.put(LocalDateTime.class, LocalDateTime::from);
-		queries.put(LocalTime.class, LocalTime::from);
-		queries.put(OffsetDateTime.class, OffsetDateTime::from);
-		queries.put(OffsetTime.class, OffsetTime::from);
-		queries.put(Year.class, Year::from);
-		queries.put(YearMonth.class, YearMonth::from);
-		queries.put(ZonedDateTime.class, ZonedDateTime::from);
-		TEMPORAL_QUERIES = Collections.unmodifiableMap(queries);
-	}
+    private static final Map<Class<?>, TemporalQuery<?>> TEMPORAL_QUERIES;
 
-	@Override
-	protected @Nullable Object convert(@Nullable Object input, Class<?> targetClass,
-			JavaTimeConversionPattern annotation) {
+    static {
+        Map<Class<?>, TemporalQuery<?>> queries = new LinkedHashMap<>();
+        queries.put(ChronoLocalDate.class, ChronoLocalDate::from);
+        queries.put(ChronoLocalDateTime.class, ChronoLocalDateTime::from);
+        queries.put(ChronoZonedDateTime.class, ChronoZonedDateTime::from);
+        queries.put(LocalDate.class, LocalDate::from);
+        queries.put(LocalDateTime.class, LocalDateTime::from);
+        queries.put(LocalTime.class, LocalTime::from);
+        queries.put(OffsetDateTime.class, OffsetDateTime::from);
+        queries.put(OffsetTime.class, OffsetTime::from);
+        queries.put(Year.class, Year::from);
+        queries.put(YearMonth.class, YearMonth::from);
+        queries.put(ZonedDateTime.class, ZonedDateTime::from);
+        TEMPORAL_QUERIES = Collections.unmodifiableMap(queries);
+    }
 
-		if (input == null) {
-			if (annotation.nullable()) {
-				return null;
-			}
-			throw new ArgumentConversionException(
-				"Cannot convert null to " + targetClass.getName() + "; consider setting 'nullable = true'");
-		}
-		TemporalQuery<?> temporalQuery = TEMPORAL_QUERIES.get(targetClass);
-		if (temporalQuery == null) {
-			throw new ArgumentConversionException("Cannot convert to " + targetClass.getName() + ": " + input);
-		}
-		String pattern = annotation.value();
-		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
-		return formatter.parse(input.toString(), temporalQuery);
-	}
-
+    @Override
+    @Nullable
+    protected Object convert(@Nullable Object input, Class<?> targetClass, JavaTimeConversionPattern annotation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

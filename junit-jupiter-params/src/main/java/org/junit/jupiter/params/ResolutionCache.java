@@ -7,13 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.params.support.ParameterDeclaration;
 
@@ -22,22 +20,23 @@ import org.junit.jupiter.params.support.ParameterDeclaration;
  */
 interface ResolutionCache {
 
-	static ResolutionCache enabled() {
-		return new Concurrent();
-	}
+    static ResolutionCache enabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	ResolutionCache DISABLED = (__, resolver) -> resolver.get();
+    ResolutionCache DISABLED = (__, resolver) -> resolver.get();
 
-	@Nullable
-	Object resolve(ParameterDeclaration declaration, Supplier<?> resolver);
+    @Nullable
+    Object resolve(ParameterDeclaration declaration, Supplier<?> resolver);
 
-	class Concurrent implements ResolutionCache {
+    class Concurrent implements ResolutionCache {
 
-		private final Map<ParameterDeclaration, Object> cache = new ConcurrentHashMap<>();
+        private final Map<ParameterDeclaration, Object> cache = new ConcurrentHashMap<>();
 
-		@Override
-		public @Nullable Object resolve(ParameterDeclaration declaration, Supplier<?> resolver) {
-			return cache.computeIfAbsent(declaration, __ -> resolver.get());
-		}
-	}
+        @Override
+        @Nullable
+        public Object resolve(ParameterDeclaration declaration, Supplier<?> resolver) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

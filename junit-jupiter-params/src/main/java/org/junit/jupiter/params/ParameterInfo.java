@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Nested;
@@ -51,34 +49,34 @@ import org.junit.jupiter.params.support.ParameterDeclarations;
 @API(status = EXPERIMENTAL, since = "5.14")
 public interface ParameterInfo {
 
-	/**
-	 * The {@link Namespace} for accessing the
-	 * {@link ExtensionContext.Store Store} for {@code ParameterInfo}.
-	 */
-	Namespace NAMESPACE = Namespace.create(ParameterInfo.class);
+    /**
+     * The {@link Namespace} for accessing the
+     * {@link ExtensionContext.Store Store} for {@code ParameterInfo}.
+     */
+    Namespace NAMESPACE = Namespace.create(ParameterInfo.class);
 
-	/**
-	 * The key for retrieving the {@code ParameterInfo} instance from the
-	 * {@link ExtensionContext.Store Store}.
-	 */
-	Object KEY = ParameterInfo.class;
+    /**
+     * The key for retrieving the {@code ParameterInfo} instance from the
+     * {@link ExtensionContext.Store Store}.
+     */
+    Object KEY = ParameterInfo.class;
 
-	/**
-	 * {@return the closest {@code ParameterInfo} instance for the supplied
-	 * {@code ExtensionContext}; potentially {@code null}}
-	 */
-	static @Nullable ParameterInfo get(ExtensionContext context) {
-		return context.getStore(NAMESPACE).get(KEY, ParameterInfo.class);
-	}
+    /**
+     * {@return the closest {@code ParameterInfo} instance for the supplied
+     * {@code ExtensionContext}; potentially {@code null}}
+     */
+    @Nullable
+    static ParameterInfo get(ExtensionContext context) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * {@return the declarations of all <em>indexed</em> parameters}
-	 */
-	ParameterDeclarations getDeclarations();
+    /**
+     * {@return the declarations of all <em>indexed</em> parameters}
+     */
+    ParameterDeclarations getDeclarations();
 
-	/**
-	 * {@return an accessor for the arguments of the current invocation}
-	 */
-	ArgumentsAccessor getArguments();
-
+    /**
+     * {@return an accessor for the arguments of the current invocation}
+     */
+    ArgumentsAccessor getArguments();
 }

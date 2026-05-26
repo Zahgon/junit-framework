@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.net.URI;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.util.ToStringBuilder;
 import org.junit.platform.engine.DiscoverySelector;
@@ -37,76 +34,67 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.0")
 public final class UriSelector implements DiscoverySelector {
 
-	private final URI uri;
+    private final URI uri;
 
-	UriSelector(URI uri) {
-		this.uri = uri;
-	}
+    UriSelector(URI uri) {
+        this.uri = uri;
+    }
 
-	/**
-	 * Get the selected {@link URI}.
-	 */
-	public URI getUri() {
-		return this.uri;
-	}
+    /**
+     * Get the selected {@link URI}.
+     */
+    public URI getUri() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		UriSelector that = (UriSelector) o;
-		return Objects.equals(this.uri, that.uri);
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return this.uri.hashCode();
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("uri", this.uri).toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, this.uri.toString()));
-	}
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for {@link UriSelector
-	 * UriSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for {@link UriSelector
+     * UriSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		private static final String PREFIX = "uri";
+        private static final String PREFIX = "uri";
 
-		public IdentifierParser() {
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public Optional<UriSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(DiscoverySelectors.selectUri(identifier.getValue()));
-		}
-
-	}
-
+        @Override
+        public Optional<UriSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

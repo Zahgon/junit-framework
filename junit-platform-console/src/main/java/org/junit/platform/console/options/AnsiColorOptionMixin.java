@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static picocli.CommandLine.Help.defaultColorScheme;
 import static picocli.CommandLine.Spec.Target.MIXEE;
-
 import org.apiguardian.api.API;
-
 import picocli.CommandLine.Help.Ansi;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
@@ -24,23 +21,19 @@ import picocli.CommandLine.Spec;
 @API(status = INTERNAL, since = "1.14")
 public class AnsiColorOptionMixin {
 
-	@Spec(MIXEE)
-	CommandSpec commandSpec;
+    @Spec(MIXEE)
+    CommandSpec commandSpec;
 
-	// https://no-color.org
-	// ANSI is disabled when environment variable NO_COLOR is defined (regardless of its value).
-	private boolean disableAnsiColors = System.getenv("NO_COLOR") != null;
+    // https://no-color.org
+    // ANSI is disabled when environment variable NO_COLOR is defined (regardless of its value).
+    private boolean disableAnsiColors = System.getenv("NO_COLOR") != null;
 
-	public boolean isDisableAnsiColors() {
-		return this.disableAnsiColors;
-	}
+    public boolean isDisableAnsiColors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Option(names = "--disable-ansi-colors", description = "Disable ANSI colors in output (not supported by all terminals).")
-	public void setDisableAnsiColors(boolean disableAnsiColors) {
-		if (disableAnsiColors) {
-			this.commandSpec.commandLine().setColorScheme(defaultColorScheme(Ansi.OFF));
-		}
-		this.disableAnsiColors = disableAnsiColors;
-	}
-
+    @Option(names = "--disable-ansi-colors", description = "Disable ANSI colors in output (not supported by all terminals).")
+    public void setDisableAnsiColors(boolean disableAnsiColors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

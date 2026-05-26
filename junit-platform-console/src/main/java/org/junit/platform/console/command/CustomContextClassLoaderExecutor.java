@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -19,38 +17,32 @@ import org.jspecify.annotations.Nullable;
  */
 class CustomContextClassLoaderExecutor {
 
-	private final @Nullable CustomClassLoader customClassLoader;
-	private final CustomClassLoaderCloseStrategy closeStrategy;
+    @Nullable
+    private final CustomClassLoader customClassLoader;
 
-	CustomContextClassLoaderExecutor(@Nullable CustomClassLoader customClassLoader) {
-		this(customClassLoader, CustomClassLoaderCloseStrategy.CLOSE_AFTER_CALLING_LAUNCHER);
-	}
+    private final CustomClassLoaderCloseStrategy closeStrategy;
 
-	CustomContextClassLoaderExecutor(@Nullable CustomClassLoader customClassLoader,
-			CustomClassLoaderCloseStrategy closeStrategy) {
-		this.customClassLoader = customClassLoader;
-		this.closeStrategy = closeStrategy;
-	}
+    CustomContextClassLoaderExecutor(@Nullable CustomClassLoader customClassLoader) {
+        this(customClassLoader, CustomClassLoaderCloseStrategy.CLOSE_AFTER_CALLING_LAUNCHER);
+    }
 
-	<T> T invoke(Supplier<T> supplier) {
-		if (customClassLoader != null) {
-			// Only get/set context class loader when necessary to prevent problems with
-			// security managers
-			return replaceThreadContextClassLoaderAndInvoke(customClassLoader, supplier);
-		}
-		return supplier.get();
-	}
+    CustomContextClassLoaderExecutor(@Nullable CustomClassLoader customClassLoader, CustomClassLoaderCloseStrategy closeStrategy) {
+        this.customClassLoader = customClassLoader;
+        this.closeStrategy = closeStrategy;
+    }
 
-	private <T> T replaceThreadContextClassLoaderAndInvoke(CustomClassLoader customClassLoader, Supplier<T> supplier) {
-		ClassLoader originalClassLoader = Thread.currentThread().getContextClassLoader();
-		try {
-			Thread.currentThread().setContextClassLoader(customClassLoader);
-			return supplier.get();
-		}
-		finally {
-			Thread.currentThread().setContextClassLoader(originalClassLoader);
-			closeStrategy.handle(customClassLoader);
-		}
-	}
+    <T> T invoke(Supplier<T> supplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private <T> T replaceThreadContextClassLoaderAndInvoke(CustomClassLoader customClassLoader, Supplier<T> supplier) {
+        ClassLoader originalClassLoader = Thread.currentThread().getContextClassLoader();
+        try {
+            Thread.currentThread().setContextClassLoader(customClassLoader);
+            return supplier.get();
+        } finally {
+            Thread.currentThread().setContextClassLoader(originalClassLoader);
+            closeStrategy.handle(customClassLoader);
+        }
+    }
 }

@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.io.Console;
 import java.nio.charset.Charset;
-
 import org.apiguardian.api.API;
 
 /**
@@ -32,16 +29,14 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "1.9")
 public class ConsoleUtils {
 
-	/**
-	 * {@return the charset of the console}
-	 */
-	@SuppressWarnings("SystemConsoleNull")
-	public static Charset charset() {
-		Console console = System.console();
-		return console != null ? console.charset() : Charset.defaultCharset();
-	}
+    /**
+     * {@return the charset of the console}
+     */
+    @SuppressWarnings("SystemConsoleNull")
+    public static Charset charset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private ConsoleUtils() {
-	}
-
+    private ConsoleUtils() {
+    }
 }

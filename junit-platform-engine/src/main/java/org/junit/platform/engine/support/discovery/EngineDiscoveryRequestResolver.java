@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.discovery;
 
 import static java.util.stream.Collectors.toCollection;
@@ -15,12 +14,10 @@ import static org.apiguardian.api.API.Status.DEPRECATED;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.io.ResourceFilter;
 import org.junit.platform.commons.util.Preconditions;
@@ -56,385 +53,363 @@ import org.junit.platform.engine.support.discovery.SelectorResolver.Resolution;
 @API(status = STABLE, since = "1.10")
 public class EngineDiscoveryRequestResolver<T extends TestDescriptor> {
 
-	private final List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators;
-	private final List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators;
+    private final List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators;
 
-	private EngineDiscoveryRequestResolver(List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators,
-			List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators) {
-		this.resolverCreators = new ArrayList<>(resolverCreators);
-		this.visitorCreators = new ArrayList<>(visitorCreators);
-	}
+    private final List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators;
 
-	/**
-	 * Resolve the supplied {@link EngineDiscoveryRequest} and collect the
-	 * results into the supplied {@link TestDescriptor} while forwarding
-	 * encountered discovery issues to the {@link EngineDiscoveryRequest}'s
-	 * {@link org.junit.platform.engine.EngineDiscoveryListener}.
-	 *
-	 * <p>The algorithm works as follows:
-	 *
-	 * <ol>
-	 *     <li>Enqueue all selectors in the supplied
-	 *     {@linkplain EngineDiscoveryRequest request} to be resolved.
-	 *     </li>
-	 *     <li>
-	 *         While there are selectors to be resolved, get the next one.
-	 *         Otherwise, the resolution is finished.
-	 *         <ol>
-	 *             <li>
-	 *                 Iterate over all registered {@linkplain SelectorResolver
-	 *                 resolvers} in the order they were registered in and find the
-	 *                 first one that returns a {@linkplain Resolution resolution}
-	 *                 other than {@link Resolution#unresolved() unresolved()}.
-	 *             </li>
-	 *             <li>
-	 *                 If such a {@linkplain Resolution resolution} exists, enqueue
-	 *                 its {@linkplain Resolution#getSelectors() selectors}.
-	 *             </li>
-	 *             <li>
-	 *                 For each exact {@linkplain Match match} in the {@linkplain
-	 *                 Resolution resolution}, {@linkplain Match#expand() expand}
-	 *                 its children and enqueue them as well.
-	 *             </li>
-	 *         </ol>
-	 *     </li>
-	 *     <li>
-	 *         Iterate over all registered {@linkplain TestDescriptor.Visitor
-	 *         visitors} and let the engine test descriptor {@linkplain
-	 *         TestDescriptor#accept(TestDescriptor.Visitor) accept} them.
-	 *     </li>
-	 * </ol>
-	 *
-	 * @param request the request to be resolved; never {@code null}
-	 * @param engineDescriptor the engine's {@code TestDescriptor} to be used
-	 * for adding direct children
-	 * @see SelectorResolver
-	 * @see TestDescriptor.Visitor
-	 */
-	public void resolve(EngineDiscoveryRequest request, T engineDescriptor) {
-		Preconditions.notNull(request, "request must not be null");
-		Preconditions.notNull(engineDescriptor, "engineDescriptor must not be null");
-		DiscoveryIssueReporter issueReporter = DiscoveryIssueReporter.forwarding(request.getDiscoveryListener(),
-			engineDescriptor.getUniqueId());
-		resolve(request, engineDescriptor, issueReporter);
-	}
+    private EngineDiscoveryRequestResolver(List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators, List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators) {
+        this.resolverCreators = new ArrayList<>(resolverCreators);
+        this.visitorCreators = new ArrayList<>(visitorCreators);
+    }
 
-	/**
-	 * Resolve the supplied {@link EngineDiscoveryRequest} and collect the
-	 * results into the supplied {@link TestDescriptor} using the supplied
-	 * {@link DiscoveryIssueReporter} to report issues encountered during
-	 * resolution.
-	 *
-	 * <p>The algorithm works as described in
-	 * {@link #resolve(EngineDiscoveryRequest, TestDescriptor)}.
-	 *
-	 * @param request the request to be resolved; never {@code null}
-	 * @param engineDescriptor the engine's {@code TestDescriptor} to be used
-	 * for adding direct children
-	 * @param issueReporter the {@link DiscoveryIssueReporter} to report issues
-	 * encountered during resolution
-	 * @since 1.13
-	 * @see #resolve(EngineDiscoveryRequest, TestDescriptor)
-	 * @see SelectorResolver
-	 * @see TestDescriptor.Visitor
-	 */
-	@API(status = EXPERIMENTAL, since = "6.0")
-	public void resolve(EngineDiscoveryRequest request, T engineDescriptor, DiscoveryIssueReporter issueReporter) {
-		Preconditions.notNull(request, "request must not be null");
-		Preconditions.notNull(engineDescriptor, "engineDescriptor must not be null");
-		Preconditions.notNull(issueReporter, "issueReporter must not be null");
-		InitializationContext<T> initializationContext = new DefaultInitializationContext<>(request, engineDescriptor,
-			issueReporter);
-		List<SelectorResolver> resolvers = instantiate(resolverCreators, initializationContext);
-		List<TestDescriptor.Visitor> visitors = instantiate(visitorCreators, initializationContext);
-		new EngineDiscoveryRequestResolution(request, engineDescriptor, resolvers, visitors).run();
-	}
+    /**
+     * Resolve the supplied {@link EngineDiscoveryRequest} and collect the
+     * results into the supplied {@link TestDescriptor} while forwarding
+     * encountered discovery issues to the {@link EngineDiscoveryRequest}'s
+     * {@link org.junit.platform.engine.EngineDiscoveryListener}.
+     *
+     * <p>The algorithm works as follows:
+     *
+     * <ol>
+     *     <li>Enqueue all selectors in the supplied
+     *     {@linkplain EngineDiscoveryRequest request} to be resolved.
+     *     </li>
+     *     <li>
+     *         While there are selectors to be resolved, get the next one.
+     *         Otherwise, the resolution is finished.
+     *         <ol>
+     *             <li>
+     *                 Iterate over all registered {@linkplain SelectorResolver
+     *                 resolvers} in the order they were registered in and find the
+     *                 first one that returns a {@linkplain Resolution resolution}
+     *                 other than {@link Resolution#unresolved() unresolved()}.
+     *             </li>
+     *             <li>
+     *                 If such a {@linkplain Resolution resolution} exists, enqueue
+     *                 its {@linkplain Resolution#getSelectors() selectors}.
+     *             </li>
+     *             <li>
+     *                 For each exact {@linkplain Match match} in the {@linkplain
+     *                 Resolution resolution}, {@linkplain Match#expand() expand}
+     *                 its children and enqueue them as well.
+     *             </li>
+     *         </ol>
+     *     </li>
+     *     <li>
+     *         Iterate over all registered {@linkplain TestDescriptor.Visitor
+     *         visitors} and let the engine test descriptor {@linkplain
+     *         TestDescriptor#accept(TestDescriptor.Visitor) accept} them.
+     *     </li>
+     * </ol>
+     *
+     * @param request the request to be resolved; never {@code null}
+     * @param engineDescriptor the engine's {@code TestDescriptor} to be used
+     * for adding direct children
+     * @see SelectorResolver
+     * @see TestDescriptor.Visitor
+     */
+    public void resolve(EngineDiscoveryRequest request, T engineDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private <R> List<R> instantiate(List<Function<InitializationContext<T>, R>> creators,
-			InitializationContext<T> context) {
-		return creators.stream().map(creator -> creator.apply(context)).collect(toCollection(ArrayList::new));
-	}
+    /**
+     * Resolve the supplied {@link EngineDiscoveryRequest} and collect the
+     * results into the supplied {@link TestDescriptor} using the supplied
+     * {@link DiscoveryIssueReporter} to report issues encountered during
+     * resolution.
+     *
+     * <p>The algorithm works as described in
+     * {@link #resolve(EngineDiscoveryRequest, TestDescriptor)}.
+     *
+     * @param request the request to be resolved; never {@code null}
+     * @param engineDescriptor the engine's {@code TestDescriptor} to be used
+     * for adding direct children
+     * @param issueReporter the {@link DiscoveryIssueReporter} to report issues
+     * encountered during resolution
+     * @since 1.13
+     * @see #resolve(EngineDiscoveryRequest, TestDescriptor)
+     * @see SelectorResolver
+     * @see TestDescriptor.Visitor
+     */
+    @API(status = EXPERIMENTAL, since = "6.0")
+    public void resolve(EngineDiscoveryRequest request, T engineDescriptor, DiscoveryIssueReporter issueReporter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@link Builder} for creating a {@link EngineDiscoveryRequestResolver}.
-	 *
-	 * @param <T> the type of the engine's descriptor
-	 * @return a new builder; never {@code null}
-	 */
-	public static <T extends TestDescriptor> Builder<T> builder() {
-		return new Builder<>();
-	}
+    private <R> List<R> instantiate(List<Function<InitializationContext<T>, R>> creators, InitializationContext<T> context) {
+        return creators.stream().map(creator -> creator.apply(context)).collect(toCollection(ArrayList::new));
+    }
 
-	/**
-	 * Builder for {@link EngineDiscoveryRequestResolver}.
-	 *
-	 * @param <T> the type of the engine's descriptor
-	 * @since 1.5
-	 */
-	@API(status = STABLE, since = "1.10")
-	public static class Builder<T extends TestDescriptor> {
+    /**
+     * Create a new {@link Builder} for creating a {@link EngineDiscoveryRequestResolver}.
+     *
+     * @param <T> the type of the engine's descriptor
+     * @return a new builder; never {@code null}
+     */
+    public static <T extends TestDescriptor> Builder<T> builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private final List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators = new ArrayList<>();
-		private final List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators = new ArrayList<>();
+    /**
+     * Builder for {@link EngineDiscoveryRequestResolver}.
+     *
+     * @param <T> the type of the engine's descriptor
+     * @since 1.5
+     */
+    @API(status = STABLE, since = "1.10")
+    public static class Builder<T extends TestDescriptor> {
 
-		private Builder() {
-		}
+        private final List<Function<InitializationContext<T>, SelectorResolver>> resolverCreators = new ArrayList<>();
 
-		/**
-		 * Add a predefined resolver that resolves {@link ClasspathRootSelector
-		 * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
-		 * {@link PackageSelector PackageSelectors} into {@link ClassSelector
-		 * ClassSelectors} by scanning for classes that satisfy the supplied
-		 * predicate in the respective class containers to this builder.
-		 *
-		 * @param classFilter predicate the resolved classes must satisfy; never
-		 * {@code null}
-		 * @return this builder for method chaining
-		 */
-		public Builder<T> addClassContainerSelectorResolver(Predicate<Class<?>> classFilter) {
-			Preconditions.notNull(classFilter, "classFilter must not be null");
-			return addClassContainerSelectorResolverWithContext(__ -> classFilter);
-		}
+        private final List<Function<InitializationContext<T>, TestDescriptor.Visitor>> visitorCreators = new ArrayList<>();
 
-		/**
-		 * Add a predefined resolver that resolves {@link ClasspathRootSelector
-		 * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
-		 * {@link PackageSelector PackageSelectors} into {@link ClassSelector
-		 * ClassSelectors} by scanning for classes that satisfy the predicate
-		 * created by the supplied {@code Function} in the respective class
-		 * containers to this builder.
-		 *
-		 * @param classFilterCreator the function that will be called to create
-		 * the predicate the resolved classes must satisfy; never
-		 * {@code null}
-		 * @return this builder for method chaining
-		 */
-		@API(status = EXPERIMENTAL, since = "6.0")
-		public Builder<T> addClassContainerSelectorResolverWithContext(
-				Function<InitializationContext<T>, Predicate<Class<?>>> classFilterCreator) {
-			Preconditions.notNull(classFilterCreator, "classFilterCreator must not be null");
-			return addSelectorResolver(context -> new ClassContainerSelectorResolver(classFilterCreator.apply(context),
-				context.getClassNameFilter()));
-		}
+        private Builder() {
+        }
 
-		/**
-		 * Add a predefined resolver that resolves {@link ClasspathRootSelector
-		 * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
-		 * {@link PackageSelector PackageSelectors} into {@link ClasspathResourceSelector
-		 * ClasspathResourceSelectors} by scanning for resources that satisfy the supplied
-		 * predicate in the respective class containers to this builder.
-		 *
-		 * @param resourceFilter predicate the resolved classes must satisfy; never
-		 * {@code null}
-		 * @return this builder for method chaining
-		 * @since 1.12
-		 * @deprecated Please use {@link #addResourceContainerSelectorResolver(ResourceFilter)} instead.
-		 */
-		@API(status = DEPRECATED, since = "1.14")
-		@Deprecated(since = "1.14", forRemoval = true)
-		@SuppressWarnings("removal")
-		public Builder<T> addResourceContainerSelectorResolver(
-				Predicate<org.junit.platform.commons.support.Resource> resourceFilter) {
-			Preconditions.notNull(resourceFilter, "resourceFilter must not be null");
-			return addResourceContainerSelectorResolver(
-				ResourceFilter.of(r -> resourceFilter.test(org.junit.platform.commons.support.Resource.of(r))));
-		}
+        /**
+         * Add a predefined resolver that resolves {@link ClasspathRootSelector
+         * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
+         * {@link PackageSelector PackageSelectors} into {@link ClassSelector
+         * ClassSelectors} by scanning for classes that satisfy the supplied
+         * predicate in the respective class containers to this builder.
+         *
+         * @param classFilter predicate the resolved classes must satisfy; never
+         * {@code null}
+         * @return this builder for method chaining
+         */
+        public Builder<T> addClassContainerSelectorResolver(Predicate<Class<?>> classFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Add a predefined resolver that resolves {@link ClasspathRootSelector
-		 * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
-		 * {@link PackageSelector PackageSelectors} into
-		 * {@link ClasspathResourceSelector ClasspathResourceSelectors} by
-		 * scanning for resources that match the supplied resource filter in the
-		 * respective class containers to this builder.
-		 *
-		 * @param resourceFilter filter the resolved classes must match; never
-		 * {@code null}
-		 * @return this builder for method chaining
-		 * @since 1.14
-		 */
-		@API(status = MAINTAINED, since = "1.14")
-		public Builder<T> addResourceContainerSelectorResolver(ResourceFilter resourceFilter) {
-			Preconditions.notNull(resourceFilter, "resourceFilter must not be null");
-			return addSelectorResolver(
-				context -> new ResourceContainerSelectorResolver(resourceFilter, context.getPackageFilter()));
-		}
+        /**
+         * Add a predefined resolver that resolves {@link ClasspathRootSelector
+         * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
+         * {@link PackageSelector PackageSelectors} into {@link ClassSelector
+         * ClassSelectors} by scanning for classes that satisfy the predicate
+         * created by the supplied {@code Function} in the respective class
+         * containers to this builder.
+         *
+         * @param classFilterCreator the function that will be called to create
+         * the predicate the resolved classes must satisfy; never
+         * {@code null}
+         * @return this builder for method chaining
+         */
+        @API(status = EXPERIMENTAL, since = "6.0")
+        public Builder<T> addClassContainerSelectorResolverWithContext(Function<InitializationContext<T>, Predicate<Class<?>>> classFilterCreator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Add a context insensitive {@link SelectorResolver} to this builder.
-		 *
-		 * @param resolver the resolver to add; never {@code null}
-		 * @return this builder for method chaining
-		 */
-		public Builder<T> addSelectorResolver(SelectorResolver resolver) {
-			Preconditions.notNull(resolver, "resolver must not be null");
-			return addSelectorResolver(context -> resolver);
-		}
+        /**
+         * Add a predefined resolver that resolves {@link ClasspathRootSelector
+         * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
+         * {@link PackageSelector PackageSelectors} into {@link ClasspathResourceSelector
+         * ClasspathResourceSelectors} by scanning for resources that satisfy the supplied
+         * predicate in the respective class containers to this builder.
+         *
+         * @param resourceFilter predicate the resolved classes must satisfy; never
+         * {@code null}
+         * @return this builder for method chaining
+         * @since 1.12
+         * @deprecated Please use {@link #addResourceContainerSelectorResolver(ResourceFilter)} instead.
+         */
+        @API(status = DEPRECATED, since = "1.14")
+        @Deprecated(since = "1.14", forRemoval = true)
+        @SuppressWarnings("removal")
+        public Builder<T> addResourceContainerSelectorResolver(Predicate<org.junit.platform.commons.support.Resource> resourceFilter) {
+            Preconditions.notNull(resourceFilter, "resourceFilter must not be null");
+            return addResourceContainerSelectorResolver(ResourceFilter.of(r -> resourceFilter.test(org.junit.platform.commons.support.Resource.of(r))));
+        }
 
-		/**
-		 * Add a context sensitive {@link SelectorResolver} to this builder.
-		 *
-		 * @param resolverCreator the function that will be called to create the
-		 * {@link SelectorResolver} to be added.
-		 * @return this builder for method chaining
-		 * @see InitializationContext
-		 */
-		public Builder<T> addSelectorResolver(Function<InitializationContext<T>, SelectorResolver> resolverCreator) {
-			resolverCreators.add(resolverCreator);
-			return this;
-		}
+        /**
+         * Add a predefined resolver that resolves {@link ClasspathRootSelector
+         * ClasspathRootSelectors}, {@link ModuleSelector ModuleSelectors}, and
+         * {@link PackageSelector PackageSelectors} into
+         * {@link ClasspathResourceSelector ClasspathResourceSelectors} by
+         * scanning for resources that match the supplied resource filter in the
+         * respective class containers to this builder.
+         *
+         * @param resourceFilter filter the resolved classes must match; never
+         * {@code null}
+         * @return this builder for method chaining
+         * @since 1.14
+         */
+        @API(status = MAINTAINED, since = "1.14")
+        public Builder<T> addResourceContainerSelectorResolver(ResourceFilter resourceFilter) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Add a context sensitive {@link TestDescriptor.Visitor} to this
-		 * builder.
-		 *
-		 * <p>If multiple {@linkplain TestDescriptor.Visitor visitors} are registered,
-		 * they will iterate over the test tree separately. To avoid the overhead of
-		 * multiple iterations, consider combining multiple visitors into a single
-		 * visitor using
-		 * {@link TestDescriptor.Visitor#composite(TestDescriptor.Visitor...)}.
-		 *
-		 * @param visitorCreator the function that will be called to create the
-		 * {@link TestDescriptor.Visitor} to be added.
-		 * @return this builder for method chaining
-		 * @see InitializationContext
-		 */
-		public Builder<T> addTestDescriptorVisitor(
-				Function<InitializationContext<T>, TestDescriptor.Visitor> visitorCreator) {
-			visitorCreators.add(visitorCreator);
-			return this;
-		}
+        /**
+         * Add a context insensitive {@link SelectorResolver} to this builder.
+         *
+         * @param resolver the resolver to add; never {@code null}
+         * @return this builder for method chaining
+         */
+        public Builder<T> addSelectorResolver(SelectorResolver resolver) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		/**
-		 * Build the {@link EngineDiscoveryRequestResolver} that has been
-		 * configured via this builder.
-		 */
-		public EngineDiscoveryRequestResolver<T> build() {
-			return new EngineDiscoveryRequestResolver<>(resolverCreators, visitorCreators);
-		}
+        /**
+         * Add a context sensitive {@link SelectorResolver} to this builder.
+         *
+         * @param resolverCreator the function that will be called to create the
+         * {@link SelectorResolver} to be added.
+         * @return this builder for method chaining
+         * @see InitializationContext
+         */
+        public Builder<T> addSelectorResolver(Function<InitializationContext<T>, SelectorResolver> resolverCreator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
+        /**
+         * Add a context sensitive {@link TestDescriptor.Visitor} to this
+         * builder.
+         *
+         * <p>If multiple {@linkplain TestDescriptor.Visitor visitors} are registered,
+         * they will iterate over the test tree separately. To avoid the overhead of
+         * multiple iterations, consider combining multiple visitors into a single
+         * visitor using
+         * {@link TestDescriptor.Visitor#composite(TestDescriptor.Visitor...)}.
+         *
+         * @param visitorCreator the function that will be called to create the
+         * {@link TestDescriptor.Visitor} to be added.
+         * @return this builder for method chaining
+         * @see InitializationContext
+         */
+        public Builder<T> addTestDescriptorVisitor(Function<InitializationContext<T>, TestDescriptor.Visitor> visitorCreator) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	/**
-	 * The initialization context for creating {@linkplain SelectorResolver
-	 * resolvers} and {@linkplain TestDescriptor.Visitor visitors} that depend
-	 * on the {@link EngineDiscoveryRequest} to be resolved or the engine
-	 * descriptor that will be used to collect the results.
-	 *
-	 * @since 1.5
-	 * @see Builder#addSelectorResolver(Function)
-	 * @see Builder#addTestDescriptorVisitor(Function)
-	 */
-	@API(status = STABLE, since = "1.10")
-	public interface InitializationContext<T extends TestDescriptor> {
+        /**
+         * Build the {@link EngineDiscoveryRequestResolver} that has been
+         * configured via this builder.
+         */
+        public EngineDiscoveryRequestResolver<T> build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 
-		/**
-		 * Get the {@link EngineDiscoveryRequest} that is about to be resolved.
-		 *
-		 * @return the {@link EngineDiscoveryRequest}; never {@code null}
-		 */
-		EngineDiscoveryRequest getDiscoveryRequest();
+    /**
+     * The initialization context for creating {@linkplain SelectorResolver
+     * resolvers} and {@linkplain TestDescriptor.Visitor visitors} that depend
+     * on the {@link EngineDiscoveryRequest} to be resolved or the engine
+     * descriptor that will be used to collect the results.
+     *
+     * @since 1.5
+     * @see Builder#addSelectorResolver(Function)
+     * @see Builder#addTestDescriptorVisitor(Function)
+     */
+    @API(status = STABLE, since = "1.10")
+    public interface InitializationContext<T extends TestDescriptor> {
 
-		/**
-		 * Get the engine's {@link TestDescriptor} that will be used to collect
-		 * the results.
-		 *
-		 * @return engine's {@link TestDescriptor}; never {@code null}
-		 */
-		T getEngineDescriptor();
+        /**
+         * Get the {@link EngineDiscoveryRequest} that is about to be resolved.
+         *
+         * @return the {@link EngineDiscoveryRequest}; never {@code null}
+         */
+        EngineDiscoveryRequest getDiscoveryRequest();
 
-		/**
-		 * Get the class name filter built from the {@link ClassNameFilter
-		 * ClassNameFilters} and {@link PackageNameFilter PackageNameFilters}
-		 * in the {@link EngineDiscoveryRequest} that is about to be resolved.
-		 *
-		 * @return the predicate for filtering the resolved class names; never
-		 * {@code null}
-		 */
-		Predicate<String> getClassNameFilter();
+        /**
+         * Get the engine's {@link TestDescriptor} that will be used to collect
+         * the results.
+         *
+         * @return engine's {@link TestDescriptor}; never {@code null}
+         */
+        T getEngineDescriptor();
 
-		/**
-		 * Get the package name filter built from the {@link PackageNameFilter
-		 * PackageNameFilters} in the {@link EngineDiscoveryRequest} that is
-		 * about to be resolved.
-		 *
-		 * @return the predicate for filtering the resolved resource names; never
-		 * {@code null}
-		 * @since 1.12
-		 */
-		@API(status = MAINTAINED, since = "1.13.3")
-		Predicate<String> getPackageFilter();
+        /**
+         * Get the class name filter built from the {@link ClassNameFilter
+         * ClassNameFilters} and {@link PackageNameFilter PackageNameFilters}
+         * in the {@link EngineDiscoveryRequest} that is about to be resolved.
+         *
+         * @return the predicate for filtering the resolved class names; never
+         * {@code null}
+         */
+        Predicate<String> getClassNameFilter();
 
-		/**
-		 * {@return the {@link DiscoveryIssueReporter} for the current
-		 * resolution}
-		 *
-		 * @since 1.13
-		 */
-		@API(status = EXPERIMENTAL, since = "6.0")
-		DiscoveryIssueReporter getIssueReporter();
-	}
+        /**
+         * Get the package name filter built from the {@link PackageNameFilter
+         * PackageNameFilters} in the {@link EngineDiscoveryRequest} that is
+         * about to be resolved.
+         *
+         * @return the predicate for filtering the resolved resource names; never
+         * {@code null}
+         * @since 1.12
+         */
+        @API(status = MAINTAINED, since = "1.13.3")
+        Predicate<String> getPackageFilter();
 
-	private static class DefaultInitializationContext<T extends TestDescriptor> implements InitializationContext<T> {
+        /**
+         * {@return the {@link DiscoveryIssueReporter} for the current
+         * resolution}
+         *
+         * @since 1.13
+         */
+        @API(status = EXPERIMENTAL, since = "6.0")
+        DiscoveryIssueReporter getIssueReporter();
+    }
 
-		private final EngineDiscoveryRequest request;
-		private final T engineDescriptor;
-		private final Predicate<String> classNameFilter;
-		private final Predicate<String> packageFilter;
-		private final DiscoveryIssueReporter issueReporter;
+    private static class DefaultInitializationContext<T extends TestDescriptor> implements InitializationContext<T> {
 
-		DefaultInitializationContext(EngineDiscoveryRequest request, T engineDescriptor,
-				DiscoveryIssueReporter issueReporter) {
-			this.request = request;
-			this.engineDescriptor = engineDescriptor;
-			this.classNameFilter = buildClassNamePredicate(request);
-			this.packageFilter = buildPackagePredicate(request);
-			this.issueReporter = issueReporter;
-		}
+        private final EngineDiscoveryRequest request;
 
-		/**
-		 * Build a {@link Predicate} for fully qualified class names to be used for
-		 * classpath scanning from an {@link EngineDiscoveryRequest}.
-		 *
-		 * @param request the request to build a predicate from
-		 */
-		private Predicate<String> buildClassNamePredicate(EngineDiscoveryRequest request) {
-			List<DiscoveryFilter<String>> filters = new ArrayList<>();
-			filters.addAll(request.getFiltersByType(ClassNameFilter.class));
-			filters.addAll(request.getFiltersByType(PackageNameFilter.class));
-			return Filter.composeFilters(filters).toPredicate();
-		}
+        private final T engineDescriptor;
 
-		private Predicate<String> buildPackagePredicate(EngineDiscoveryRequest request) {
-			List<DiscoveryFilter<String>> filters = new ArrayList<>();
-			filters.addAll(request.getFiltersByType(PackageNameFilter.class));
-			return Filter.composeFilters(filters).toPredicate();
-		}
+        private final Predicate<String> classNameFilter;
 
-		@Override
-		public EngineDiscoveryRequest getDiscoveryRequest() {
-			return request;
-		}
+        private final Predicate<String> packageFilter;
 
-		@Override
-		public T getEngineDescriptor() {
-			return engineDescriptor;
-		}
+        private final DiscoveryIssueReporter issueReporter;
 
-		@Override
-		public Predicate<String> getClassNameFilter() {
-			return classNameFilter;
-		}
+        DefaultInitializationContext(EngineDiscoveryRequest request, T engineDescriptor, DiscoveryIssueReporter issueReporter) {
+            this.request = request;
+            this.engineDescriptor = engineDescriptor;
+            this.classNameFilter = buildClassNamePredicate(request);
+            this.packageFilter = buildPackagePredicate(request);
+            this.issueReporter = issueReporter;
+        }
 
-		@Override
-		public Predicate<String> getPackageFilter() {
-			return packageFilter;
-		}
+        /**
+         * Build a {@link Predicate} for fully qualified class names to be used for
+         * classpath scanning from an {@link EngineDiscoveryRequest}.
+         *
+         * @param request the request to build a predicate from
+         */
+        private Predicate<String> buildClassNamePredicate(EngineDiscoveryRequest request) {
+            List<DiscoveryFilter<String>> filters = new ArrayList<>();
+            filters.addAll(request.getFiltersByType(ClassNameFilter.class));
+            filters.addAll(request.getFiltersByType(PackageNameFilter.class));
+            return Filter.composeFilters(filters).toPredicate();
+        }
 
-		@Override
-		public DiscoveryIssueReporter getIssueReporter() {
-			return issueReporter;
-		}
-	}
+        private Predicate<String> buildPackagePredicate(EngineDiscoveryRequest request) {
+            List<DiscoveryFilter<String>> filters = new ArrayList<>();
+            filters.addAll(request.getFiltersByType(PackageNameFilter.class));
+            return Filter.composeFilters(filters).toPredicate();
+        }
 
+        @Override
+        public EngineDiscoveryRequest getDiscoveryRequest() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public T getEngineDescriptor() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Predicate<String> getClassNameFilter() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Predicate<String> getPackageFilter() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public DiscoveryIssueReporter getIssueReporter() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

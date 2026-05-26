@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import org.junit.platform.engine.EngineExecutionListener;
@@ -21,39 +20,39 @@ import org.junit.platform.engine.reporting.ReportEntry;
  */
 class DelegatingEngineExecutionListener implements EngineExecutionListener {
 
-	private final EngineExecutionListener delegate;
+    private final EngineExecutionListener delegate;
 
-	DelegatingEngineExecutionListener(EngineExecutionListener delegate) {
-		this.delegate = delegate;
-	}
+    DelegatingEngineExecutionListener(EngineExecutionListener delegate) {
+        this.delegate = delegate;
+    }
 
-	@Override
-	public void dynamicTestRegistered(TestDescriptor testDescriptor) {
-		delegate.dynamicTestRegistered(testDescriptor);
-	}
+    @Override
+    public void dynamicTestRegistered(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionSkipped(TestDescriptor testDescriptor, String reason) {
-		delegate.executionSkipped(testDescriptor, reason);
-	}
+    @Override
+    public void executionSkipped(TestDescriptor testDescriptor, String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionStarted(TestDescriptor testDescriptor) {
-		delegate.executionStarted(testDescriptor);
-	}
+    @Override
+    public void executionStarted(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult testExecutionResult) {
-		delegate.executionFinished(testDescriptor, testExecutionResult);
-	}
+    @Override
+    public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult testExecutionResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void reportingEntryPublished(TestDescriptor testDescriptor, ReportEntry entry) {
-		delegate.reportingEntryPublished(testDescriptor, entry);
-	}
+    @Override
+    public void reportingEntryPublished(TestDescriptor testDescriptor, ReportEntry entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void fileEntryPublished(TestDescriptor testDescriptor, FileEntry file) {
-		delegate.fileEntryPublished(testDescriptor, file);
-	}
+    @Override
+    public void fileEntryPublished(TestDescriptor testDescriptor, FileEntry file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.condition;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Locale;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.logging.Logger;
@@ -43,115 +40,80 @@ import org.junit.platform.commons.util.StringUtils;
 @API(status = STABLE, since = "5.1")
 public enum OS {
 
-	/**
-	 * IBM AIX operating system.
-	 *
-	 * @since 5.3
-	 */
-	@API(status = STABLE, since = "5.3")
-	AIX,
+    /**
+     * IBM AIX operating system.
+     *
+     * @since 5.3
+     */
+    @API(status = STABLE, since = "5.3")
+    AIX,
+    /**
+     * FreeBSD operating system.
+     *
+     * @since 5.9
+     */
+    @API(status = STABLE, since = "5.9")
+    FREEBSD,
+    /**
+     * Linux-based operating system.
+     */
+    LINUX,
+    /**
+     * Apple Macintosh operating system (e.g., macOS).
+     */
+    MAC,
+    /**
+     * OpenBSD operating system.
+     *
+     * @since 5.9
+     */
+    @API(status = STABLE, since = "5.9")
+    OPENBSD,
+    /**
+     * Oracle Solaris operating system.
+     */
+    SOLARIS,
+    /**
+     * Microsoft Windows operating system.
+     */
+    WINDOWS,
+    /**
+     * An operating system other than {@link #AIX}, {@link #FREEBSD}, {@link #LINUX},
+     * {@link #MAC}, {@link #OPENBSD}, {@link #SOLARIS}, or {@link #WINDOWS}.
+     */
+    OTHER;
 
-	/**
-	 * FreeBSD operating system.
-	 *
-	 * @since 5.9
-	 */
-	@API(status = STABLE, since = "5.9")
-	FREEBSD,
+    private static final Logger logger = LoggerFactory.getLogger(OS.class);
 
-	/**
-	 * Linux-based operating system.
-	 */
-	LINUX,
+    @Nullable
+    private static final OS CURRENT_OS = determineCurrentOs();
 
-	/**
-	 * Apple Macintosh operating system (e.g., macOS).
-	 */
-	MAC,
+    /**
+     * {@return the current operating system, if known; otherwise, {@code null}}
+     *
+     * @since 5.9
+     */
+    @API(status = STABLE, since = "5.10")
+    @Nullable
+    public static OS current() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * OpenBSD operating system.
-	 *
-	 * @since 5.9
-	 */
-	@API(status = STABLE, since = "5.9")
-	OPENBSD,
+    @Nullable
+    private static OS determineCurrentOs() {
+        return parse(System.getProperty("os.name"));
+    }
 
-	/**
-	 * Oracle Solaris operating system.
-	 */
-	SOLARIS,
+    @Nullable
+    static OS parse(String osName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Microsoft Windows operating system.
-	 */
-	WINDOWS,
-
-	/**
-	 * An operating system other than {@link #AIX}, {@link #FREEBSD}, {@link #LINUX},
-	 * {@link #MAC}, {@link #OPENBSD}, {@link #SOLARIS}, or {@link #WINDOWS}.
-	 */
-	OTHER;
-
-	private static final Logger logger = LoggerFactory.getLogger(OS.class);
-
-	private static final @Nullable OS CURRENT_OS = determineCurrentOs();
-
-	/**
-	 * {@return the current operating system, if known; otherwise, {@code null}}
-	 *
-	 * @since 5.9
-	 */
-	@API(status = STABLE, since = "5.10")
-	public static @Nullable OS current() {
-		return CURRENT_OS;
-	}
-
-	private static @Nullable OS determineCurrentOs() {
-		return parse(System.getProperty("os.name"));
-	}
-
-	static @Nullable OS parse(String osName) {
-		if (StringUtils.isBlank(osName)) {
-			logger.debug(
-				() -> "JVM system property 'os.name' is undefined. It is therefore not possible to detect the current OS.");
-
-			// null signals that the current OS is "unknown"
-			return null;
-		}
-
-		osName = osName.toLowerCase(Locale.ENGLISH);
-
-		if (osName.contains("aix")) {
-			return AIX;
-		}
-		if (osName.contains("freebsd")) {
-			return FREEBSD;
-		}
-		if (osName.contains("linux")) {
-			return LINUX;
-		}
-		if (osName.contains("mac")) {
-			return MAC;
-		}
-		if (osName.contains("openbsd")) {
-			return OPENBSD;
-		}
-		if (osName.contains("sunos") || osName.contains("solaris")) {
-			return SOLARIS;
-		}
-		if (osName.contains("win")) {
-			return WINDOWS;
-		}
-		return OTHER;
-	}
-
-	/**
-	 * {@return {@code true} if <em>this</em> {@code OS} is known to be the
-	 * operating system on which the current JVM is executing}
-	 */
-	public boolean isCurrentOs() {
-		return this == CURRENT_OS;
-	}
-
+    /**
+     * {@return {@code true} if <em>this</em> {@code OS} is known to be the
+     * operating system on which the current JVM is executing}
+     */
+    public boolean isCurrentOs() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,28 +7,20 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.util.Optional;
-
 import org.junit.platform.commons.util.PackageUtils;
-
 import picocli.CommandLine;
 
 class ManifestVersionProvider implements CommandLine.IVersionProvider {
 
-	public static Optional<String> getImplementationVersion() {
-		return PackageUtils.getModuleOrImplementationVersion(ManifestVersionProvider.class);
-	}
+    public static Optional<String> getImplementationVersion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String[] getVersion() {
-		return new String[] { //
-				"@|bold JUnit Platform Console Launcher %s|@".formatted(getImplementationVersion().orElse("<unknown>")), //
-				"JVM: ${java.version} (${java.vendor} ${java.vm.name} ${java.vm.version})", //
-				"OS: ${os.name} ${os.version} ${os.arch}" //
-		};
-	}
-
+    @Override
+    public String[] getVersion() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

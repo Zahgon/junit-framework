@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.execution;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.jupiter.api.extension.TestInstantiationAwareExtension.ExtensionContextScope.TEST_METHOD;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestInstantiationAwareExtension;
@@ -29,36 +27,31 @@ import org.junit.jupiter.engine.config.JupiterConfiguration;
 @API(status = INTERNAL, since = "5.12")
 public interface ExtensionContextSupplier {
 
-	static ExtensionContextSupplier create(ExtensionContext currentExtensionContext,
-			ExtensionContext legacyExtensionContext, JupiterConfiguration configuration) {
-		if (currentExtensionContext == legacyExtensionContext
-				|| configuration.getDefaultTestInstantiationExtensionContextScope() == TEST_METHOD) {
-			return __ -> currentExtensionContext;
-		}
-		return new ScopeBasedExtensionContextSupplier(currentExtensionContext, legacyExtensionContext);
-	}
+    static ExtensionContextSupplier create(ExtensionContext currentExtensionContext, ExtensionContext legacyExtensionContext, JupiterConfiguration configuration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	ExtensionContext get(TestInstantiationAwareExtension extension);
+    ExtensionContext get(TestInstantiationAwareExtension extension);
 
-	class ScopeBasedExtensionContextSupplier implements ExtensionContextSupplier {
+    class ScopeBasedExtensionContextSupplier implements ExtensionContextSupplier {
 
-		private final ExtensionContext currentExtensionContext;
-		private final ExtensionContext legacyExtensionContext;
+        private final ExtensionContext currentExtensionContext;
 
-		private ScopeBasedExtensionContextSupplier(ExtensionContext currentExtensionContext,
-				ExtensionContext legacyExtensionContext) {
-			this.currentExtensionContext = currentExtensionContext;
-			this.legacyExtensionContext = legacyExtensionContext;
-		}
+        private final ExtensionContext legacyExtensionContext;
 
-		@Override
-		public ExtensionContext get(TestInstantiationAwareExtension extension) {
-			return isTestScoped(extension) ? currentExtensionContext : legacyExtensionContext;
-		}
+        private ScopeBasedExtensionContextSupplier(ExtensionContext currentExtensionContext, ExtensionContext legacyExtensionContext) {
+            this.currentExtensionContext = currentExtensionContext;
+            this.legacyExtensionContext = legacyExtensionContext;
+        }
 
-		private boolean isTestScoped(TestInstantiationAwareExtension extension) {
-			ExtensionContext rootContext = legacyExtensionContext.getRoot();
-			return extension.getTestInstantiationExtensionContextScope(rootContext) == TEST_METHOD;
-		}
-	}
+        @Override
+        public ExtensionContext get(TestInstantiationAwareExtension extension) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        private boolean isTestScoped(TestInstantiationAwareExtension extension) {
+            ExtensionContext rootContext = legacyExtensionContext.getRoot();
+            return extension.getTestInstantiationExtensionContextScope(rootContext) == TEST_METHOD;
+        }
+    }
 }

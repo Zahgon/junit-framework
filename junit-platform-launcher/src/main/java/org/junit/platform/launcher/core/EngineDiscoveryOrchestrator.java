@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static java.util.stream.Collectors.joining;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.junit.platform.engine.Filter.composeFilters;
 import static org.junit.platform.launcher.core.LauncherPhase.getDiscoveryIssueFailurePhase;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
@@ -22,7 +20,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.JUnitException;
 import org.junit.platform.commons.logging.Logger;
@@ -49,231 +46,200 @@ import org.junit.platform.launcher.core.LauncherDiscoveryResult.EngineResultInfo
 @API(status = INTERNAL, since = "1.7", consumers = { "org.junit.platform.testkit", "org.junit.platform.suite.engine" })
 public class EngineDiscoveryOrchestrator {
 
-	private static final Logger logger = LoggerFactory.getLogger(EngineDiscoveryOrchestrator.class);
+    private static final Logger logger = LoggerFactory.getLogger(EngineDiscoveryOrchestrator.class);
 
-	private final EngineDiscoveryResultValidator discoveryResultValidator = new EngineDiscoveryResultValidator();
-	private final Iterable<TestEngine> testEngines;
-	private final Collection<PostDiscoveryFilter> postDiscoveryFilters;
-	private final ListenerRegistry<LauncherDiscoveryListener> launcherDiscoveryListenerRegistry;
+    private final EngineDiscoveryResultValidator discoveryResultValidator = new EngineDiscoveryResultValidator();
 
-	public EngineDiscoveryOrchestrator(Iterable<TestEngine> testEngines,
-			Collection<PostDiscoveryFilter> postDiscoveryFilters) {
-		this(testEngines, postDiscoveryFilters, ListenerRegistry.forLauncherDiscoveryListeners());
-	}
+    private final Iterable<TestEngine> testEngines;
 
-	EngineDiscoveryOrchestrator(Iterable<TestEngine> testEngines, Collection<PostDiscoveryFilter> postDiscoveryFilters,
-			ListenerRegistry<LauncherDiscoveryListener> launcherDiscoveryListenerRegistry) {
-		this.testEngines = EngineIdValidator.validate(testEngines);
-		this.postDiscoveryFilters = postDiscoveryFilters;
-		this.launcherDiscoveryListenerRegistry = launcherDiscoveryListenerRegistry;
-	}
+    private final Collection<PostDiscoveryFilter> postDiscoveryFilters;
 
-	/**
-	 * Discovers tests for the supplied request using the configured test
-	 * engines.
-	 *
-	 * <p>Applies {@linkplain org.junit.platform.launcher.EngineFilter engine
-	 * filters} and {@linkplain PostDiscoveryFilter post-discovery filters} and
-	 * {@linkplain TestDescriptor#prune() prunes} the resulting test tree.
-	 */
-	public LauncherDiscoveryResult discover(LauncherDiscoveryRequest request) {
-		return discover(request, Optional.empty(), UniqueId::forEngine);
-	}
+    private final ListenerRegistry<LauncherDiscoveryListener> launcherDiscoveryListenerRegistry;
 
-	LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, LauncherPhase phase) {
-		return discover(request, Optional.of(phase), UniqueId::forEngine);
-	}
+    public EngineDiscoveryOrchestrator(Iterable<TestEngine> testEngines, Collection<PostDiscoveryFilter> postDiscoveryFilters) {
+        this(testEngines, postDiscoveryFilters, ListenerRegistry.forLauncherDiscoveryListeners());
+    }
 
-	/**
-	 * Discovers tests for the supplied request in the supplied phase using the
-	 * configured test engines to be used by the suite engine.
-	 *
-	 * <p>Applies {@linkplain org.junit.platform.launcher.EngineFilter engine
-	 * filters} and {@linkplain PostDiscoveryFilter post-discovery filters} and
-	 * {@linkplain TestDescriptor#prune() prunes} the resulting test tree.
-	 *
-	 * <p>Note: The test descriptors in the discovery result can safely be used
-	 * as non-root descriptors. Engine-test descriptor entries are pruned from
-	 * the returned result. As such execution by
-	 * {@link EngineExecutionOrchestrator} will not emit start or emit events
-	 * for engines without tests.
-	 */
-	public LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, UniqueId parentId) {
-		LauncherDiscoveryResult result = discover(request, Optional.empty(), parentId::appendEngine);
-		return result.withRetainedEngines(TestDescriptor::containsTests);
-	}
+    EngineDiscoveryOrchestrator(Iterable<TestEngine> testEngines, Collection<PostDiscoveryFilter> postDiscoveryFilters, ListenerRegistry<LauncherDiscoveryListener> launcherDiscoveryListenerRegistry) {
+        this.testEngines = EngineIdValidator.validate(testEngines);
+        this.postDiscoveryFilters = postDiscoveryFilters;
+        this.launcherDiscoveryListenerRegistry = launcherDiscoveryListenerRegistry;
+    }
 
-	private LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, Optional<LauncherPhase> phase,
-			Function<String, UniqueId> uniqueIdCreator) {
-		DiscoveryIssueCollector issueCollector = new DiscoveryIssueCollector(request.getConfigurationParameters());
-		LauncherDiscoveryListener listener = getLauncherDiscoveryListener(request, issueCollector);
-		LauncherDiscoveryRequest delegatingRequest = new DelegatingLauncherDiscoveryRequest(request) {
-			@Override
-			public LauncherDiscoveryListener getDiscoveryListener() {
-				return listener;
-			}
-		};
-		listener.launcherDiscoveryStarted(request);
-		LauncherDiscoveryResult discoveryResult;
-		try {
-			Map<TestEngine, EngineResultInfo> testEngineResults = discoverSafely(delegatingRequest, phase,
-				issueCollector, uniqueIdCreator);
-			discoveryResult = new LauncherDiscoveryResult(testEngineResults, request.getConfigurationParameters(),
-				request.getOutputDirectoryCreator());
-		}
-		finally {
-			listener.launcherDiscoveryFinished(request);
-		}
-		if (shouldReportDiscoveryIssues(request, phase)) {
-			reportDiscoveryIssues(discoveryResult);
-		}
-		return discoveryResult;
-	}
+    /**
+     * Discovers tests for the supplied request using the configured test
+     * engines.
+     *
+     * <p>Applies {@linkplain org.junit.platform.launcher.EngineFilter engine
+     * filters} and {@linkplain PostDiscoveryFilter post-discovery filters} and
+     * {@linkplain TestDescriptor#prune() prunes} the resulting test tree.
+     */
+    public LauncherDiscoveryResult discover(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static boolean shouldReportDiscoveryIssues(LauncherDiscoveryRequest request,
-			Optional<LauncherPhase> phase) {
-		ConfigurationParameters configurationParameters = request.getConfigurationParameters();
-		return getDiscoveryIssueFailurePhase(configurationParameters) //
-				.orElse(phase.orElse(null)) == LauncherPhase.DISCOVERY;
-	}
+    LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, LauncherPhase phase) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void reportDiscoveryIssues(LauncherDiscoveryResult discoveryResult) {
-		DiscoveryIssueException exception = null;
-		for (TestEngine testEngine : discoveryResult.getTestEngines()) {
-			EngineResultInfo engineResult = discoveryResult.getEngineResult(testEngine);
-			DiscoveryIssueNotifier discoveryIssueNotifier = engineResult.getDiscoveryIssueNotifier();
-			discoveryIssueNotifier.logCriticalIssues(testEngine);
-			discoveryIssueNotifier.logNonCriticalIssues(testEngine);
-			if (exception == null) {
-				exception = discoveryIssueNotifier.createExceptionForCriticalIssues(testEngine);
-			}
-		}
-		if (exception != null) {
-			throw exception;
-		}
-	}
+    /**
+     * Discovers tests for the supplied request in the supplied phase using the
+     * configured test engines to be used by the suite engine.
+     *
+     * <p>Applies {@linkplain org.junit.platform.launcher.EngineFilter engine
+     * filters} and {@linkplain PostDiscoveryFilter post-discovery filters} and
+     * {@linkplain TestDescriptor#prune() prunes} the resulting test tree.
+     *
+     * <p>Note: The test descriptors in the discovery result can safely be used
+     * as non-root descriptors. Engine-test descriptor entries are pruned from
+     * the returned result. As such execution by
+     * {@link EngineExecutionOrchestrator} will not emit start or emit events
+     * for engines without tests.
+     */
+    public LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, UniqueId parentId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Map<TestEngine, EngineResultInfo> discoverSafely(LauncherDiscoveryRequest request,
-			Optional<LauncherPhase> phase, DiscoveryIssueCollector issueCollector,
-			Function<String, UniqueId> uniqueIdCreator) {
-		Map<TestEngine, EngineResultInfo> testEngineDescriptors = new LinkedHashMap<>();
-		EngineFilterer engineFilterer = new EngineFilterer(request.getEngineFilters());
+    private LauncherDiscoveryResult discover(LauncherDiscoveryRequest request, Optional<LauncherPhase> phase, Function<String, UniqueId> uniqueIdCreator) {
+        DiscoveryIssueCollector issueCollector = new DiscoveryIssueCollector(request.getConfigurationParameters());
+        LauncherDiscoveryListener listener = getLauncherDiscoveryListener(request, issueCollector);
+        LauncherDiscoveryRequest delegatingRequest = new DelegatingLauncherDiscoveryRequest(request) {
 
-		for (TestEngine testEngine : this.testEngines) {
-			boolean engineIsExcluded = engineFilterer.isExcluded(testEngine);
+            @Override
+            public LauncherDiscoveryListener getDiscoveryListener() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        };
+        listener.launcherDiscoveryStarted(request);
+        LauncherDiscoveryResult discoveryResult;
+        try {
+            Map<TestEngine, EngineResultInfo> testEngineResults = discoverSafely(delegatingRequest, phase, issueCollector, uniqueIdCreator);
+            discoveryResult = new LauncherDiscoveryResult(testEngineResults, request.getConfigurationParameters(), request.getOutputDirectoryCreator());
+        } finally {
+            listener.launcherDiscoveryFinished(request);
+        }
+        if (shouldReportDiscoveryIssues(request, phase)) {
+            reportDiscoveryIssues(discoveryResult);
+        }
+        return discoveryResult;
+    }
 
-			if (engineIsExcluded) {
-				logger.debug(() -> "Test discovery for engine '%s' was skipped due to an EngineFilter%s.".formatted(
-					testEngine.getId(), phase.map(" in %s phase"::formatted).orElse("")));
-				continue;
-			}
+    private static boolean shouldReportDiscoveryIssues(LauncherDiscoveryRequest request, Optional<LauncherPhase> phase) {
+        ConfigurationParameters configurationParameters = request.getConfigurationParameters();
+        return //
+        getDiscoveryIssueFailurePhase(configurationParameters).orElse(phase.orElse(null)) == LauncherPhase.DISCOVERY;
+    }
 
-			logger.debug(() -> "Discovering tests%s in engine '%s'.".formatted(
-				phase.map(" during Launcher %s phase"::formatted).orElse(""), testEngine.getId()));
+    private static void reportDiscoveryIssues(LauncherDiscoveryResult discoveryResult) {
+        DiscoveryIssueException exception = null;
+        for (TestEngine testEngine : discoveryResult.getTestEngines()) {
+            EngineResultInfo engineResult = discoveryResult.getEngineResult(testEngine);
+            DiscoveryIssueNotifier discoveryIssueNotifier = engineResult.getDiscoveryIssueNotifier();
+            discoveryIssueNotifier.logCriticalIssues(testEngine);
+            discoveryIssueNotifier.logNonCriticalIssues(testEngine);
+            if (exception == null) {
+                exception = discoveryIssueNotifier.createExceptionForCriticalIssues(testEngine);
+            }
+        }
+        if (exception != null) {
+            throw exception;
+        }
+    }
 
-			EngineResultInfo engineResult = discoverEngineRoot(testEngine, request, issueCollector, uniqueIdCreator);
-			testEngineDescriptors.put(testEngine, engineResult);
-		}
+    private Map<TestEngine, EngineResultInfo> discoverSafely(LauncherDiscoveryRequest request, Optional<LauncherPhase> phase, DiscoveryIssueCollector issueCollector, Function<String, UniqueId> uniqueIdCreator) {
+        Map<TestEngine, EngineResultInfo> testEngineDescriptors = new LinkedHashMap<>();
+        EngineFilterer engineFilterer = new EngineFilterer(request.getEngineFilters());
+        for (TestEngine testEngine : this.testEngines) {
+            boolean engineIsExcluded = engineFilterer.isExcluded(testEngine);
+            if (engineIsExcluded) {
+                logger.debug(() -> "Test discovery for engine '%s' was skipped due to an EngineFilter%s.".formatted(testEngine.getId(), phase.map(" in %s phase"::formatted).orElse("")));
+                continue;
+            }
+            logger.debug(() -> "Discovering tests%s in engine '%s'.".formatted(phase.map(" during Launcher %s phase"::formatted).orElse(""), testEngine.getId()));
+            EngineResultInfo engineResult = discoverEngineRoot(testEngine, request, issueCollector, uniqueIdCreator);
+            testEngineDescriptors.put(testEngine, engineResult);
+        }
+        engineFilterer.performSanityChecks();
+        List<PostDiscoveryFilter> filters = new ArrayList<>(postDiscoveryFilters);
+        filters.addAll(request.getPostDiscoveryFilters());
+        applyPostDiscoveryFilters(testEngineDescriptors, filters);
+        prune(testEngineDescriptors);
+        return testEngineDescriptors;
+    }
 
-		engineFilterer.performSanityChecks();
+    private EngineResultInfo discoverEngineRoot(TestEngine testEngine, LauncherDiscoveryRequest request, DiscoveryIssueCollector issueCollector, Function<String, UniqueId> uniqueIdCreator) {
+        UniqueId uniqueEngineId = uniqueIdCreator.apply(testEngine.getId());
+        LauncherDiscoveryListener listener = request.getDiscoveryListener();
+        try {
+            listener.engineDiscoveryStarted(uniqueEngineId);
+            EngineIdValidator.validateReservedPrefix(testEngine, uniqueEngineId, issueCollector);
+            TestDescriptor engineRoot = testEngine.discover(request, uniqueEngineId);
+            discoveryResultValidator.validate(testEngine, engineRoot);
+            listener.engineDiscoveryFinished(uniqueEngineId, EngineDiscoveryResult.successful());
+            return EngineResultInfo.completed(engineRoot, issueCollector.toNotifier());
+        } catch (Throwable throwable) {
+            UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
+            JUnitException cause = null;
+            if (throwable instanceof LinkageError error) {
+                cause = ClasspathAlignmentChecker.check(error).orElse(null);
+            }
+            if (cause == null) {
+                String message = "TestEngine with ID '%s' failed to discover tests".formatted(testEngine.getId());
+                cause = new JUnitException(message, throwable);
+            }
+            listener.engineDiscoveryFinished(uniqueEngineId, EngineDiscoveryResult.failed(cause));
+            return EngineResultInfo.errored(new EngineDescriptor(uniqueEngineId, testEngine.getId()), issueCollector.toNotifier(), cause);
+        }
+    }
 
-		List<PostDiscoveryFilter> filters = new ArrayList<>(postDiscoveryFilters);
-		filters.addAll(request.getPostDiscoveryFilters());
+    LauncherDiscoveryListener getLauncherDiscoveryListener(LauncherDiscoveryRequest discoveryRequest, DiscoveryIssueCollector issueCollector) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		applyPostDiscoveryFilters(testEngineDescriptors, filters);
-		prune(testEngineDescriptors);
+    private void applyPostDiscoveryFilters(Map<TestEngine, EngineResultInfo> testEngineDescriptors, List<PostDiscoveryFilter> filters) {
+        Filter<TestDescriptor> postDiscoveryFilter = composeFilters(filters);
+        Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason = new LinkedHashMap<>();
+        TestDescriptor.Visitor removeExcludedTestDescriptors = descriptor -> {
+            FilterResult filterResult = postDiscoveryFilter.apply(descriptor);
+            if (!descriptor.isRoot() && isExcluded(descriptor, filterResult)) {
+                populateExclusionReasonInMap(filterResult.getReason(), descriptor, excludedTestDescriptorsByReason);
+                descriptor.removeFromHierarchy();
+            }
+        };
+        acceptInAllTestEngines(testEngineDescriptors, removeExcludedTestDescriptors);
+        logTestDescriptorExclusionReasons(excludedTestDescriptorsByReason);
+    }
 
-		return testEngineDescriptors;
-	}
+    private void populateExclusionReasonInMap(Optional<String> reason, TestDescriptor testDescriptor, Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason) {
+        excludedTestDescriptorsByReason.computeIfAbsent(reason.orElse("Unknown"), __ -> new ArrayList<>()).add(testDescriptor);
+    }
 
-	private EngineResultInfo discoverEngineRoot(TestEngine testEngine, LauncherDiscoveryRequest request,
-			DiscoveryIssueCollector issueCollector, Function<String, UniqueId> uniqueIdCreator) {
-		UniqueId uniqueEngineId = uniqueIdCreator.apply(testEngine.getId());
-		LauncherDiscoveryListener listener = request.getDiscoveryListener();
-		try {
-			listener.engineDiscoveryStarted(uniqueEngineId);
-			EngineIdValidator.validateReservedPrefix(testEngine, uniqueEngineId, issueCollector);
-			TestDescriptor engineRoot = testEngine.discover(request, uniqueEngineId);
-			discoveryResultValidator.validate(testEngine, engineRoot);
-			listener.engineDiscoveryFinished(uniqueEngineId, EngineDiscoveryResult.successful());
-			return EngineResultInfo.completed(engineRoot, issueCollector.toNotifier());
-		}
-		catch (Throwable throwable) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
-			JUnitException cause = null;
-			if (throwable instanceof LinkageError error) {
-				cause = ClasspathAlignmentChecker.check(error).orElse(null);
-			}
-			if (cause == null) {
-				String message = "TestEngine with ID '%s' failed to discover tests".formatted(testEngine.getId());
-				cause = new JUnitException(message, throwable);
-			}
-			listener.engineDiscoveryFinished(uniqueEngineId, EngineDiscoveryResult.failed(cause));
-			return EngineResultInfo.errored(new EngineDescriptor(uniqueEngineId, testEngine.getId()),
-				issueCollector.toNotifier(), cause);
-		}
-	}
+    private void logTestDescriptorExclusionReasons(Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason) {
+        excludedTestDescriptorsByReason.forEach((exclusionReason, testDescriptors) -> {
+            String displayNames = testDescriptors.stream().map(TestDescriptor::getDisplayName).collect(joining(", "));
+            long containerCount = testDescriptors.stream().filter(TestDescriptor::isContainer).count();
+            long methodCount = testDescriptors.stream().filter(TestDescriptor::isTest).count();
+            logger.config(() -> "%d containers and %d tests were %s".formatted(containerCount, methodCount, exclusionReason));
+            logger.debug(() -> "The following containers and tests were %s: %s".formatted(exclusionReason, displayNames));
+        });
+    }
 
-	LauncherDiscoveryListener getLauncherDiscoveryListener(LauncherDiscoveryRequest discoveryRequest,
-			DiscoveryIssueCollector issueCollector) {
-		var delegate = ListenerRegistry.copyOf(launcherDiscoveryListenerRegistry) //
-				.add(discoveryRequest.getDiscoveryListener()) //
-				.add(issueCollector) //
-				.getCompositeListener();
-		return new DiscoveryIssueReportingDiscoveryListener(delegate);
-	}
+    /**
+     * Prune all branches in the tree of {@link TestDescriptor TestDescriptors}
+     * that do not have executable tests.
+     *
+     * <p>If a {@link TestEngine} ends up with no {@code TestDescriptors} after
+     * pruning, it will <strong>not</strong> be removed.
+     */
+    private void prune(Map<TestEngine, EngineResultInfo> testEngineResults) {
+        acceptInAllTestEngines(testEngineResults, TestDescriptor::prune);
+    }
 
-	private void applyPostDiscoveryFilters(Map<TestEngine, EngineResultInfo> testEngineDescriptors,
-			List<PostDiscoveryFilter> filters) {
-		Filter<TestDescriptor> postDiscoveryFilter = composeFilters(filters);
-		Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason = new LinkedHashMap<>();
-		TestDescriptor.Visitor removeExcludedTestDescriptors = descriptor -> {
-			FilterResult filterResult = postDiscoveryFilter.apply(descriptor);
-			if (!descriptor.isRoot() && isExcluded(descriptor, filterResult)) {
-				populateExclusionReasonInMap(filterResult.getReason(), descriptor, excludedTestDescriptorsByReason);
-				descriptor.removeFromHierarchy();
-			}
-		};
-		acceptInAllTestEngines(testEngineDescriptors, removeExcludedTestDescriptors);
-		logTestDescriptorExclusionReasons(excludedTestDescriptorsByReason);
-	}
+    private boolean isExcluded(TestDescriptor descriptor, FilterResult filterResult) {
+        return descriptor.getChildren().isEmpty() && filterResult.excluded();
+    }
 
-	private void populateExclusionReasonInMap(Optional<String> reason, TestDescriptor testDescriptor,
-			Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason) {
-		excludedTestDescriptorsByReason.computeIfAbsent(reason.orElse("Unknown"), __ -> new ArrayList<>()).add(
-			testDescriptor);
-	}
-
-	private void logTestDescriptorExclusionReasons(Map<String, List<TestDescriptor>> excludedTestDescriptorsByReason) {
-		excludedTestDescriptorsByReason.forEach((exclusionReason, testDescriptors) -> {
-			String displayNames = testDescriptors.stream().map(TestDescriptor::getDisplayName).collect(joining(", "));
-			long containerCount = testDescriptors.stream().filter(TestDescriptor::isContainer).count();
-			long methodCount = testDescriptors.stream().filter(TestDescriptor::isTest).count();
-			logger.config(
-				() -> "%d containers and %d tests were %s".formatted(containerCount, methodCount, exclusionReason));
-			logger.debug(
-				() -> "The following containers and tests were %s: %s".formatted(exclusionReason, displayNames));
-		});
-	}
-
-	/**
-	 * Prune all branches in the tree of {@link TestDescriptor TestDescriptors}
-	 * that do not have executable tests.
-	 *
-	 * <p>If a {@link TestEngine} ends up with no {@code TestDescriptors} after
-	 * pruning, it will <strong>not</strong> be removed.
-	 */
-	private void prune(Map<TestEngine, EngineResultInfo> testEngineResults) {
-		acceptInAllTestEngines(testEngineResults, TestDescriptor::prune);
-	}
-
-	private boolean isExcluded(TestDescriptor descriptor, FilterResult filterResult) {
-		return descriptor.getChildren().isEmpty() && filterResult.excluded();
-	}
-
-	private void acceptInAllTestEngines(Map<TestEngine, EngineResultInfo> testEngineResults,
-			TestDescriptor.Visitor visitor) {
-		testEngineResults.values().forEach(result -> result.getRootDescriptor().accept(visitor));
-	}
-
+    private void acceptInAllTestEngines(Map<TestEngine, EngineResultInfo> testEngineResults, TestDescriptor.Visitor visitor) {
+        testEngineResults.values().forEach(result -> result.getRootDescriptor().accept(visitor));
+    }
 }

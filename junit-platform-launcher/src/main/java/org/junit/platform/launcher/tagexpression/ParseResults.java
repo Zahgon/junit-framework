@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import java.util.Optional;
@@ -17,26 +16,15 @@ import java.util.Optional;
  */
 class ParseResults {
 
-	private ParseResults() {
-		/* no-op */
-	}
+    private ParseResults() {
+        /* no-op */
+    }
 
-	static ParseResult success(TagExpression tagExpression) {
-		return new ParseResult() {
-			@Override
-			public Optional<TagExpression> tagExpression() {
-				return Optional.of(tagExpression);
-			}
-		};
-	}
+    static ParseResult success(TagExpression tagExpression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static ParseResult error(String errorMessage) {
-		return new ParseResult() {
-			@Override
-			public Optional<String> errorMessage() {
-				return Optional.of(errorMessage);
-			}
-		};
-	}
-
+    static ParseResult error(String errorMessage) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

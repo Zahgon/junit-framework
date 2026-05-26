@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import static java.util.Collections.emptyList;
-
 import java.util.List;
-
 import org.junit.platform.commons.util.ToStringBuilder;
 
 /**
@@ -23,38 +20,38 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 class NopLock implements ResourceLock {
 
-	static final ResourceLock INSTANCE = new NopLock();
+    static final ResourceLock INSTANCE = new NopLock();
 
-	private NopLock() {
-	}
+    private NopLock() {
+    }
 
-	@Override
-	public List<ExclusiveResource> getResources() {
-		return emptyList();
-	}
+    @Override
+    public List<ExclusiveResource> getResources() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean tryAcquire() {
-		return true;
-	}
+    @Override
+    public boolean tryAcquire() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ResourceLock acquire() {
-		return this;
-	}
+    @Override
+    public ResourceLock acquire() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void release() {
-		// nothing to do
-	}
+    @Override
+    public void release() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isExclusive() {
-		return false;
-	}
+    @Override
+    public boolean isExclusive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).toString();
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

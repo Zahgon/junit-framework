@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.config;
 
 import java.util.Optional;
-
 import org.junit.platform.engine.ConfigurationParameters;
 
 /**
@@ -19,10 +17,9 @@ import org.junit.platform.engine.ConfigurationParameters;
  */
 interface ConfigurationParameterConverter<T> {
 
-	default T getOrDefault(ConfigurationParameters configParams, String key, T defaultValue) {
-		return get(configParams, key).orElse(defaultValue);
-	}
+    default T getOrDefault(ConfigurationParameters configParams, String key, T defaultValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<T> get(ConfigurationParameters configurationParameters, String key);
-
+    Optional<T> get(ConfigurationParameters configurationParameters, String key);
 }

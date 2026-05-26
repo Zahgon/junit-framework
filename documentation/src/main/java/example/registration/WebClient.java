@@ -7,18 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package example.registration;
 
 public class WebClient implements AutoCloseable {
 
-	public WebResponse get(String string) {
-		return new WebResponse();
-	}
+    public WebResponse get(String string) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void close() {
-		/* no-op for demo */
-	}
-
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

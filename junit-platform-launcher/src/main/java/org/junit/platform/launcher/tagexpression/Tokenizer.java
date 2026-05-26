@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import static java.util.regex.Pattern.CASE_INSENSITIVE;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,19 +21,9 @@ import org.jspecify.annotations.Nullable;
  */
 class Tokenizer {
 
-	private static final Pattern PATTERN = Pattern.compile("\\s*(?:(?:any|none)\\(\\)|[()!|&]|[^\\s()!|&]+)",
-		CASE_INSENSITIVE);
+    private static final Pattern PATTERN = Pattern.compile("\\s*(?:(?:any|none)\\(\\)|[()!|&]|[^\\s()!|&]+)", CASE_INSENSITIVE);
 
-	List<Token> tokenize(@Nullable String infixTagExpression) {
-		if (infixTagExpression == null) {
-			return List.of();
-		}
-		List<Token> parts = new ArrayList<>();
-		Matcher matcher = PATTERN.matcher(infixTagExpression);
-		while (matcher.find()) {
-			parts.add(new Token(matcher.start(), matcher.group()));
-		}
-		return List.copyOf(parts);
-	}
-
+    List<Token> tokenize(@Nullable String infixTagExpression) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

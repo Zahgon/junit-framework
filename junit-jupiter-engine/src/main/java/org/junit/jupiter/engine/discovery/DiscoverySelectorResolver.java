@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.engine.config.JupiterConfiguration;
 import org.junit.jupiter.engine.descriptor.JupiterEngineDescriptor;
@@ -37,32 +35,29 @@ import org.junit.platform.engine.support.discovery.EngineDiscoveryRequestResolve
 @API(status = INTERNAL, since = "5.0")
 public class DiscoverySelectorResolver {
 
-	private static final EngineDiscoveryRequestResolver<JupiterEngineDescriptor> resolver = EngineDiscoveryRequestResolver.<JupiterEngineDescriptor> builder() //
-			.addClassContainerSelectorResolverWithContext(
-				ctx -> new TestClassPredicates(ctx.getIssueReporter()).looksLikeNestedOrStandaloneTestClass) //
-			.addSelectorResolver(ctx -> new ClassSelectorResolver(ctx.getClassNameFilter(), getConfiguration(ctx),
-				ctx.getIssueReporter())) //
-			.addSelectorResolver(ctx -> new MethodSelectorResolver(getConfiguration(ctx), ctx.getIssueReporter())) //
-			.addTestDescriptorVisitor(ctx -> TestDescriptor.Visitor.composite( //
-				new ClassOrderingVisitor(getConfiguration(ctx), ctx.getIssueReporter()), //
-				new MethodOrderingVisitor(getConfiguration(ctx), ctx.getIssueReporter()), //
-				descriptor -> {
-					if (descriptor instanceof Validatable validatable) {
-						validatable.validate(ctx.getIssueReporter());
-					}
-				})) //
-			.build();
+    private static final EngineDiscoveryRequestResolver<JupiterEngineDescriptor> resolver = //
+    EngineDiscoveryRequestResolver.<JupiterEngineDescriptor>builder().addClassContainerSelectorResolverWithContext(//
+    ctx -> new TestClassPredicates(ctx.getIssueReporter()).looksLikeNestedOrStandaloneTestClass).addSelectorResolver(ctx -> new ClassSelectorResolver(ctx.getClassNameFilter(), getConfiguration(ctx), //
+    ctx.getIssueReporter())).addSelectorResolver(//
+    ctx -> new MethodSelectorResolver(getConfiguration(ctx), ctx.getIssueReporter())).addTestDescriptorVisitor(ctx -> //
+    TestDescriptor.Visitor.//
+    composite(//
+    new ClassOrderingVisitor(getConfiguration(ctx), ctx.getIssueReporter()), //
+    new MethodOrderingVisitor(getConfiguration(ctx), ctx.getIssueReporter()), descriptor -> {
+        if (descriptor instanceof Validatable validatable) {
+            validatable.validate(ctx.getIssueReporter());
+        }
+    })).//
+    build();
 
-	private static JupiterConfiguration getConfiguration(InitializationContext<JupiterEngineDescriptor> context) {
-		return context.getEngineDescriptor().getConfiguration();
-	}
+    private static JupiterConfiguration getConfiguration(InitializationContext<JupiterEngineDescriptor> context) {
+        return context.getEngineDescriptor().getConfiguration();
+    }
 
-	public static void resolveSelectors(EngineDiscoveryRequest request, JupiterEngineDescriptor engineDescriptor,
-			DiscoveryIssueReporter issueReporter) {
-		resolver.resolve(request, engineDescriptor, issueReporter);
-	}
+    public static void resolveSelectors(EngineDiscoveryRequest request, JupiterEngineDescriptor engineDescriptor, DiscoveryIssueReporter issueReporter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private DiscoverySelectorResolver() {
-	}
-
+    private DiscoverySelectorResolver() {
+    }
 }

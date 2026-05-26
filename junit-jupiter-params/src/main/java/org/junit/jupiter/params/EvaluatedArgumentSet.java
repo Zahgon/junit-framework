@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.IntUnaryOperator;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Named;
 import org.junit.jupiter.params.provider.Arguments;
@@ -32,91 +30,86 @@ import org.junit.platform.commons.util.Preconditions;
  */
 class EvaluatedArgumentSet {
 
-	static EvaluatedArgumentSet allOf(Arguments arguments) {
-		@Nullable
-		Object[] all = arguments.get();
-		return create(all, all, arguments);
-	}
+    static EvaluatedArgumentSet allOf(Arguments arguments) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static EvaluatedArgumentSet of(Arguments arguments, IntUnaryOperator consumedLengthComputer) {
-		@Nullable
-		Object[] all = arguments.get();
-		@Nullable
-		Object[] consumed = dropSurplus(all, consumedLengthComputer.applyAsInt(all.length));
-		return create(all, consumed, arguments);
-	}
+    static EvaluatedArgumentSet of(Arguments arguments, IntUnaryOperator consumedLengthComputer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static EvaluatedArgumentSet create(@Nullable Object[] all, @Nullable Object[] consumed,
-			Arguments arguments) {
-		return new EvaluatedArgumentSet(all, consumed, determineName(arguments));
-	}
+    private static EvaluatedArgumentSet create(@Nullable Object[] all, @Nullable Object[] consumed, Arguments arguments) {
+        return new EvaluatedArgumentSet(all, consumed, determineName(arguments));
+    }
 
-	private final @Nullable Object[] all;
-	private final @Nullable Object[] consumed;
-	private final Optional<String> name;
+    @Nullable
+    private final Object[] all;
 
-	private EvaluatedArgumentSet(@Nullable Object[] all, @Nullable Object[] consumed, Optional<String> name) {
-		this.all = all;
-		this.consumed = consumed;
-		this.name = name;
-	}
+    @Nullable
+    private final Object[] consumed;
 
-	int getTotalLength() {
-		return this.all.length;
-	}
+    private final Optional<String> name;
 
-	@Nullable
-	Object[] getAllPayloads() {
-		return extractFromNamed(this.all, Named::getPayload);
-	}
+    private EvaluatedArgumentSet(@Nullable Object[] all, @Nullable Object[] consumed, Optional<String> name) {
+        this.all = all;
+        this.consumed = consumed;
+        this.name = name;
+    }
 
-	int getConsumedLength() {
-		return this.consumed.length;
-	}
+    int getTotalLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Nullable
-	Object[] getConsumedArguments() {
-		return this.consumed;
-	}
+    @Nullable
+    Object[] getAllPayloads() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Nullable
-	Object[] getConsumedPayloads() {
-		return extractFromNamed(this.consumed, Named::getPayload);
-	}
+    int getConsumedLength() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Nullable
-	Object getConsumedPayload(int index) {
-		return extractFromNamed(this.consumed[index], Named::getPayload);
-	}
+    @Nullable
+    Object[] getConsumedArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	Optional<String> getName() {
-		return this.name;
-	}
+    @Nullable
+    Object[] getConsumedPayloads() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static @Nullable Object[] dropSurplus(@Nullable Object[] arguments, int newLength) {
-		Preconditions.condition(newLength <= arguments.length,
-			() -> "New length %d must be less than or equal to the total length %d".formatted(newLength,
-				arguments.length));
-		return arguments.length > newLength ? Arrays.copyOf(arguments, newLength) : arguments;
-	}
+    @Nullable
+    Object getConsumedPayload(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static Optional<String> determineName(Arguments arguments) {
-		if (arguments instanceof ArgumentSet set) {
-			return Optional.of(set.getName());
-		}
-		return Optional.empty();
-	}
+    Optional<String> getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static @Nullable Object[] extractFromNamed(@Nullable Object[] arguments,
-			Function<Named<?>, @Nullable Object> mapper) {
-		return Arrays.stream(arguments) //
-				.map(argument -> extractFromNamed(argument, mapper)) //
-				.toArray();
-	}
+    @Nullable
+    private static Object[] dropSurplus(@Nullable Object[] arguments, int newLength) {
+        Preconditions.condition(newLength <= arguments.length, () -> "New length %d must be less than or equal to the total length %d".formatted(newLength, arguments.length));
+        return arguments.length > newLength ? Arrays.copyOf(arguments, newLength) : arguments;
+    }
 
-	private static @Nullable Object extractFromNamed(@Nullable Object argument,
-			Function<Named<?>, @Nullable Object> mapper) {
-		return argument instanceof Named<?> named ? mapper.apply(named) : argument;
-	}
+    private static Optional<String> determineName(Arguments arguments) {
+        if (arguments instanceof ArgumentSet set) {
+            return Optional.of(set.getName());
+        }
+        return Optional.empty();
+    }
 
+    @Nullable
+    private static Object[] extractFromNamed(@Nullable Object[] arguments, Function<Named<?>, @Nullable Object> mapper) {
+        return //
+        Arrays.stream(arguments).map(//
+        argument -> extractFromNamed(argument, mapper)).toArray();
+    }
+
+    @Nullable
+    private static Object extractFromNamed(@Nullable Object argument, Function<Named<?>, @Nullable Object> mapper) {
+        return argument instanceof Named<?> named ? mapper.apply(named) : argument;
+    }
 }

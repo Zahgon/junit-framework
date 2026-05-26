@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.reporting.legacy.xml;
 
 import static java.util.Objects.requireNonNull;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Writer;
@@ -20,9 +18,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.ZoneId;
-
 import javax.xml.stream.XMLStreamException;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.TestExecutionResult;
@@ -47,93 +43,86 @@ import org.junit.platform.launcher.TestPlan;
 @API(status = STABLE, since = "1.7")
 public class LegacyXmlReportGeneratingListener implements TestExecutionListener {
 
-	private final Path reportsDir;
-	private final PrintWriter out;
-	private final Clock clock;
+    private final Path reportsDir;
 
-	private @Nullable XmlReportData reportData;
+    private final PrintWriter out;
 
-	public LegacyXmlReportGeneratingListener(Path reportsDir, PrintWriter out) {
-		this(reportsDir, out, Clock.system(ZoneId.systemDefault()));
-	}
+    private final Clock clock;
 
-	// For tests only
-	LegacyXmlReportGeneratingListener(String reportsDir, PrintWriter out, Clock clock) {
-		this(Path.of(reportsDir), out, clock);
-	}
+    @Nullable
+    private XmlReportData reportData;
 
-	private LegacyXmlReportGeneratingListener(Path reportsDir, PrintWriter out, Clock clock) {
-		this.reportsDir = reportsDir;
-		this.out = out;
-		this.clock = clock;
-	}
+    public LegacyXmlReportGeneratingListener(Path reportsDir, PrintWriter out) {
+        this(reportsDir, out, Clock.system(ZoneId.systemDefault()));
+    }
 
-	@Override
-	public void testPlanExecutionStarted(TestPlan testPlan) {
-		this.reportData = new XmlReportData(testPlan, clock);
-		try {
-			Files.createDirectories(this.reportsDir);
-		}
-		catch (IOException e) {
-			printException("Could not create reports directory: " + this.reportsDir, e);
-		}
-	}
+    // For tests only
+    LegacyXmlReportGeneratingListener(String reportsDir, PrintWriter out, Clock clock) {
+        this(Path.of(reportsDir), out, clock);
+    }
 
-	@Override
-	public void testPlanExecutionFinished(TestPlan testPlan) {
-		this.reportData = null;
-	}
+    private LegacyXmlReportGeneratingListener(Path reportsDir, PrintWriter out, Clock clock) {
+        this.reportsDir = reportsDir;
+        this.out = out;
+        this.clock = clock;
+    }
 
-	@Override
-	public void executionSkipped(TestIdentifier testIdentifier, String reason) {
-		requiredReportData().markSkipped(testIdentifier, reason);
-		writeXmlReportInCaseOfRoot(testIdentifier);
-	}
+    @Override
+    public void testPlanExecutionStarted(TestPlan testPlan) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionStarted(TestIdentifier testIdentifier) {
-		requiredReportData().markStarted(testIdentifier);
-	}
+    @Override
+    public void testPlanExecutionFinished(TestPlan testPlan) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void reportingEntryPublished(TestIdentifier testIdentifier, ReportEntry entry) {
-		requiredReportData().addReportEntry(testIdentifier, entry);
-	}
+    @Override
+    public void executionSkipped(TestIdentifier testIdentifier, String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult result) {
-		requiredReportData().markFinished(testIdentifier, result);
-		writeXmlReportInCaseOfRoot(testIdentifier);
-	}
+    @Override
+    public void executionStarted(TestIdentifier testIdentifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void writeXmlReportInCaseOfRoot(TestIdentifier testIdentifier) {
-		if (isRoot(testIdentifier)) {
-			String rootName = testIdentifier.getUniqueIdObject().getSegments().get(0).getValue();
-			writeXmlReportSafely(testIdentifier, rootName);
-		}
-	}
+    @Override
+    public void reportingEntryPublished(TestIdentifier testIdentifier, ReportEntry entry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void writeXmlReportSafely(TestIdentifier testIdentifier, String rootName) {
-		Path xmlFile = this.reportsDir.resolve("TEST-" + rootName + ".xml");
-		try (Writer fileWriter = Files.newBufferedWriter(xmlFile)) {
-			new XmlReportWriter(requiredReportData()).writeXmlReport(testIdentifier, fileWriter);
-		}
-		catch (XMLStreamException | IOException e) {
-			printException("Could not write XML report: " + xmlFile, e);
-		}
-	}
+    @Override
+    public void executionFinished(TestIdentifier testIdentifier, TestExecutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private XmlReportData requiredReportData() {
-		return requireNonNull(this.reportData);
-	}
+    private void writeXmlReportInCaseOfRoot(TestIdentifier testIdentifier) {
+        if (isRoot(testIdentifier)) {
+            String rootName = testIdentifier.getUniqueIdObject().getSegments().get(0).getValue();
+            writeXmlReportSafely(testIdentifier, rootName);
+        }
+    }
 
-	private boolean isRoot(TestIdentifier testIdentifier) {
-		return testIdentifier.getParentIdObject().isEmpty();
-	}
+    private void writeXmlReportSafely(TestIdentifier testIdentifier, String rootName) {
+        Path xmlFile = this.reportsDir.resolve("TEST-" + rootName + ".xml");
+        try (Writer fileWriter = Files.newBufferedWriter(xmlFile)) {
+            new XmlReportWriter(requiredReportData()).writeXmlReport(testIdentifier, fileWriter);
+        } catch (XMLStreamException | IOException e) {
+            printException("Could not write XML report: " + xmlFile, e);
+        }
+    }
 
-	private void printException(String message, Exception exception) {
-		out.println(message);
-		exception.printStackTrace(out);
-	}
+    private XmlReportData requiredReportData() {
+        return requireNonNull(this.reportData);
+    }
 
+    private boolean isRoot(TestIdentifier testIdentifier) {
+        return testIdentifier.getParentIdObject().isEmpty();
+    }
+
+    private void printException(String message, Exception exception) {
+        out.println(message);
+        exception.printStackTrace(out);
+    }
 }

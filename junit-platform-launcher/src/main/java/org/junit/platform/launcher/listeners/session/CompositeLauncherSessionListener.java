@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.listeners.session;
 
 import static org.junit.platform.commons.util.CollectionUtils.forEachInReverseOrder;
-
 import java.util.List;
-
 import org.junit.platform.launcher.LauncherSession;
 import org.junit.platform.launcher.LauncherSessionListener;
 
@@ -23,19 +20,19 @@ import org.junit.platform.launcher.LauncherSessionListener;
  */
 class CompositeLauncherSessionListener implements LauncherSessionListener {
 
-	private final List<LauncherSessionListener> listeners;
+    private final List<LauncherSessionListener> listeners;
 
-	CompositeLauncherSessionListener(List<LauncherSessionListener> listeners) {
-		this.listeners = List.copyOf(listeners);
-	}
+    CompositeLauncherSessionListener(List<LauncherSessionListener> listeners) {
+        this.listeners = List.copyOf(listeners);
+    }
 
-	@Override
-	public void launcherSessionOpened(LauncherSession session) {
-		listeners.forEach(delegate -> delegate.launcherSessionOpened(session));
-	}
+    @Override
+    public void launcherSessionOpened(LauncherSession session) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void launcherSessionClosed(LauncherSession session) {
-		forEachInReverseOrder(listeners, delegate -> delegate.launcherSessionClosed(session));
-	}
+    @Override
+    public void launcherSessionClosed(LauncherSession session) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static java.util.Collections.unmodifiableCollection;
 import static org.junit.platform.engine.support.store.NamespacedHierarchicalStore.CloseAction.closeAutoCloseables;
 import static org.junit.platform.launcher.core.LauncherPhase.DISCOVERY;
 import static org.junit.platform.launcher.core.LauncherPhase.EXECUTION;
-
 import java.util.Collection;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.CancellationToken;
 import org.junit.platform.engine.TestEngine;
@@ -42,104 +39,71 @@ import org.junit.platform.launcher.TestPlan;
  */
 class DefaultLauncher implements Launcher {
 
-	private final LauncherListenerRegistry listenerRegistry = new LauncherListenerRegistry();
-	private final EngineExecutionOrchestrator executionOrchestrator = new EngineExecutionOrchestrator(
-		listenerRegistry.testExecutionListeners);
-	private final EngineDiscoveryOrchestrator discoveryOrchestrator;
-	private final NamespacedHierarchicalStore<Namespace> sessionLevelStore;
+    private final LauncherListenerRegistry listenerRegistry = new LauncherListenerRegistry();
 
-	/**
-	 * Construct a new {@code DefaultLauncher} with the supplied test engines.
-	 *
-	 * @param testEngines the test engines to delegate to; never {@code null} or
-	 * empty
-	 * @param postDiscoveryFilters the additional post discovery filters for
-	 * discovery requests; never {@code null}
-	 */
-	DefaultLauncher(Iterable<TestEngine> testEngines, Collection<PostDiscoveryFilter> postDiscoveryFilters,
-			NamespacedHierarchicalStore<Namespace> sessionLevelStore) {
-		Preconditions.condition(testEngines.iterator().hasNext(),
-			() -> "Cannot create Launcher without at least one TestEngine; "
-					+ "consider adding an engine implementation JAR to the classpath");
-		Preconditions.notNull(postDiscoveryFilters, "postDiscoveryFilter array must not be null");
-		Preconditions.containsNoNullElements(postDiscoveryFilters,
-			"postDiscoveryFilter array must not contain null elements");
-		this.discoveryOrchestrator = new EngineDiscoveryOrchestrator(testEngines,
-			unmodifiableCollection(postDiscoveryFilters), listenerRegistry.launcherDiscoveryListeners);
-		this.sessionLevelStore = sessionLevelStore;
-	}
+    private final EngineExecutionOrchestrator executionOrchestrator = new EngineExecutionOrchestrator(listenerRegistry.testExecutionListeners);
 
-	@Override
-	public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		this.listenerRegistry.launcherDiscoveryListeners.addAll(listeners);
-	}
+    private final EngineDiscoveryOrchestrator discoveryOrchestrator;
 
-	@Override
-	public void registerTestExecutionListeners(TestExecutionListener... listeners) {
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		this.listenerRegistry.testExecutionListeners.addAll(listeners);
-	}
+    private final NamespacedHierarchicalStore<Namespace> sessionLevelStore;
 
-	@Override
-	public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		return InternalTestPlan.from(discover(discoveryRequest, DISCOVERY));
-	}
+    /**
+     * Construct a new {@code DefaultLauncher} with the supplied test engines.
+     *
+     * @param testEngines the test engines to delegate to; never {@code null} or
+     * empty
+     * @param postDiscoveryFilters the additional post discovery filters for
+     * discovery requests; never {@code null}
+     */
+    DefaultLauncher(Iterable<TestEngine> testEngines, Collection<PostDiscoveryFilter> postDiscoveryFilters, NamespacedHierarchicalStore<Namespace> sessionLevelStore) {
+        Preconditions.condition(testEngines.iterator().hasNext(), () -> "Cannot create Launcher without at least one TestEngine; " + "consider adding an engine implementation JAR to the classpath");
+        Preconditions.notNull(postDiscoveryFilters, "postDiscoveryFilter array must not be null");
+        Preconditions.containsNoNullElements(postDiscoveryFilters, "postDiscoveryFilter array must not contain null elements");
+        this.discoveryOrchestrator = new EngineDiscoveryOrchestrator(testEngines, unmodifiableCollection(postDiscoveryFilters), listenerRegistry.launcherDiscoveryListeners);
+        this.sessionLevelStore = sessionLevelStore;
+    }
 
-	@Override
-	public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
-		Preconditions.notNull(discoveryRequest, "discoveryRequest must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		var executionRequest = LauncherExecutionRequestBuilder.request(discoveryRequest) //
-				.listeners(listeners) //
-				.build();
-		execute(executionRequest);
-	}
+    @Override
+    public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
-		Preconditions.notNull(testPlan, "testPlan must not be null");
-		Preconditions.notNull(listeners, "listeners must not be null");
-		Preconditions.containsNoNullElements(listeners, "listener array must not contain null elements");
-		var executionRequest = LauncherExecutionRequestBuilder.request(testPlan) //
-				.listeners(listeners) //
-				.build();
-		execute(executionRequest);
-	}
+    @Override
+    public void registerTestExecutionListeners(TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void execute(LauncherExecutionRequest executionRequest) {
-		Preconditions.notNull(executionRequest, "executionRequest must not be null");
-		var testPlan = executionRequest.getTestPlan().map(it -> {
-			Preconditions.condition(it instanceof InternalTestPlan,
-				"The TestPlan in executionRequest was not created by this Launcher");
-			return ((InternalTestPlan) it);
-		}).orElseGet(() -> {
-			Preconditions.condition(executionRequest.getDiscoveryRequest().isPresent(),
-				"Either a TestPlan or LauncherDiscoveryRequest must be present in the LauncherExecutionRequest");
-			return InternalTestPlan.from(discover(executionRequest.getDiscoveryRequest().get(), EXECUTION));
-		});
-		execute(testPlan, executionRequest.getAdditionalTestExecutionListeners(),
-			executionRequest.getCancellationToken());
-	}
+    @Override
+    public TestPlan discover(LauncherDiscoveryRequest discoveryRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private LauncherDiscoveryResult discover(LauncherDiscoveryRequest discoveryRequest, LauncherPhase phase) {
-		return discoveryOrchestrator.discover(discoveryRequest, phase);
-	}
+    @Override
+    public void execute(LauncherDiscoveryRequest discoveryRequest, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void execute(InternalTestPlan internalTestPlan, Collection<? extends TestExecutionListener> listeners,
-			CancellationToken cancellationToken) {
-		try (NamespacedHierarchicalStore<Namespace> requestLevelStore = createRequestLevelStore()) {
-			executionOrchestrator.execute(internalTestPlan, requestLevelStore, listeners, cancellationToken);
-		}
-	}
+    @Override
+    public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private NamespacedHierarchicalStore<Namespace> createRequestLevelStore() {
-		return new NamespacedHierarchicalStore<>(sessionLevelStore, closeAutoCloseables());
-	}
+    @Override
+    public void execute(LauncherExecutionRequest executionRequest) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private LauncherDiscoveryResult discover(LauncherDiscoveryRequest discoveryRequest, LauncherPhase phase) {
+        return discoveryOrchestrator.discover(discoveryRequest, phase);
+    }
+
+    private void execute(InternalTestPlan internalTestPlan, Collection<? extends TestExecutionListener> listeners, CancellationToken cancellationToken) {
+        try (NamespacedHierarchicalStore<Namespace> requestLevelStore = createRequestLevelStore()) {
+            executionOrchestrator.execute(internalTestPlan, requestLevelStore, listeners, cancellationToken);
+        }
+    }
+
+    private NamespacedHierarchicalStore<Namespace> createRequestLevelStore() {
+        return new NamespacedHierarchicalStore<>(sessionLevelStore, closeAutoCloseables());
+    }
 }

@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.ToStringBuilder;
@@ -35,95 +32,87 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.1")
 public final class ModuleSelector implements DiscoverySelector {
 
-	@Nullable
-	private final Module module;
-	private final String moduleName;
+    @Nullable
+    private final Module module;
 
-	ModuleSelector(Module module) {
-		this.module = module;
-		this.moduleName = module.getName();
-	}
+    private final String moduleName;
 
-	ModuleSelector(String moduleName) {
-		this.module = null;
-		this.moduleName = moduleName;
-	}
+    ModuleSelector(Module module) {
+        this.module = module;
+        this.moduleName = module.getName();
+    }
 
-	/**
-	 * {@return the selected {@link Module}, if available}
-	 *
-	 * @since 6.1
-	 * @see DiscoverySelectors#selectModule(Module)
-	 */
-	@API(status = EXPERIMENTAL, since = "6.1")
-	public Optional<Module> getModule() {
-		return Optional.ofNullable(module);
-	}
+    ModuleSelector(String moduleName) {
+        this.module = null;
+        this.moduleName = moduleName;
+    }
 
-	/**
-	 * Get the selected module name.
-	 */
-	public String getModuleName() {
-		return this.moduleName;
-	}
+    /**
+     * {@return the selected {@link Module}, if available}
+     *
+     * @since 6.1
+     * @see DiscoverySelectors#selectModule(Module)
+     */
+    @API(status = EXPERIMENTAL, since = "6.1")
+    public Optional<Module> getModule() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		ModuleSelector that = (ModuleSelector) o;
-		return Objects.equals(this.moduleName, that.moduleName);
-	}
+    /**
+     * Get the selected module name.
+     */
+    public String getModuleName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return this.moduleName.hashCode();
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("moduleName", this.moduleName).toString();
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, this.moduleName));
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for {@link ModuleSelector
-	 * ModuleSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private static final String PREFIX = "module";
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for {@link ModuleSelector
+     * ModuleSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		public IdentifierParser() {
-		}
+        private static final String PREFIX = "module";
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public Optional<ModuleSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(DiscoverySelectors.selectModule(identifier.getValue()));
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
-
+        @Override
+        public Optional<ModuleSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

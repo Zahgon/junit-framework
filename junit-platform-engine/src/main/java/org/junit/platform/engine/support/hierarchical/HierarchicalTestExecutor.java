@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import java.util.concurrent.Future;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.CancellationToken;
 import org.junit.platform.engine.EngineExecutionListener;
@@ -35,37 +33,37 @@ import org.junit.platform.engine.TestEngine;
  */
 class HierarchicalTestExecutor<C extends EngineExecutionContext> {
 
-	private final ExecutionRequest request;
-	private final C rootContext;
-	private final HierarchicalTestExecutorService executorService;
-	private final ThrowableCollector.Factory throwableCollectorFactory;
+    private final ExecutionRequest request;
 
-	HierarchicalTestExecutor(ExecutionRequest request, C rootContext, HierarchicalTestExecutorService executorService,
-			ThrowableCollector.Factory throwableCollectorFactory) {
-		this.request = request;
-		this.rootContext = rootContext;
-		this.executorService = executorService;
-		this.throwableCollectorFactory = throwableCollectorFactory;
-	}
+    private final C rootContext;
 
-	Future<@Nullable Void> execute() {
-		return this.executorService.submit(createRootTestTask());
-	}
+    private final HierarchicalTestExecutorService executorService;
 
-	private NodeTestTask<C> createRootTestTask() {
-		NodeTestTaskContext taskContext = createTaskContext();
-		TestDescriptor rootTestDescriptor = this.request.getRootTestDescriptor();
-		NodeTestTask<C> rootTestTask = new NodeTestTask<>(taskContext, rootTestDescriptor);
-		rootTestTask.setParentContext(this.rootContext);
-		return rootTestTask;
-	}
+    private final ThrowableCollector.Factory throwableCollectorFactory;
 
-	private NodeTestTaskContext createTaskContext() {
-		EngineExecutionListener executionListener = this.request.getEngineExecutionListener();
-		NodeExecutionAdvisor executionAdvisor = new NodeTreeWalker().walk(this.request.getRootTestDescriptor());
-		CancellationToken cancellationToken = this.request.getCancellationToken();
-		return new NodeTestTaskContext(executionListener, this.executorService, this.throwableCollectorFactory,
-			executionAdvisor, cancellationToken);
-	}
+    HierarchicalTestExecutor(ExecutionRequest request, C rootContext, HierarchicalTestExecutorService executorService, ThrowableCollector.Factory throwableCollectorFactory) {
+        this.request = request;
+        this.rootContext = rootContext;
+        this.executorService = executorService;
+        this.throwableCollectorFactory = throwableCollectorFactory;
+    }
 
+    Future<@Nullable Void> execute() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private NodeTestTask<C> createRootTestTask() {
+        NodeTestTaskContext taskContext = createTaskContext();
+        TestDescriptor rootTestDescriptor = this.request.getRootTestDescriptor();
+        NodeTestTask<C> rootTestTask = new NodeTestTask<>(taskContext, rootTestDescriptor);
+        rootTestTask.setParentContext(this.rootContext);
+        return rootTestTask;
+    }
+
+    private NodeTestTaskContext createTaskContext() {
+        EngineExecutionListener executionListener = this.request.getEngineExecutionListener();
+        NodeExecutionAdvisor executionAdvisor = new NodeTreeWalker().walk(this.request.getRootTestDescriptor());
+        CancellationToken cancellationToken = this.request.getCancellationToken();
+        return new NodeTestTaskContext(executionListener, this.executorService, this.throwableCollectorFactory, executionAdvisor, cancellationToken);
+    }
 }

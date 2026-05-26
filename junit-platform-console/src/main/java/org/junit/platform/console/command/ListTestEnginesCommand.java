@@ -7,46 +7,36 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import java.io.PrintWriter;
 import java.util.Comparator;
 import java.util.StringJoiner;
 import java.util.stream.StreamSupport;
-
 import org.junit.platform.engine.TestEngine;
 import org.junit.platform.launcher.core.ServiceLoaderTestEngineRegistry;
-
 import picocli.CommandLine.Command;
 
-@Command(//
-		name = "engines", //
-		description = "List available test engines" //
-)
+@//
+Command(//
+name = "engines", //
+description = "List available test engines")
 class ListTestEnginesCommand extends BaseCommand<Void> {
 
-	@Override
-	protected Void execute(PrintWriter out) {
-		displayEngines(out);
-		return null;
-	}
+    @Override
+    protected Void execute(PrintWriter out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void displayEngines(PrintWriter out) {
-		ServiceLoaderTestEngineRegistry registry = new ServiceLoaderTestEngineRegistry();
-		Iterable<TestEngine> engines = registry.loadTestEngines();
-		StreamSupport.stream(engines.spliterator(), false) //
-				.sorted(Comparator.comparing(TestEngine::getId)) //
-				.forEach(engine -> displayEngine(out, engine));
-		out.flush();
-	}
+    void displayEngines(PrintWriter out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void displayEngine(PrintWriter out, TestEngine engine) {
-		StringJoiner details = new StringJoiner(":", " (", ")");
-		engine.getGroupId().ifPresent(details::add);
-		engine.getArtifactId().ifPresent(details::add);
-		engine.getVersion().ifPresent(details::add);
-		out.println(getColorScheme().string("@|bold %s|@%s".formatted(engine.getId(), details)));
-	}
-
+    private void displayEngine(PrintWriter out, TestEngine engine) {
+        StringJoiner details = new StringJoiner(":", " (", ")");
+        engine.getGroupId().ifPresent(details::add);
+        engine.getArtifactId().ifPresent(details::add);
+        engine.getVersion().ifPresent(details::add);
+        out.println(getColorScheme().string("@|bold %s|@%s".formatted(engine.getId(), details)));
+    }
 }

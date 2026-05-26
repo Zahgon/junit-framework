@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static java.util.Objects.requireNonNull;
-
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.engine.EngineExecutionListener;
 import org.junit.platform.engine.TestDescriptor;
@@ -27,75 +24,53 @@ import org.junit.platform.engine.TestExecutionResult;
  */
 class OutcomeDelayingEngineExecutionListener extends DelegatingEngineExecutionListener {
 
-	private final TestDescriptor engineDescriptor;
+    private final TestDescriptor engineDescriptor;
 
-	private volatile boolean engineStarted;
+    private volatile boolean engineStarted;
 
-	private volatile @Nullable Outcome outcome;
+    @Nullable
+    private volatile Outcome outcome;
 
-	private volatile @Nullable String skipReason;
+    @Nullable
+    private volatile String skipReason;
 
-	private volatile @Nullable TestExecutionResult executionResult;
+    @Nullable
+    private volatile TestExecutionResult executionResult;
 
-	OutcomeDelayingEngineExecutionListener(EngineExecutionListener delegate, TestDescriptor engineDescriptor) {
-		super(delegate);
-		this.engineDescriptor = engineDescriptor;
-	}
+    OutcomeDelayingEngineExecutionListener(EngineExecutionListener delegate, TestDescriptor engineDescriptor) {
+        super(delegate);
+        this.engineDescriptor = engineDescriptor;
+    }
 
-	@Override
-	public void executionSkipped(TestDescriptor testDescriptor, String reason) {
-		if (testDescriptor == engineDescriptor) {
-			outcome = Outcome.SKIPPED;
-			skipReason = reason;
-		}
-		else {
-			super.executionSkipped(testDescriptor, reason);
-		}
-	}
+    @Override
+    public void executionSkipped(TestDescriptor testDescriptor, String reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionStarted(TestDescriptor testDescriptor) {
-		if (testDescriptor == engineDescriptor) {
-			engineStarted = true;
-		}
-		super.executionStarted(testDescriptor);
-	}
+    @Override
+    public void executionStarted(TestDescriptor testDescriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult executionResult) {
-		if (testDescriptor == engineDescriptor) {
-			outcome = Outcome.FINISHED;
-			this.executionResult = executionResult;
-		}
-		else {
-			super.executionFinished(testDescriptor, executionResult);
-		}
-	}
+    @Override
+    public void executionFinished(TestDescriptor testDescriptor, TestExecutionResult executionResult) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void reportEngineOutcome() {
-		if (outcome == Outcome.FINISHED) {
-			super.executionFinished(engineDescriptor, requireNonNull(executionResult));
-		}
-		else if (outcome == Outcome.SKIPPED) {
-			super.executionSkipped(engineDescriptor, requireNonNull(skipReason));
-		}
-	}
+    void reportEngineOutcome() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void reportEngineStartIfNecessary() {
-		if (!engineStarted) {
-			super.executionStarted(engineDescriptor);
-		}
-	}
+    void reportEngineStartIfNecessary() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void reportEngineFailure(Throwable throwable) {
-		Optional.ofNullable(this.executionResult) //
-				.flatMap(TestExecutionResult::getThrowable) //
-				.ifPresent(throwable::addSuppressed);
-		super.executionFinished(engineDescriptor, TestExecutionResult.failed(throwable));
-	}
+    void reportEngineFailure(Throwable throwable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private enum Outcome {
-		SKIPPED, FINISHED
-	}
+    private enum Outcome {
 
+        SKIPPED, FINISHED
+    }
 }

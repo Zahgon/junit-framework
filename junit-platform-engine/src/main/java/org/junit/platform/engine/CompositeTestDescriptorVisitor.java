@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine;
 
 import java.util.Arrays;
-
 import org.junit.platform.commons.util.Preconditions;
 
 /**
@@ -19,23 +17,18 @@ import org.junit.platform.commons.util.Preconditions;
  */
 final class CompositeTestDescriptorVisitor implements TestDescriptor.Visitor {
 
-	private final TestDescriptor.Visitor[] visitors;
+    private final TestDescriptor.Visitor[] visitors;
 
-	static TestDescriptor.Visitor from(TestDescriptor.Visitor... visitors) {
-		Preconditions.notNull(visitors, "visitors must not be null");
-		Preconditions.notEmpty(visitors, "visitors must not be empty");
-		Preconditions.containsNoNullElements(visitors, "visitors must not contain any null elements");
-		return visitors.length == 1 ? visitors[0] : new CompositeTestDescriptorVisitor(visitors);
-	}
+    static TestDescriptor.Visitor from(TestDescriptor.Visitor... visitors) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private CompositeTestDescriptorVisitor(TestDescriptor.Visitor[] visitors) {
-		this.visitors = Arrays.copyOf(visitors, visitors.length);
-	}
+    private CompositeTestDescriptorVisitor(TestDescriptor.Visitor[] visitors) {
+        this.visitors = Arrays.copyOf(visitors, visitors.length);
+    }
 
-	@Override
-	public void visit(TestDescriptor descriptor) {
-		for (TestDescriptor.Visitor visitor : visitors) {
-			visitor.visit(descriptor);
-		}
-	}
+    @Override
+    public void visit(TestDescriptor descriptor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

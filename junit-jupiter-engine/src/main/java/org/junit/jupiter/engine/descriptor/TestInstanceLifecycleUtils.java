@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.engine.config.JupiterConfiguration;
@@ -28,19 +26,11 @@ import org.junit.platform.commons.util.Preconditions;
 @API(status = INTERNAL, since = "5.0")
 public final class TestInstanceLifecycleUtils {
 
-	private TestInstanceLifecycleUtils() {
-		/* no-op */
-	}
+    private TestInstanceLifecycleUtils() {
+        /* no-op */
+    }
 
-	static TestInstance.Lifecycle getTestInstanceLifecycle(Class<?> testClass, JupiterConfiguration configuration) {
-		Preconditions.notNull(testClass, "testClass must not be null");
-		Preconditions.notNull(configuration, "configuration must not be null");
-
-		// @formatter:off
-		return AnnotationSupport.findAnnotation(testClass, TestInstance.class)
-				.map(TestInstance::value)
-				.orElseGet(configuration::getDefaultTestInstanceLifecycle);
-		// @formatter:on
-	}
-
+    static TestInstance.Lifecycle getTestInstanceLifecycle(Class<?> testClass, JupiterConfiguration configuration) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

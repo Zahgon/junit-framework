@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static java.util.stream.Collectors.joining;
@@ -15,7 +14,6 @@ import static org.junit.platform.commons.util.SearchPathUtils.PACKAGE_SEPARATOR_
 import static org.junit.platform.commons.util.SearchPathUtils.PACKAGE_SEPARATOR_STRING;
 import static org.junit.platform.commons.util.SearchPathUtils.determineSimpleClassName;
 import static org.junit.platform.commons.util.StringUtils.isNotBlank;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.URL;
@@ -33,7 +31,6 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
-
 import org.junit.platform.commons.PreconditionViolationException;
 import org.junit.platform.commons.function.Try;
 import org.junit.platform.commons.io.Resource;
@@ -54,289 +51,225 @@ import org.junit.platform.commons.support.scanning.ClasspathScanner;
  */
 class DefaultClasspathScanner implements ClasspathScanner {
 
-	private static final Logger logger = LoggerFactory.getLogger(DefaultClasspathScanner.class);
+    private static final Logger logger = LoggerFactory.getLogger(DefaultClasspathScanner.class);
 
-	private static final char CLASSPATH_RESOURCE_PATH_SEPARATOR = '/';
-	private static final String CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING = String.valueOf(
-		CLASSPATH_RESOURCE_PATH_SEPARATOR);
+    private static final char CLASSPATH_RESOURCE_PATH_SEPARATOR = '/';
 
-	/**
-	 * Malformed class name InternalError like reported in #401.
-	 */
-	private static final String MALFORMED_CLASS_NAME_ERROR_MESSAGE = "Malformed class name";
+    private static final String CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING = String.valueOf(CLASSPATH_RESOURCE_PATH_SEPARATOR);
 
-	private final Supplier<ClassLoader> classLoaderSupplier;
+    /**
+     * Malformed class name InternalError like reported in #401.
+     */
+    private static final String MALFORMED_CLASS_NAME_ERROR_MESSAGE = "Malformed class name";
 
-	private final BiFunction<String, ClassLoader, Try<Class<?>>> loadClass;
+    private final Supplier<ClassLoader> classLoaderSupplier;
 
-	DefaultClasspathScanner(Supplier<ClassLoader> classLoaderSupplier,
-			BiFunction<String, ClassLoader, Try<Class<?>>> loadClass) {
+    private final BiFunction<String, ClassLoader, Try<Class<?>>> loadClass;
 
-		this.classLoaderSupplier = classLoaderSupplier;
-		this.loadClass = loadClass;
-	}
+    DefaultClasspathScanner(Supplier<ClassLoader> classLoaderSupplier, BiFunction<String, ClassLoader, Try<Class<?>>> loadClass) {
+        this.classLoaderSupplier = classLoaderSupplier;
+        this.loadClass = loadClass;
+    }
 
-	@Override
-	public List<Class<?>> scanForClassesInPackage(String basePackageName, ClassFilter classFilter) {
-		Preconditions.condition(
-			PackageUtils.DEFAULT_PACKAGE_NAME.equals(basePackageName) || isNotBlank(basePackageName),
-			"basePackageName must not be null or blank");
-		Preconditions.notNull(classFilter, "classFilter must not be null");
-		basePackageName = basePackageName.strip();
+    @Override
+    public List<Class<?>> scanForClassesInPackage(String basePackageName, ClassFilter classFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		List<URI> roots = getRootUrisForPackageNameOnClassPathAndModulePath(basePackageName);
-		return findClassesForUris(roots, basePackageName, classFilter);
-	}
+    @Override
+    public List<Class<?>> scanForClassesInClasspathRoot(URI root, ClassFilter classFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> scanForClassesInClasspathRoot(URI root, ClassFilter classFilter) {
-		Preconditions.notNull(root, "root must not be null");
-		Preconditions.notNull(classFilter, "classFilter must not be null");
+    @Override
+    public List<Resource> scanForResourcesInPackage(String basePackageName, ResourceFilter resourceFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return findClassesForUri(root, PackageUtils.DEFAULT_PACKAGE_NAME, classFilter);
-	}
+    @Override
+    public List<Resource> scanForResourcesInClasspathRoot(URI root, ResourceFilter resourceFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Resource> scanForResourcesInPackage(String basePackageName, ResourceFilter resourceFilter) {
-		Preconditions.condition(
-			PackageUtils.DEFAULT_PACKAGE_NAME.equals(basePackageName) || isNotBlank(basePackageName),
-			"basePackageName must not be null or blank");
-		Preconditions.notNull(resourceFilter, "resourceFilter must not be null");
-		basePackageName = basePackageName.strip();
+    /**
+     * Recursively scan for classes in all the supplied source directories.
+     */
+    private List<Class<?>> findClassesForUris(List<URI> baseUris, String basePackageName, ClassFilter classFilter) {
+        // @formatter:off
+        return baseUris.stream().map(baseUri -> findClassesForUri(baseUri, basePackageName, classFilter)).flatMap(Collection::stream).distinct().toList();
+        // @formatter:on
+    }
 
-		List<URI> roots = getRootUrisForPackageNameOnClassPathAndModulePath(basePackageName);
-		return findResourcesForUris(roots, basePackageName, resourceFilter);
-	}
+    private List<Class<?>> findClassesForUri(URI baseUri, String basePackageName, ClassFilter classFilter) {
+        List<Class<?>> classes = new ArrayList<>();
+        // @formatter:off
+        walkFilesForUri(baseUri, SearchPathUtils::isClassOrSourceFile, (baseDir, file) -> processClassFileSafely(baseDir, basePackageName, classFilter, file, classes::add));
+        // @formatter:on
+        return classes;
+    }
 
-	@Override
-	public List<Resource> scanForResourcesInClasspathRoot(URI root, ResourceFilter resourceFilter) {
-		Preconditions.notNull(root, "root must not be null");
-		Preconditions.notNull(resourceFilter, "resourceFilter must not be null");
+    /**
+     * Recursively scan for resources in all the supplied source directories.
+     */
+    private List<Resource> findResourcesForUris(List<URI> baseUris, String basePackageName, ResourceFilter resourceFilter) {
+        // @formatter:off
+        return baseUris.stream().map(baseUri -> findResourcesForUri(baseUri, basePackageName, resourceFilter)).flatMap(Collection::stream).distinct().toList();
+        // @formatter:on
+    }
 
-		return findResourcesForUri(root, PackageUtils.DEFAULT_PACKAGE_NAME, resourceFilter);
-	}
+    private List<Resource> findResourcesForUri(URI baseUri, String basePackageName, ResourceFilter resourceFilter) {
+        List<Resource> resources = new ArrayList<>();
+        // @formatter:off
+        walkFilesForUri(baseUri, SearchPathUtils::isResourceFile, (baseDir, file) -> processResourceFileSafely(baseDir, basePackageName, resourceFilter, file, resources::add));
+        // @formatter:on
+        return resources;
+    }
 
-	/**
-	 * Recursively scan for classes in all the supplied source directories.
-	 */
-	private List<Class<?>> findClassesForUris(List<URI> baseUris, String basePackageName, ClassFilter classFilter) {
-		// @formatter:off
-		return baseUris.stream()
-				.map(baseUri -> findClassesForUri(baseUri, basePackageName, classFilter))
-				.flatMap(Collection::stream)
-				.distinct()
-				.toList();
-		// @formatter:on
-	}
+    private static void walkFilesForUri(URI baseUri, Predicate<Path> filter, BiConsumer<Path, Path> consumer) {
+        try (CloseablePath closeablePath = CloseablePath.create(baseUri)) {
+            Path baseDir = closeablePath.getPath();
+            Preconditions.condition(Files.exists(baseDir), () -> "baseDir must exist: " + baseDir);
+            try {
+                Files.walkFileTree(baseDir, new ClasspathFileVisitor(baseDir, filter, consumer));
+            } catch (IOException ex) {
+                logger.warn(ex, () -> "I/O error scanning files in " + baseDir);
+            }
+        } catch (PreconditionViolationException ex) {
+            throw ex;
+        } catch (Exception ex) {
+            logger.warn(ex, () -> "Error scanning files for URI " + baseUri);
+        }
+    }
 
-	private List<Class<?>> findClassesForUri(URI baseUri, String basePackageName, ClassFilter classFilter) {
-		List<Class<?>> classes = new ArrayList<>();
-		// @formatter:off
-		walkFilesForUri(baseUri, SearchPathUtils::isClassOrSourceFile,
-				(baseDir, file) ->
-						processClassFileSafely(baseDir, basePackageName, classFilter, file, classes::add));
-		// @formatter:on
-		return classes;
-	}
+    private void processClassFileSafely(Path baseDir, String basePackageName, ClassFilter classFilter, Path file, Consumer<Class<?>> classConsumer) {
+        try {
+            String fullyQualifiedClassName = determineFullyQualifiedClassName(baseDir, basePackageName, file);
+            if (classFilter.match(fullyQualifiedClassName)) {
+                try {
+                    // @formatter:off
+                    loadClass.apply(fullyQualifiedClassName, getClassLoader()).toOptional().filter(classFilter::match).ifPresent(classConsumer);
+                    // @formatter:on
+                } catch (InternalError internalError) {
+                    handleInternalError(file, fullyQualifiedClassName, internalError);
+                }
+            }
+        } catch (Throwable throwable) {
+            handleThrowable(file, throwable);
+        }
+    }
 
-	/**
-	 * Recursively scan for resources in all the supplied source directories.
-	 */
-	private List<Resource> findResourcesForUris(List<URI> baseUris, String basePackageName,
-			ResourceFilter resourceFilter) {
-		// @formatter:off
-		return baseUris.stream()
-				.map(baseUri -> findResourcesForUri(baseUri, basePackageName, resourceFilter))
-				.flatMap(Collection::stream)
-				.distinct()
-				.toList();
-		// @formatter:on
-	}
+    private void processResourceFileSafely(Path baseDir, String basePackageName, ResourceFilter resourceFilter, Path resourceFile, Consumer<Resource> resourceConsumer) {
+        try {
+            String fullyQualifiedResourceName = determineFullyQualifiedResourceName(baseDir, basePackageName, resourceFile);
+            Resource resource = Resource.of(fullyQualifiedResourceName, resourceFile.toUri());
+            if (resourceFilter.match(resource)) {
+                resourceConsumer.accept(resource);
+            }
+            // @formatter:on
+        } catch (Throwable throwable) {
+            handleThrowable(resourceFile, throwable);
+        }
+    }
 
-	private List<Resource> findResourcesForUri(URI baseUri, String basePackageName, ResourceFilter resourceFilter) {
-		List<Resource> resources = new ArrayList<>();
-		// @formatter:off
-		walkFilesForUri(baseUri, SearchPathUtils::isResourceFile,
-				(baseDir, file) ->
-						processResourceFileSafely(baseDir, basePackageName, resourceFilter, file, resources::add));
-		// @formatter:on
-		return resources;
-	}
+    private String determineFullyQualifiedClassName(Path baseDir, String basePackageName, Path file) {
+        // @formatter:off
+        return Stream.of(basePackageName, determineSubpackageName(baseDir, file), determineSimpleClassName(file)).filter(// Handle default package appropriately.
+        value -> !value.isEmpty()).collect(joining(PACKAGE_SEPARATOR_STRING));
+        // @formatter:on
+    }
 
-	private static void walkFilesForUri(URI baseUri, Predicate<Path> filter, BiConsumer<Path, Path> consumer) {
-		try (CloseablePath closeablePath = CloseablePath.create(baseUri)) {
-			Path baseDir = closeablePath.getPath();
-			Preconditions.condition(Files.exists(baseDir), () -> "baseDir must exist: " + baseDir);
-			try {
-				Files.walkFileTree(baseDir, new ClasspathFileVisitor(baseDir, filter, consumer));
-			}
-			catch (IOException ex) {
-				logger.warn(ex, () -> "I/O error scanning files in " + baseDir);
-			}
-		}
-		catch (PreconditionViolationException ex) {
-			throw ex;
-		}
-		catch (Exception ex) {
-			logger.warn(ex, () -> "Error scanning files for URI " + baseUri);
-		}
-	}
+    /**
+     * The fully qualified resource name is a {@code /}-separated path.
+     *
+     * <p>The path is relative to the classpath root in which the resource is
+     * located.
+     *
+     * @return the resource name; never {@code null}
+     */
+    private String determineFullyQualifiedResourceName(Path baseDir, String basePackageName, Path resourceFile) {
+        // @formatter:off
+        return Stream.of(packagePath(basePackageName), packagePath(determineSubpackageName(baseDir, resourceFile)), determineSimpleResourceName(resourceFile)).filter(// Handle default package appropriately.
+        value -> !value.isEmpty()).collect(joining(CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING));
+        // @formatter:on
+    }
 
-	private void processClassFileSafely(Path baseDir, String basePackageName, ClassFilter classFilter, Path file,
-			Consumer<Class<?>> classConsumer) {
-		try {
-			String fullyQualifiedClassName = determineFullyQualifiedClassName(baseDir, basePackageName, file);
-			if (classFilter.match(fullyQualifiedClassName)) {
-				try {
-					// @formatter:off
-					loadClass.apply(fullyQualifiedClassName, getClassLoader())
-							.toOptional()
-							.filter(classFilter::match)
-							.ifPresent(classConsumer);
-					// @formatter:on
-				}
-				catch (InternalError internalError) {
-					handleInternalError(file, fullyQualifiedClassName, internalError);
-				}
-			}
-		}
-		catch (Throwable throwable) {
-			handleThrowable(file, throwable);
-		}
-	}
+    private String determineSimpleResourceName(Path resourceFile) {
+        return resourceFile.getFileName().toString();
+    }
 
-	private void processResourceFileSafely(Path baseDir, String basePackageName, ResourceFilter resourceFilter,
-			Path resourceFile, Consumer<Resource> resourceConsumer) {
-		try {
-			String fullyQualifiedResourceName = determineFullyQualifiedResourceName(baseDir, basePackageName,
-				resourceFile);
-			Resource resource = Resource.of(fullyQualifiedResourceName, resourceFile.toUri());
-			if (resourceFilter.match(resource)) {
-				resourceConsumer.accept(resource);
-			}
-			// @formatter:on
-		}
-		catch (Throwable throwable) {
-			handleThrowable(resourceFile, throwable);
-		}
-	}
+    private String determineSubpackageName(Path baseDir, Path file) {
+        Path relativePath = baseDir.relativize(file.getParent());
+        String pathSeparator = baseDir.getFileSystem().getSeparator();
+        return relativePath.toString().replace(pathSeparator, PACKAGE_SEPARATOR_STRING);
+    }
 
-	private String determineFullyQualifiedClassName(Path baseDir, String basePackageName, Path file) {
-		// @formatter:off
-		return Stream.of(
-					basePackageName,
-					determineSubpackageName(baseDir, file),
-					determineSimpleClassName(file)
-				)
-				.filter(value -> !value.isEmpty()) // Handle default package appropriately.
-				.collect(joining(PACKAGE_SEPARATOR_STRING));
-		// @formatter:on
-	}
+    private void handleInternalError(Path classFile, String fullyQualifiedClassName, InternalError ex) {
+        if (MALFORMED_CLASS_NAME_ERROR_MESSAGE.equals(ex.getMessage())) {
+            logMalformedClassName(classFile, fullyQualifiedClassName, ex);
+        } else {
+            logGenericFileProcessingException(classFile, ex);
+        }
+    }
 
-	/**
-	 * The fully qualified resource name is a {@code /}-separated path.
-	 *
-	 * <p>The path is relative to the classpath root in which the resource is
-	 * located.
-	 *
-	 * @return the resource name; never {@code null}
-	 */
-	private String determineFullyQualifiedResourceName(Path baseDir, String basePackageName, Path resourceFile) {
-		// @formatter:off
-		return Stream.of(
-					packagePath(basePackageName),
-					packagePath(determineSubpackageName(baseDir, resourceFile)),
-					determineSimpleResourceName(resourceFile)
-				)
-				.filter(value -> !value.isEmpty()) // Handle default package appropriately.
-				.collect(joining(CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING));
-		// @formatter:on
-	}
+    private void handleThrowable(Path classFile, Throwable throwable) {
+        UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
+        logGenericFileProcessingException(classFile, throwable);
+    }
 
-	private String determineSimpleResourceName(Path resourceFile) {
-		return resourceFile.getFileName().toString();
-	}
+    private void logMalformedClassName(Path classFile, String fullyQualifiedClassName, InternalError ex) {
+        try {
+            logger.debug(ex, () -> "The java.lang.Class loaded from path [%s] has a malformed class name [%s].".formatted(classFile.toAbsolutePath(), fullyQualifiedClassName));
+        } catch (Throwable t) {
+            UnrecoverableExceptions.rethrowIfUnrecoverable(t);
+            ex.addSuppressed(t);
+            logGenericFileProcessingException(classFile, ex);
+        }
+    }
 
-	private String determineSubpackageName(Path baseDir, Path file) {
-		Path relativePath = baseDir.relativize(file.getParent());
-		String pathSeparator = baseDir.getFileSystem().getSeparator();
-		return relativePath.toString().replace(pathSeparator, PACKAGE_SEPARATOR_STRING);
-	}
+    private void logGenericFileProcessingException(Path classpathFile, Throwable throwable) {
+        logger.debug(throwable, () -> "Failed to load [%s] during classpath scanning.".formatted(classpathFile.toAbsolutePath()));
+    }
 
-	private void handleInternalError(Path classFile, String fullyQualifiedClassName, InternalError ex) {
-		if (MALFORMED_CLASS_NAME_ERROR_MESSAGE.equals(ex.getMessage())) {
-			logMalformedClassName(classFile, fullyQualifiedClassName, ex);
-		}
-		else {
-			logGenericFileProcessingException(classFile, ex);
-		}
-	}
+    private ClassLoader getClassLoader() {
+        return this.classLoaderSupplier.get();
+    }
 
-	private void handleThrowable(Path classFile, Throwable throwable) {
-		UnrecoverableExceptions.rethrowIfUnrecoverable(throwable);
-		logGenericFileProcessingException(classFile, throwable);
-	}
+    private List<URI> getRootUrisForPackageNameOnClassPathAndModulePath(String basePackageName) {
+        Set<URI> uriSet = new LinkedHashSet<>(getRootUrisForPackage(basePackageName));
+        if (!basePackageName.isEmpty() && !basePackageName.endsWith(PACKAGE_SEPARATOR_STRING)) {
+            //
+            getRootUrisForPackage(basePackageName + PACKAGE_SEPARATOR_STRING).stream().map(//
+            DefaultClasspathScanner::removeTrailingClasspathResourcePathSeparator).forEach(uriSet::add);
+        }
+        return new ArrayList<>(uriSet);
+    }
 
-	private void logMalformedClassName(Path classFile, String fullyQualifiedClassName, InternalError ex) {
-		try {
-			logger.debug(ex,
-				() -> "The java.lang.Class loaded from path [%s] has a malformed class name [%s].".formatted(
-					classFile.toAbsolutePath(), fullyQualifiedClassName));
-		}
-		catch (Throwable t) {
-			UnrecoverableExceptions.rethrowIfUnrecoverable(t);
-			ex.addSuppressed(t);
-			logGenericFileProcessingException(classFile, ex);
-		}
-	}
+    private static URI removeTrailingClasspathResourcePathSeparator(URI uri) {
+        String string = uri.toString();
+        if (string.endsWith(CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING)) {
+            return URI.create(string.substring(0, string.length() - 1));
+        }
+        return uri;
+    }
 
-	private void logGenericFileProcessingException(Path classpathFile, Throwable throwable) {
-		logger.debug(throwable,
-			() -> "Failed to load [%s] during classpath scanning.".formatted(classpathFile.toAbsolutePath()));
-	}
+    private static String packagePath(String packageName) {
+        if (packageName.isEmpty()) {
+            return "";
+        }
+        return packageName.replace(PACKAGE_SEPARATOR_CHAR, CLASSPATH_RESOURCE_PATH_SEPARATOR);
+    }
 
-	private ClassLoader getClassLoader() {
-		return this.classLoaderSupplier.get();
-	}
-
-	private List<URI> getRootUrisForPackageNameOnClassPathAndModulePath(String basePackageName) {
-		Set<URI> uriSet = new LinkedHashSet<>(getRootUrisForPackage(basePackageName));
-		if (!basePackageName.isEmpty() && !basePackageName.endsWith(PACKAGE_SEPARATOR_STRING)) {
-			getRootUrisForPackage(basePackageName + PACKAGE_SEPARATOR_STRING).stream() //
-					.map(DefaultClasspathScanner::removeTrailingClasspathResourcePathSeparator) //
-					.forEach(uriSet::add);
-		}
-		return new ArrayList<>(uriSet);
-	}
-
-	private static URI removeTrailingClasspathResourcePathSeparator(URI uri) {
-		String string = uri.toString();
-		if (string.endsWith(CLASSPATH_RESOURCE_PATH_SEPARATOR_STRING)) {
-			return URI.create(string.substring(0, string.length() - 1));
-		}
-		return uri;
-	}
-
-	private static String packagePath(String packageName) {
-		if (packageName.isEmpty()) {
-			return "";
-		}
-		return packageName.replace(PACKAGE_SEPARATOR_CHAR, CLASSPATH_RESOURCE_PATH_SEPARATOR);
-	}
-
-	private List<URI> getRootUrisForPackage(String basePackageName) {
-		List<URI> uris = new ArrayList<>();
-		try {
-			Enumeration<URL> resources = getClassLoader().getResources(packagePath(basePackageName));
-			while (resources.hasMoreElements()) {
-				URL resource = resources.nextElement();
-				uris.add(resource.toURI());
-			}
-		}
-		catch (Exception ex) {
-			logger.warn(ex, () -> "Error reading URIs from class loader for base package " + basePackageName);
-		}
-		return uris;
-	}
-
+    private List<URI> getRootUrisForPackage(String basePackageName) {
+        List<URI> uris = new ArrayList<>();
+        try {
+            Enumeration<URL> resources = getClassLoader().getResources(packagePath(basePackageName));
+            while (resources.hasMoreElements()) {
+                URL resource = resources.nextElement();
+                uris.add(resource.toURI());
+            }
+        } catch (Exception ex) {
+            logger.warn(ex, () -> "Error reading URIs from class loader for base package " + basePackageName);
+        }
+        return uris;
+    }
 }

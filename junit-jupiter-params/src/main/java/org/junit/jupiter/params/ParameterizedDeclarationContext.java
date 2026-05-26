@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.AnnotatedElement;
-
 import org.junit.jupiter.params.provider.Arguments;
 
 /**
@@ -20,28 +18,27 @@ import org.junit.jupiter.params.provider.Arguments;
  */
 interface ParameterizedDeclarationContext<C> {
 
-	Class<?> getTestClass();
+    Class<?> getTestClass();
 
-	Annotation getAnnotation();
+    Annotation getAnnotation();
 
-	AnnotatedElement getAnnotatedElement();
+    AnnotatedElement getAnnotatedElement();
 
-	String getDisplayNamePattern();
+    String getDisplayNamePattern();
 
-	boolean quoteTextArguments();
+    boolean quoteTextArguments();
 
-	boolean isAutoClosingArguments();
+    boolean isAutoClosingArguments();
 
-	boolean isAllowingZeroInvocations();
+    boolean isAllowingZeroInvocations();
 
-	ArgumentCountValidationMode getArgumentCountValidationMode();
+    ArgumentCountValidationMode getArgumentCountValidationMode();
 
-	default String getAnnotationName() {
-		return getAnnotation().annotationType().getSimpleName();
-	}
+    default String getAnnotationName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	ResolverFacade getResolverFacade();
+    ResolverFacade getResolverFacade();
 
-	C createInvocationContext(ParameterizedInvocationNameFormatter formatter, Arguments arguments, int invocationIndex);
-
+    C createInvocationContext(ParameterizedInvocationNameFormatter formatter, Arguments arguments, int invocationIndex);
 }

@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import java.nio.file.Path;
 import java.util.Map;
-
 import org.junit.jupiter.api.MediaType;
 import org.junit.jupiter.api.TestReporter;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -23,25 +21,24 @@ import org.junit.jupiter.api.function.ThrowingConsumer;
  */
 class DefaultTestReporter implements TestReporter {
 
-	private final ExtensionContext extensionContext;
+    private final ExtensionContext extensionContext;
 
-	DefaultTestReporter(ExtensionContext extensionContext) {
-		this.extensionContext = extensionContext;
-	}
+    DefaultTestReporter(ExtensionContext extensionContext) {
+        this.extensionContext = extensionContext;
+    }
 
-	@Override
-	public void publishEntry(Map<String, String> map) {
-		this.extensionContext.publishReportEntry(map);
-	}
+    @Override
+    public void publishEntry(Map<String, String> map) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void publishFile(String name, MediaType mediaType, ThrowingConsumer<Path> action) {
-		this.extensionContext.publishFile(name, mediaType, action);
-	}
+    @Override
+    public void publishFile(String name, MediaType mediaType, ThrowingConsumer<Path> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void publishDirectory(String name, ThrowingConsumer<Path> action) {
-		this.extensionContext.publishDirectory(name, action);
-	}
-
+    @Override
+    public void publishDirectory(String name, ThrowingConsumer<Path> action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

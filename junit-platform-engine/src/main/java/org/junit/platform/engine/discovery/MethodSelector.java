@@ -7,17 +7,14 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.lang.reflect.Method;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.JUnitException;
@@ -60,270 +57,244 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = STABLE, since = "1.0")
 public final class MethodSelector implements DiscoverySelector {
 
-	private final @Nullable ClassLoader classLoader;
-	private final String className;
-	private final String methodName;
-	private final String parameterTypeNames;
+    @Nullable
+    private final ClassLoader classLoader;
 
-	private volatile @Nullable Class<?> javaClass;
+    private final String className;
 
-	private volatile @Nullable Method javaMethod;
+    private final String methodName;
 
-	private volatile Class<?> @Nullable [] parameterTypes;
+    private final String parameterTypeNames;
 
-	/**
-	 * @since 1.10
-	 */
-	MethodSelector(@Nullable ClassLoader classLoader, String className, String methodName, String parameterTypeNames) {
-		this.classLoader = classLoader;
-		this.className = className;
-		this.methodName = methodName;
-		this.parameterTypeNames = parameterTypeNames;
-	}
+    @Nullable
+    private volatile Class<?> javaClass;
 
-	MethodSelector(Class<?> javaClass, String methodName, String parameterTypeNames) {
-		this(javaClass.getClassLoader(), javaClass.getName(), methodName, parameterTypeNames);
-		this.javaClass = javaClass;
-	}
+    @Nullable
+    private volatile Method javaMethod;
 
-	/**
-	 * @since 1.10
-	 */
-	MethodSelector(@Nullable ClassLoader classLoader, String className, String methodName, Class<?>... parameterTypes) {
-		this(classLoader, className, methodName, ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
-		this.parameterTypes = parameterTypes.clone();
-	}
+    private volatile Class<?> @Nullable [] parameterTypes;
 
-	/**
-	 * @since 1.10
-	 */
-	MethodSelector(Class<?> javaClass, String methodName, Class<?>... parameterTypes) {
-		this(javaClass.getClassLoader(), javaClass.getName(), methodName,
-			ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
-		this.javaClass = javaClass;
-		this.parameterTypes = parameterTypes.clone();
-	}
+    /**
+     * @since 1.10
+     */
+    MethodSelector(@Nullable ClassLoader classLoader, String className, String methodName, String parameterTypeNames) {
+        this.classLoader = classLoader;
+        this.className = className;
+        this.methodName = methodName;
+        this.parameterTypeNames = parameterTypeNames;
+    }
 
-	MethodSelector(Class<?> javaClass, Method method) {
-		this(javaClass, method, method.getParameterTypes());
-	}
+    MethodSelector(Class<?> javaClass, String methodName, String parameterTypeNames) {
+        this(javaClass.getClassLoader(), javaClass.getName(), methodName, parameterTypeNames);
+        this.javaClass = javaClass;
+    }
 
-	private MethodSelector(Class<?> javaClass, Method method, Class<?>... parameterTypes) {
-		this(javaClass.getClassLoader(), javaClass.getName(), method.getName(),
-			ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
-		this.javaClass = javaClass;
-		this.javaMethod = method;
-		this.parameterTypes = parameterTypes;
-	}
+    /**
+     * @since 1.10
+     */
+    MethodSelector(@Nullable ClassLoader classLoader, String className, String methodName, Class<?>... parameterTypes) {
+        this(classLoader, className, methodName, ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
+        this.parameterTypes = parameterTypes.clone();
+    }
 
-	/**
-	 * Get the {@link ClassLoader} used to load the specified class.
-	 *
-	 * @return the {@code ClassLoader}; potentially {@code null}
-	 * @since 1.10
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public @Nullable ClassLoader getClassLoader() {
-		return this.classLoader;
-	}
+    /**
+     * @since 1.10
+     */
+    MethodSelector(Class<?> javaClass, String methodName, Class<?>... parameterTypes) {
+        this(javaClass.getClassLoader(), javaClass.getName(), methodName, ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
+        this.javaClass = javaClass;
+        this.parameterTypes = parameterTypes.clone();
+    }
 
-	/**
-	 * Get the selected class name.
-	 */
-	public String getClassName() {
-		return this.className;
-	}
+    MethodSelector(Class<?> javaClass, Method method) {
+        this(javaClass, method, method.getParameterTypes());
+    }
 
-	/**
-	 * Get the selected method name.
-	 */
-	public String getMethodName() {
-		return this.methodName;
-	}
+    private MethodSelector(Class<?> javaClass, Method method, Class<?>... parameterTypes) {
+        this(javaClass.getClassLoader(), javaClass.getName(), method.getName(), ClassUtils.nullSafeToString(Class::getTypeName, parameterTypes));
+        this.javaClass = javaClass;
+        this.javaMethod = method;
+        this.parameterTypes = parameterTypes;
+    }
 
-	/**
-	 * Get the names of parameter types for the selected method as a {@link String},
-	 * typically a comma-separated list of primitive types, fully qualified class
-	 * names, or array types.
-	 *
-	 * <p>Note: the names of parameter types are provided as a single string instead
-	 * of a collection in order to allow this selector to be used in a generic
-	 * fashion by various test engines. It is therefore the responsibility of
-	 * the caller of this method to determine how to parse the returned string.
-	 *
-	 * @return the names of parameter types supplied to this {@code MethodSelector}
-	 * via a constructor or deduced from a {@code Method} or parameter types supplied
-	 * via a constructor; never {@code null} but potentially an empty string
-	 * @since 1.10
-	 * @see #getParameterTypes()
-	 */
-	@API(status = STABLE, since = "1.10")
-	public String getParameterTypeNames() {
-		return this.parameterTypeNames;
-	}
+    /**
+     * Get the {@link ClassLoader} used to load the specified class.
+     *
+     * @return the {@code ClassLoader}; potentially {@code null}
+     * @since 1.10
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    @Nullable
+    public ClassLoader getClassLoader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the {@link Class} in which the selected {@linkplain #getJavaMethod
-	 * method} is declared, or a subclass thereof.
-	 *
-	 * <p>If the {@link Class} was not provided, but only the name, this method
-	 * attempts to lazily load the {@code Class} based on its name and throws a
-	 * {@link PreconditionViolationException} if the class cannot be loaded.
-	 *
-	 * @see #getJavaMethod()
-	 */
-	public Class<?> getJavaClass() {
-		return lazyLoadJavaClass();
-	}
+    /**
+     * Get the selected class name.
+     */
+    public String getClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the selected {@link Method}.
-	 *
-	 * <p>If the {@link Method} was not provided, but only the name, this method
-	 * attempts to lazily load the {@code Method} based on its name and throws a
-	 * {@link PreconditionViolationException} if the method cannot be loaded.
-	 *
-	 * @see #getJavaClass()
-	 */
-	public Method getJavaMethod() {
-		return lazyLoadJavaMethod();
-	}
+    /**
+     * Get the selected method name.
+     */
+    public String getMethodName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the parameter types for the selected method.
-	 *
-	 * <p>If the parameter types were not provided as {@link Class} references
-	 * (or could not be deduced as {@code Class} references in the constructor),
-	 * this method attempts to lazily load the class reference for each parameter
-	 * type based on its name and throws a {@link JUnitException} if the class
-	 * cannot be loaded.
-	 *
-	 * @return the method's parameter types; never {@code null} but potentially
-	 * an empty array if the selected method does not declare parameters
-	 * @since 1.10
-	 * @see #getParameterTypeNames()
-	 * @see Method#getParameterTypes()
-	 */
-	@API(status = MAINTAINED, since = "1.13.3")
-	public Class<?>[] getParameterTypes() {
-		return lazyLoadParameterTypes().clone();
-	}
+    /**
+     * Get the names of parameter types for the selected method as a {@link String},
+     * typically a comma-separated list of primitive types, fully qualified class
+     * names, or array types.
+     *
+     * <p>Note: the names of parameter types are provided as a single string instead
+     * of a collection in order to allow this selector to be used in a generic
+     * fashion by various test engines. It is therefore the responsibility of
+     * the caller of this method to determine how to parse the returned string.
+     *
+     * @return the names of parameter types supplied to this {@code MethodSelector}
+     * via a constructor or deduced from a {@code Method} or parameter types supplied
+     * via a constructor; never {@code null} but potentially an empty string
+     * @since 1.10
+     * @see #getParameterTypes()
+     */
+    @API(status = STABLE, since = "1.10")
+    public String getParameterTypeNames() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Class<?> lazyLoadJavaClass() {
-		Class<?> value = this.javaClass;
-		if (value == null) {
-			// @formatter:off
-			Try<Class<?>> tryToLoadClass = this.classLoader == null
-				? ReflectionSupport.tryToLoadClass(this.className)
-				: ReflectionSupport.tryToLoadClass(this.className, this.classLoader);
-			value = tryToLoadClass.getNonNullOrThrow(cause ->
-				new PreconditionViolationException("Could not load class with name: " + this.className, cause));
-			// @formatter:on
-			this.javaClass = value;
-		}
-		return value;
-	}
+    /**
+     * Get the {@link Class} in which the selected {@linkplain #getJavaMethod
+     * method} is declared, or a subclass thereof.
+     *
+     * <p>If the {@link Class} was not provided, but only the name, this method
+     * attempts to lazily load the {@code Class} based on its name and throws a
+     * {@link PreconditionViolationException} if the class cannot be loaded.
+     *
+     * @see #getJavaMethod()
+     */
+    public Class<?> getJavaClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Method lazyLoadJavaMethod() {
-		var value = this.javaMethod;
-		if (value == null) {
-			Class<?> javaClass = lazyLoadJavaClass();
-			var parameterTypes = lazyLoadParameterTypes();
-			if (parameterTypes.length > 0) {
-				value = ReflectionSupport.findMethod(javaClass, this.methodName, parameterTypes).orElseThrow(
-					() -> new PreconditionViolationException(
-						"Could not find method with name [%s] and parameter types [%s] in class [%s].".formatted(
-							this.methodName, this.parameterTypeNames, javaClass.getName())));
-			}
-			else {
-				value = ReflectionSupport.findMethod(javaClass, this.methodName).orElseThrow(
-					() -> new PreconditionViolationException(
-						"Could not find method with name [%s] in class [%s].".formatted(this.methodName,
-							javaClass.getName())));
-			}
-			this.javaMethod = value;
-		}
-		return value;
-	}
+    /**
+     * Get the selected {@link Method}.
+     *
+     * <p>If the {@link Method} was not provided, but only the name, this method
+     * attempts to lazily load the {@code Method} based on its name and throws a
+     * {@link PreconditionViolationException} if the method cannot be loaded.
+     *
+     * @see #getJavaClass()
+     */
+    public Method getJavaMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Class<?>[] lazyLoadParameterTypes() {
-		var value = this.parameterTypes;
-		if (value == null) {
-			value = ReflectionUtils.resolveParameterTypes(lazyLoadJavaClass(), this.methodName,
-				this.parameterTypeNames);
-			this.parameterTypes = value;
-		}
-		return value;
-	}
+    /**
+     * Get the parameter types for the selected method.
+     *
+     * <p>If the parameter types were not provided as {@link Class} references
+     * (or could not be deduced as {@code Class} references in the constructor),
+     * this method attempts to lazily load the class reference for each parameter
+     * type based on its name and throws a {@link JUnitException} if the class
+     * cannot be loaded.
+     *
+     * @return the method's parameter types; never {@code null} but potentially
+     * an empty array if the selected method does not declare parameters
+     * @since 1.10
+     * @see #getParameterTypeNames()
+     * @see Method#getParameterTypes()
+     */
+    @API(status = MAINTAINED, since = "1.13.3")
+    public Class<?>[] getParameterTypes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		MethodSelector that = (MethodSelector) o;
-		return Objects.equals(this.className, that.className)//
-				&& Objects.equals(this.methodName, that.methodName)//
-				&& Objects.equals(this.parameterTypeNames, that.parameterTypeNames);
-	}
+    private Class<?> lazyLoadJavaClass() {
+        Class<?> value = this.javaClass;
+        if (value == null) {
+            // @formatter:off
+            Try<Class<?>> tryToLoadClass = this.classLoader == null ? ReflectionSupport.tryToLoadClass(this.className) : ReflectionSupport.tryToLoadClass(this.className, this.classLoader);
+            value = tryToLoadClass.getNonNullOrThrow(cause -> new PreconditionViolationException("Could not load class with name: " + this.className, cause));
+            // @formatter:on
+            this.javaClass = value;
+        }
+        return value;
+    }
 
-	/**
-	 * @since 1.3
-	 */
-	@API(status = STABLE, since = "1.3")
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.className, this.methodName, this.parameterTypeNames);
-	}
+    private Method lazyLoadJavaMethod() {
+        var value = this.javaMethod;
+        if (value == null) {
+            Class<?> javaClass = lazyLoadJavaClass();
+            var parameterTypes = lazyLoadParameterTypes();
+            if (parameterTypes.length > 0) {
+                value = ReflectionSupport.findMethod(javaClass, this.methodName, parameterTypes).orElseThrow(() -> new PreconditionViolationException("Could not find method with name [%s] and parameter types [%s] in class [%s].".formatted(this.methodName, this.parameterTypeNames, javaClass.getName())));
+            } else {
+                value = ReflectionSupport.findMethod(javaClass, this.methodName).orElseThrow(() -> new PreconditionViolationException("Could not find method with name [%s] in class [%s].".formatted(this.methodName, javaClass.getName())));
+            }
+            this.javaMethod = value;
+        }
+        return value;
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("className", getClassName())
-				.append("methodName", getMethodName())
-				.append("parameterTypes", getParameterTypeNames())
-				.append("classLoader", getClassLoader())
-				.toString();
-		// @formatter:on
-	}
+    private Class<?>[] lazyLoadParameterTypes() {
+        var value = this.parameterTypes;
+        if (value == null) {
+            value = ReflectionUtils.resolveParameterTypes(lazyLoadJavaClass(), this.methodName, this.parameterTypeNames);
+            this.parameterTypes = value;
+        }
+        return value;
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		String fullyQualifiedMethodName = ReflectionUtils.getFullyQualifiedMethodName(this.className, this.methodName,
-			this.parameterTypeNames);
-		return Optional.of(DiscoverySelectorIdentifier.create(IdentifierParser.PREFIX, fullyQualifiedMethodName));
-	}
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for {@link MethodSelector
-	 * MethodSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+    /**
+     * @since 1.3
+     */
+    @API(status = STABLE, since = "1.3")
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private static final String PREFIX = "method";
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		public IdentifierParser() {
-		}
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for {@link MethodSelector
+     * MethodSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		@Override
-		public Optional<MethodSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			return Optional.of(DiscoverySelectors.selectMethod(identifier.getValue()));
-		}
+        private static final String PREFIX = "method";
 
-	}
+        public IdentifierParser() {
+        }
 
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Optional<MethodSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.config;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.Locale;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.platform.commons.JUnitException;
@@ -28,39 +25,35 @@ import org.junit.platform.engine.ConfigurationParameters;
 @API(status = INTERNAL, since = "5.8")
 public class EnumConfigurationParameterConverter<E extends Enum<E>> implements ConfigurationParameterConverter<E> {
 
-	private static final Logger logger = LoggerFactory.getLogger(EnumConfigurationParameterConverter.class);
+    private static final Logger logger = LoggerFactory.getLogger(EnumConfigurationParameterConverter.class);
 
-	private final Class<E> enumType;
-	private final String enumDisplayName;
+    private final Class<E> enumType;
 
-	public EnumConfigurationParameterConverter(Class<E> enumType, String enumDisplayName) {
-		this.enumType = enumType;
-		this.enumDisplayName = enumDisplayName;
-	}
+    private final String enumDisplayName;
 
-	@Override
-	public Optional<E> get(ConfigurationParameters configParams, String key) {
-		return configParams.get(key) //
-				.map(value -> convert(key, value));
-	}
+    public EnumConfigurationParameterConverter(Class<E> enumType, String enumDisplayName) {
+        this.enumType = enumType;
+        this.enumDisplayName = enumDisplayName;
+    }
 
-	public Optional<E> get(ExtensionContext extensionContext, String key) {
-		return extensionContext.getConfigurationParameter(key, value -> convert(key, value));
-	}
+    @Override
+    public Optional<E> get(ConfigurationParameters configParams, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private E convert(String key, String value) {
-		String constantName = null;
-		try {
-			constantName = value.strip().toUpperCase(Locale.ROOT);
-			E result = Enum.valueOf(enumType, constantName);
-			logger.config(() -> "Using %s '%s' set via the '%s' configuration parameter.".formatted(enumDisplayName,
-				result, key));
-			return result;
-		}
-		catch (Exception ex) {
-			throw new JUnitException("Invalid %s '%s' set via the '%s' configuration parameter.".formatted(
-				enumDisplayName, constantName, key));
-		}
-	}
+    public Optional<E> get(ExtensionContext extensionContext, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    private E convert(String key, String value) {
+        String constantName = null;
+        try {
+            constantName = value.strip().toUpperCase(Locale.ROOT);
+            E result = Enum.valueOf(enumType, constantName);
+            logger.config(() -> "Using %s '%s' set via the '%s' configuration parameter.".formatted(enumDisplayName, result, key));
+            return result;
+        } catch (Exception ex) {
+            throw new JUnitException("Invalid %s '%s' set via the '%s' configuration parameter.".formatted(enumDisplayName, constantName, key));
+        }
+    }
 }

@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static org.junit.platform.engine.support.store.NamespacedHierarchicalStore.CloseAction.closeAutoCloseables;
-
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import org.junit.platform.commons.PreconditionViolationException;
 import org.junit.platform.engine.support.store.Namespace;
 import org.junit.platform.engine.support.store.NamespacedHierarchicalStore;
@@ -34,126 +31,119 @@ import org.junit.platform.launcher.TestPlan;
  */
 class DefaultLauncherSession implements LauncherSession {
 
-	private static final LauncherInterceptor NOOP_INTERCEPTOR = new LauncherInterceptor() {
-		@Override
-		public <T> T intercept(Invocation<T> invocation) {
-			return invocation.proceed();
-		}
+    private static final LauncherInterceptor NOOP_INTERCEPTOR = new LauncherInterceptor() {
 
-		@Override
-		public void close() {
-			// do nothing
-		}
-	};
+        @Override
+        public <T> T intercept(Invocation<T> invocation) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private final NamespacedHierarchicalStore<Namespace> store = new NamespacedHierarchicalStore<>(null,
-		closeAutoCloseables());
-	private final LauncherInterceptor interceptor;
-	private final LauncherSessionListener listener;
-	private final DelegatingLauncher launcher;
+        @Override
+        public void close() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    };
 
-	DefaultLauncherSession(List<LauncherInterceptor> interceptors, //
-			Supplier<LauncherSessionListener> listenerSupplier, //
-			Function<NamespacedHierarchicalStore<Namespace>, Launcher> launcherFactory //
-	) {
-		interceptor = composite(interceptors);
-		Launcher launcher;
-		if (interceptor == NOOP_INTERCEPTOR) {
-			this.listener = listenerSupplier.get();
-			launcher = launcherFactory.apply(this.store);
-		}
-		else {
-			this.listener = interceptor.intercept(listenerSupplier::get);
-			launcher = new InterceptingLauncher(interceptor.intercept(() -> launcherFactory.apply(this.store)),
-				interceptor);
-		}
-		this.launcher = new DelegatingLauncher(launcher);
-		listener.launcherSessionOpened(this);
-	}
+    private final NamespacedHierarchicalStore<Namespace> store = new NamespacedHierarchicalStore<>(null, closeAutoCloseables());
 
-	@Override
-	public Launcher getLauncher() {
-		return launcher;
-	}
+    private final LauncherInterceptor interceptor;
 
-	LauncherSessionListener getListener() {
-		return listener;
-	}
+    private final LauncherSessionListener listener;
 
-	@Override
-	public void close() {
-		if (launcher.delegate != ClosedLauncher.INSTANCE) {
-			launcher.delegate = ClosedLauncher.INSTANCE;
-			listener.launcherSessionClosed(this);
-			store.close();
-			interceptor.close();
-		}
-	}
+    private final DelegatingLauncher launcher;
 
-	@Override
-	public NamespacedHierarchicalStore<Namespace> getStore() {
-		return store;
-	}
+    //
+    DefaultLauncherSession(//
+    List<LauncherInterceptor> interceptors, //
+    Supplier<LauncherSessionListener> listenerSupplier, //
+    Function<NamespacedHierarchicalStore<Namespace>, Launcher> launcherFactory) {
+        interceptor = composite(interceptors);
+        Launcher launcher;
+        if (interceptor == NOOP_INTERCEPTOR) {
+            this.listener = listenerSupplier.get();
+            launcher = launcherFactory.apply(this.store);
+        } else {
+            this.listener = interceptor.intercept(listenerSupplier::get);
+            launcher = new InterceptingLauncher(interceptor.intercept(() -> launcherFactory.apply(this.store)), interceptor);
+        }
+        this.launcher = new DelegatingLauncher(launcher);
+        listener.launcherSessionOpened(this);
+    }
 
-	private static class ClosedLauncher implements Launcher {
+    @Override
+    public Launcher getLauncher() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		static final ClosedLauncher INSTANCE = new ClosedLauncher();
+    LauncherSessionListener getListener() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		private ClosedLauncher() {
-		}
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
+    @Override
+    public NamespacedHierarchicalStore<Namespace> getStore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public void registerTestExecutionListeners(TestExecutionListener... listeners) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
+    private static class ClosedLauncher implements Launcher {
 
-		@Override
-		public TestPlan discover(LauncherDiscoveryRequest launcherDiscoveryRequest) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
+        static final ClosedLauncher INSTANCE = new ClosedLauncher();
 
-		@Override
-		public void execute(LauncherDiscoveryRequest launcherDiscoveryRequest, TestExecutionListener... listeners) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
+        private ClosedLauncher() {
+        }
 
-		@Override
-		public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
+        @Override
+        public void registerLauncherDiscoveryListeners(LauncherDiscoveryListener... listeners) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public void execute(LauncherExecutionRequest launcherExecutionRequest) {
-			throw new PreconditionViolationException("Launcher session has already been closed");
-		}
-	}
+        @Override
+        public void registerTestExecutionListeners(TestExecutionListener... listeners) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	private static LauncherInterceptor composite(List<LauncherInterceptor> interceptors) {
-		if (interceptors.isEmpty()) {
-			return NOOP_INTERCEPTOR;
-		}
-		return interceptors.stream() //
-				.skip(1) //
-				.reduce(interceptors.get(0), (a, b) -> new LauncherInterceptor() {
-					@Override
-					public void close() {
-						try {
-							a.close();
-						}
-						finally {
-							b.close();
-						}
-					}
+        @Override
+        public TestPlan discover(LauncherDiscoveryRequest launcherDiscoveryRequest) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-					@Override
-					public <T> T intercept(Invocation<T> invocation) {
-						return a.intercept(() -> b.intercept(invocation));
-					}
-				});
-	}
+        @Override
+        public void execute(LauncherDiscoveryRequest launcherDiscoveryRequest, TestExecutionListener... listeners) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public void execute(TestPlan testPlan, TestExecutionListener... listeners) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public void execute(LauncherExecutionRequest launcherExecutionRequest) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    private static LauncherInterceptor composite(List<LauncherInterceptor> interceptors) {
+        if (interceptors.isEmpty()) {
+            return NOOP_INTERCEPTOR;
+        }
+        return //
+        interceptors.stream().skip(//
+        1).reduce(interceptors.get(0), (a, b) -> new LauncherInterceptor() {
+
+            @Override
+            public void close() {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+
+            @Override
+            public <T> T intercept(Invocation<T> invocation) {
+                throw new UnsupportedOperationException("STUB: not implemented");
+            }
+        });
+    }
 }

@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import java.util.Collection;
-
 import org.junit.platform.engine.TestTag;
 
 /**
@@ -19,92 +17,30 @@ import org.junit.platform.engine.TestTag;
  */
 class TagExpressions {
 
-	static TagExpression tag(String tag) {
-		TestTag testTag = TestTag.create(tag);
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return tags.contains(testTag);
-			}
+    static TagExpression tag(String tag) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			@Override
-			public String toString() {
-				return testTag.getName();
-			}
-		};
-	}
+    static TagExpression none() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static TagExpression none() {
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return tags.isEmpty();
-			}
+    static TagExpression any() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			@Override
-			public String toString() {
-				return "none()";
-			}
-		};
-	}
+    static TagExpression not(TagExpression toNegate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static TagExpression any() {
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return !tags.isEmpty();
-			}
+    static TagExpression and(TagExpression lhs, TagExpression rhs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			@Override
-			public String toString() {
-				return "any()";
-			}
-		};
-	}
+    static TagExpression or(TagExpression lhs, TagExpression rhs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static TagExpression not(TagExpression toNegate) {
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return !toNegate.evaluate(tags);
-			}
-
-			@Override
-			public String toString() {
-				return "!" + toNegate;
-			}
-		};
-	}
-
-	static TagExpression and(TagExpression lhs, TagExpression rhs) {
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return lhs.evaluate(tags) && rhs.evaluate(tags);
-			}
-
-			@Override
-			public String toString() {
-				return "(" + lhs + " & " + rhs + ")";
-			}
-		};
-	}
-
-	static TagExpression or(TagExpression lhs, TagExpression rhs) {
-		return new TagExpression() {
-			@Override
-			public boolean evaluate(Collection<TestTag> tags) {
-				return lhs.evaluate(tags) || rhs.evaluate(tags);
-			}
-
-			@Override
-			public String toString() {
-				return "(" + lhs + " | " + rhs + ")";
-			}
-		};
-	}
-
-	private TagExpressions() {
-	}
-
+    private TagExpressions() {
+    }
 }

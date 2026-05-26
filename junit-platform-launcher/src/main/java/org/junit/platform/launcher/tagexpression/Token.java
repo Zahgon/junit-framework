@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 /**
@@ -15,29 +14,27 @@ package org.junit.platform.launcher.tagexpression;
  */
 record Token(int startIndex, String rawString) {
 
-	String string() {
-		return rawString.strip();
-	}
+    String string() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int strippedTokenStartIndex() {
-		return startIndex + rawString.indexOf(string());
-	}
+    public int strippedTokenStartIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public boolean isLeftOf(Token token) {
-		return lastCharacterIndex() < token.startIndex;
-	}
+    public boolean isLeftOf(Token token) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int lastCharacterIndex() {
-		return endIndexExclusive() - 1;
-	}
+    public int lastCharacterIndex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public int endIndexExclusive() {
-		return startIndex + rawString.length();
-	}
+    public int endIndexExclusive() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	public Token concatenate(Token rightOfThis) {
-		String concatenatedRawString = this.rawString + rightOfThis.rawString;
-		return new Token(startIndex, concatenatedRawString);
-	}
-
+    public Token concatenate(Token rightOfThis) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

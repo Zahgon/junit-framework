@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -31,66 +29,62 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
  */
 final class MethodExtensionContext extends AbstractExtensionContext<TestMethodTestDescriptor> {
 
-	private final ThrowableCollector throwableCollector;
+    private final ThrowableCollector throwableCollector;
 
-	private @Nullable TestInstances testInstances;
+    @Nullable
+    private TestInstances testInstances;
 
-	MethodExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener,
-			TestMethodTestDescriptor testDescriptor, JupiterConfiguration configuration,
-			ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade,
-			ThrowableCollector throwableCollector) {
+    MethodExtensionContext(ExtensionContext parent, EngineExecutionListener engineExecutionListener, TestMethodTestDescriptor testDescriptor, JupiterConfiguration configuration, ExtensionRegistry extensionRegistry, LauncherStoreFacade launcherStoreFacade, ThrowableCollector throwableCollector) {
+        super(parent, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
+        this.throwableCollector = throwableCollector;
+    }
 
-		super(parent, engineExecutionListener, testDescriptor, configuration, extensionRegistry, launcherStoreFacade);
+    @Override
+    public Optional<AnnotatedElement> getElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		this.throwableCollector = throwableCollector;
-	}
+    @Override
+    public Optional<Class<?>> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<AnnotatedElement> getElement() {
-		return Optional.of(getTestDescriptor().getTestMethod());
-	}
+    @Override
+    public List<Class<?>> getEnclosingTestClasses() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Class<?>> getTestClass() {
-		return Optional.of(getTestDescriptor().getTestClass());
-	}
+    @Override
+    public Optional<Lifecycle> getTestInstanceLifecycle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Class<?>> getEnclosingTestClasses() {
-		return getTestDescriptor().getEnclosingTestClasses();
-	}
+    @Override
+    public Optional<Object> getTestInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Lifecycle> getTestInstanceLifecycle() {
-		return getParent().flatMap(ExtensionContext::getTestInstanceLifecycle);
-	}
+    @Override
+    public Optional<TestInstances> getTestInstances() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Object> getTestInstance() {
-		return getTestInstances().map(TestInstances::getInnermostInstance);
-	}
+    void setTestInstances(TestInstances testInstances) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<TestInstances> getTestInstances() {
-		return Optional.ofNullable(this.testInstances);
-	}
+    @Override
+    public Optional<Method> getTestMethod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	void setTestInstances(TestInstances testInstances) {
-		this.testInstances = testInstances;
-	}
+    @Override
+    public Optional<Throwable> getExecutionException() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<Method> getTestMethod() {
-		return Optional.of(getTestDescriptor().getTestMethod());
-	}
-
-	@Override
-	public Optional<Throwable> getExecutionException() {
-		return Optional.ofNullable(this.throwableCollector.getThrowable());
-	}
-
-	@Override
-	protected Node.ExecutionMode getPlatformExecutionMode() {
-		return getTestDescriptor().getExecutionMode();
-	}
+    @Override
+    protected Node.ExecutionMode getPlatformExecutionMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

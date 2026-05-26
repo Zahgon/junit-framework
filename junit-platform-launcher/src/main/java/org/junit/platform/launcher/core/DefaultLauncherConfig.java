@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.core;
 
 import static java.util.Collections.unmodifiableCollection;
-
 import java.util.Collection;
-
 import org.junit.platform.engine.TestEngine;
 import org.junit.platform.launcher.LauncherDiscoveryListener;
 import org.junit.platform.launcher.LauncherSessionListener;
@@ -27,86 +24,86 @@ import org.junit.platform.launcher.TestExecutionListener;
  */
 class DefaultLauncherConfig implements LauncherConfig {
 
-	private final boolean testEngineAutoRegistrationEnabled;
-	private final boolean launcherSessionListenerAutoRegistrationEnabled;
-	private final boolean launcherDiscoveryListenerAutoRegistrationEnabled;
-	private final boolean testExecutionListenerAutoRegistrationEnabled;
-	private final boolean postDiscoveryFilterAutoRegistrationEnabled;
-	private final Collection<TestEngine> additionalTestEngines;
-	private final Collection<LauncherSessionListener> additionalLauncherSessionListeners;
-	private final Collection<LauncherDiscoveryListener> additionalLauncherDiscoveryListeners;
-	private final Collection<TestExecutionListener> additionalTestExecutionListeners;
-	private final Collection<PostDiscoveryFilter> additionalPostDiscoveryFilters;
+    private final boolean testEngineAutoRegistrationEnabled;
 
-	DefaultLauncherConfig(boolean testEngineAutoRegistrationEnabled,
-			boolean launcherSessionListenerAutoRegistrationEnabled,
-			boolean launcherDiscoveryListenerAutoRegistrationEnabled,
-			boolean testExecutionListenerAutoRegistrationEnabled, boolean postDiscoveryFilterAutoRegistrationEnabled,
-			Collection<TestEngine> additionalTestEngines,
-			Collection<LauncherSessionListener> additionalLauncherSessionListeners,
-			Collection<LauncherDiscoveryListener> additionalLauncherDiscoveryListeners,
-			Collection<TestExecutionListener> additionalTestExecutionListeners,
-			Collection<PostDiscoveryFilter> additionalPostDiscoveryFilters) {
-		this.launcherSessionListenerAutoRegistrationEnabled = launcherSessionListenerAutoRegistrationEnabled;
-		this.launcherDiscoveryListenerAutoRegistrationEnabled = launcherDiscoveryListenerAutoRegistrationEnabled;
-		this.testExecutionListenerAutoRegistrationEnabled = testExecutionListenerAutoRegistrationEnabled;
-		this.testEngineAutoRegistrationEnabled = testEngineAutoRegistrationEnabled;
-		this.postDiscoveryFilterAutoRegistrationEnabled = postDiscoveryFilterAutoRegistrationEnabled;
-		this.additionalTestEngines = unmodifiableCollection(additionalTestEngines);
-		this.additionalLauncherSessionListeners = unmodifiableCollection(additionalLauncherSessionListeners);
-		this.additionalLauncherDiscoveryListeners = unmodifiableCollection(additionalLauncherDiscoveryListeners);
-		this.additionalTestExecutionListeners = unmodifiableCollection(additionalTestExecutionListeners);
-		this.additionalPostDiscoveryFilters = unmodifiableCollection(additionalPostDiscoveryFilters);
-	}
+    private final boolean launcherSessionListenerAutoRegistrationEnabled;
 
-	@Override
-	public boolean isTestEngineAutoRegistrationEnabled() {
-		return this.testEngineAutoRegistrationEnabled;
-	}
+    private final boolean launcherDiscoveryListenerAutoRegistrationEnabled;
 
-	@Override
-	public boolean isLauncherSessionListenerAutoRegistrationEnabled() {
-		return launcherSessionListenerAutoRegistrationEnabled;
-	}
+    private final boolean testExecutionListenerAutoRegistrationEnabled;
 
-	@Override
-	public boolean isLauncherDiscoveryListenerAutoRegistrationEnabled() {
-		return launcherDiscoveryListenerAutoRegistrationEnabled;
-	}
+    private final boolean postDiscoveryFilterAutoRegistrationEnabled;
 
-	@Override
-	public boolean isTestExecutionListenerAutoRegistrationEnabled() {
-		return this.testExecutionListenerAutoRegistrationEnabled;
-	}
+    private final Collection<TestEngine> additionalTestEngines;
 
-	@Override
-	public boolean isPostDiscoveryFilterAutoRegistrationEnabled() {
-		return this.postDiscoveryFilterAutoRegistrationEnabled;
-	}
+    private final Collection<LauncherSessionListener> additionalLauncherSessionListeners;
 
-	@Override
-	public Collection<TestEngine> getAdditionalTestEngines() {
-		return this.additionalTestEngines;
-	}
+    private final Collection<LauncherDiscoveryListener> additionalLauncherDiscoveryListeners;
 
-	@Override
-	public Collection<LauncherSessionListener> getAdditionalLauncherSessionListeners() {
-		return additionalLauncherSessionListeners;
-	}
+    private final Collection<TestExecutionListener> additionalTestExecutionListeners;
 
-	@Override
-	public Collection<LauncherDiscoveryListener> getAdditionalLauncherDiscoveryListeners() {
-		return additionalLauncherDiscoveryListeners;
-	}
+    private final Collection<PostDiscoveryFilter> additionalPostDiscoveryFilters;
 
-	@Override
-	public Collection<TestExecutionListener> getAdditionalTestExecutionListeners() {
-		return this.additionalTestExecutionListeners;
-	}
+    DefaultLauncherConfig(boolean testEngineAutoRegistrationEnabled, boolean launcherSessionListenerAutoRegistrationEnabled, boolean launcherDiscoveryListenerAutoRegistrationEnabled, boolean testExecutionListenerAutoRegistrationEnabled, boolean postDiscoveryFilterAutoRegistrationEnabled, Collection<TestEngine> additionalTestEngines, Collection<LauncherSessionListener> additionalLauncherSessionListeners, Collection<LauncherDiscoveryListener> additionalLauncherDiscoveryListeners, Collection<TestExecutionListener> additionalTestExecutionListeners, Collection<PostDiscoveryFilter> additionalPostDiscoveryFilters) {
+        this.launcherSessionListenerAutoRegistrationEnabled = launcherSessionListenerAutoRegistrationEnabled;
+        this.launcherDiscoveryListenerAutoRegistrationEnabled = launcherDiscoveryListenerAutoRegistrationEnabled;
+        this.testExecutionListenerAutoRegistrationEnabled = testExecutionListenerAutoRegistrationEnabled;
+        this.testEngineAutoRegistrationEnabled = testEngineAutoRegistrationEnabled;
+        this.postDiscoveryFilterAutoRegistrationEnabled = postDiscoveryFilterAutoRegistrationEnabled;
+        this.additionalTestEngines = unmodifiableCollection(additionalTestEngines);
+        this.additionalLauncherSessionListeners = unmodifiableCollection(additionalLauncherSessionListeners);
+        this.additionalLauncherDiscoveryListeners = unmodifiableCollection(additionalLauncherDiscoveryListeners);
+        this.additionalTestExecutionListeners = unmodifiableCollection(additionalTestExecutionListeners);
+        this.additionalPostDiscoveryFilters = unmodifiableCollection(additionalPostDiscoveryFilters);
+    }
 
-	@Override
-	public Collection<PostDiscoveryFilter> getAdditionalPostDiscoveryFilters() {
-		return this.additionalPostDiscoveryFilters;
-	}
+    @Override
+    public boolean isTestEngineAutoRegistrationEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean isLauncherSessionListenerAutoRegistrationEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isLauncherDiscoveryListenerAutoRegistrationEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isTestExecutionListenerAutoRegistrationEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isPostDiscoveryFilterAutoRegistrationEnabled() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<TestEngine> getAdditionalTestEngines() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<LauncherSessionListener> getAdditionalLauncherSessionListeners() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<LauncherDiscoveryListener> getAdditionalLauncherDiscoveryListeners() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<TestExecutionListener> getAdditionalTestExecutionListeners() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Collection<PostDiscoveryFilter> getAdditionalPostDiscoveryFilters() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

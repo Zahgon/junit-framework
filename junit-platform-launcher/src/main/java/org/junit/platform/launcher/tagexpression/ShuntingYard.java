@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.tagexpression;
 
 import static java.lang.Integer.MIN_VALUE;
@@ -20,7 +19,6 @@ import static org.junit.platform.launcher.tagexpression.ParseStatus.success;
 import static org.junit.platform.launcher.tagexpression.TagExpressions.any;
 import static org.junit.platform.launcher.tagexpression.TagExpressions.none;
 import static org.junit.platform.launcher.tagexpression.TagExpressions.tag;
-
 import java.util.List;
 
 /**
@@ -32,134 +30,129 @@ import java.util.List;
  */
 class ShuntingYard {
 
-	private static final Operator RightParenthesis = nullaryOperator(")", -1);
-	private static final Operator LeftParenthesis = nullaryOperator("(", -2);
-	private static final Operator Sentinel = nullaryOperator("sentinel", MIN_VALUE);
-	private static final Token SentinelToken = new Token(-1, "");
+    private static final Operator RightParenthesis = nullaryOperator(")", -1);
 
-	private final Operators validOperators = new Operators();
-	private final Stack<TokenWith<TagExpression>> expressions = new DequeStack<>();
-	private final Stack<TokenWith<Operator>> operators = new DequeStack<>();
-	private final List<Token> tokens;
+    private static final Operator LeftParenthesis = nullaryOperator("(", -2);
 
-	ShuntingYard(List<Token> tokens) {
-		this.tokens = tokens;
-		pushOperatorAt(SentinelToken, Sentinel);
-	}
+    private static final Operator Sentinel = nullaryOperator("sentinel", MIN_VALUE);
 
-	public ParseResult execute() {
-		// @formatter:off
-		ParseStatus parseStatus = processTokens()
-				.process(this::consumeRemainingOperators)
-				.process(this::ensureOnlySingleExpressionRemains);
-		// @formatter:on
-		if (parseStatus.isError()) {
-			return ParseResults.error(requireNonNull(parseStatus.errorMessage));
-		}
-		return ParseResults.success(expressions.pop().element());
-	}
+    private static final Token SentinelToken = new Token(-1, "");
 
-	private ParseStatus processTokens() {
-		ParseStatus parseStatus = success();
-		for (Token token : tokens) {
-			parseStatus = parseStatus.process(() -> process(token));
-		}
-		return parseStatus;
-	}
+    private final Operators validOperators = new Operators();
 
-	private ParseStatus process(Token token) {
-		String trimmed = token.string();
-		if (LeftParenthesis.represents(trimmed)) {
-			pushOperatorAt(token, LeftParenthesis);
-			return success();
-		}
-		if (RightParenthesis.represents(trimmed)) {
-			return findMatchingLeftParenthesis(token);
-		}
-		var operator = validOperators.operatorFor(trimmed);
-		if (operator != null) {
-			return findOperands(token, operator);
-		}
-		pushExpressionAt(token, convertLeafTokenToExpression(trimmed));
-		return success();
-	}
+    private final Stack<TokenWith<TagExpression>> expressions = new DequeStack<>();
 
-	private TagExpression convertLeafTokenToExpression(String trimmed) {
-		if ("any()".equalsIgnoreCase(trimmed)) {
-			return any();
-		}
-		if ("none()".equalsIgnoreCase(trimmed)) {
-			return none();
-		}
-		return tag(trimmed);
-	}
+    private final Stack<TokenWith<Operator>> operators = new DequeStack<>();
 
-	private ParseStatus findMatchingLeftParenthesis(Token token) {
-		while (!operators.isEmpty()) {
-			TokenWith<Operator> tokenWithWithOperator = operators.pop();
-			Operator operator = tokenWithWithOperator.element();
-			if (LeftParenthesis.equals(operator)) {
-				return success();
-			}
-			ParseStatus parseStatus = operator.createAndAddExpressionTo(expressions, tokenWithWithOperator.token());
-			if (parseStatus.isError()) {
-				return parseStatus;
-			}
-		}
-		return missingOpeningParenthesis(token, RightParenthesis.representation());
-	}
+    private final List<Token> tokens;
 
-	private ParseStatus findOperands(Token token, Operator currentOperator) {
-		while (currentOperator.hasLowerPrecedenceThan(previousOperator())
-				|| (currentOperator.hasSamePrecedenceAs(previousOperator()) && currentOperator.isLeftAssociative())) {
-			TokenWith<Operator> tokenWithWithOperator = operators.pop();
-			ParseStatus parseStatus = tokenWithWithOperator.element().createAndAddExpressionTo(expressions,
-				tokenWithWithOperator.token());
-			if (parseStatus.isError()) {
-				return parseStatus;
-			}
-		}
-		pushOperatorAt(token, currentOperator);
-		return success();
-	}
+    ShuntingYard(List<Token> tokens) {
+        this.tokens = tokens;
+        pushOperatorAt(SentinelToken, Sentinel);
+    }
 
-	private Operator previousOperator() {
-		return operators.peek().element();
-	}
+    public ParseResult execute() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void pushExpressionAt(Token token, TagExpression tagExpression) {
-		expressions.push(new TokenWith<>(token, tagExpression));
-	}
+    private ParseStatus processTokens() {
+        ParseStatus parseStatus = success();
+        for (Token token : tokens) {
+            parseStatus = parseStatus.process(() -> process(token));
+        }
+        return parseStatus;
+    }
 
-	private void pushOperatorAt(Token token, Operator operator) {
-		operators.push(new TokenWith<>(token, operator));
-	}
+    private ParseStatus process(Token token) {
+        String trimmed = token.string();
+        if (LeftParenthesis.represents(trimmed)) {
+            pushOperatorAt(token, LeftParenthesis);
+            return success();
+        }
+        if (RightParenthesis.represents(trimmed)) {
+            return findMatchingLeftParenthesis(token);
+        }
+        var operator = validOperators.operatorFor(trimmed);
+        if (operator != null) {
+            return findOperands(token, operator);
+        }
+        pushExpressionAt(token, convertLeafTokenToExpression(trimmed));
+        return success();
+    }
 
-	private ParseStatus consumeRemainingOperators() {
-		while (!operators.isEmpty()) {
-			TokenWith<Operator> tokenWithWithOperator = operators.pop();
-			Operator operator = tokenWithWithOperator.element();
-			if (LeftParenthesis.equals(operator)) {
-				return missingClosingParenthesis(tokenWithWithOperator.token(), operator.representation());
-			}
-			ParseStatus parseStatus = operator.createAndAddExpressionTo(expressions, tokenWithWithOperator.token());
-			if (parseStatus.isError()) {
-				return parseStatus;
-			}
-		}
-		return success();
-	}
+    private TagExpression convertLeafTokenToExpression(String trimmed) {
+        if ("any()".equalsIgnoreCase(trimmed)) {
+            return any();
+        }
+        if ("none()".equalsIgnoreCase(trimmed)) {
+            return none();
+        }
+        return tag(trimmed);
+    }
 
-	private ParseStatus ensureOnlySingleExpressionRemains() {
-		if (expressions.size() == 1) {
-			return success();
-		}
-		if (expressions.isEmpty()) {
-			return emptyTagExpression();
-		}
-		TokenWith<TagExpression> rhs = expressions.pop();
-		TokenWith<TagExpression> lhs = expressions.pop();
-		return ParseStatus.missingOperatorBetween(lhs, rhs);
-	}
+    private ParseStatus findMatchingLeftParenthesis(Token token) {
+        while (!operators.isEmpty()) {
+            TokenWith<Operator> tokenWithWithOperator = operators.pop();
+            Operator operator = tokenWithWithOperator.element();
+            if (LeftParenthesis.equals(operator)) {
+                return success();
+            }
+            ParseStatus parseStatus = operator.createAndAddExpressionTo(expressions, tokenWithWithOperator.token());
+            if (parseStatus.isError()) {
+                return parseStatus;
+            }
+        }
+        return missingOpeningParenthesis(token, RightParenthesis.representation());
+    }
 
+    private ParseStatus findOperands(Token token, Operator currentOperator) {
+        while (currentOperator.hasLowerPrecedenceThan(previousOperator()) || (currentOperator.hasSamePrecedenceAs(previousOperator()) && currentOperator.isLeftAssociative())) {
+            TokenWith<Operator> tokenWithWithOperator = operators.pop();
+            ParseStatus parseStatus = tokenWithWithOperator.element().createAndAddExpressionTo(expressions, tokenWithWithOperator.token());
+            if (parseStatus.isError()) {
+                return parseStatus;
+            }
+        }
+        pushOperatorAt(token, currentOperator);
+        return success();
+    }
+
+    private Operator previousOperator() {
+        return operators.peek().element();
+    }
+
+    private void pushExpressionAt(Token token, TagExpression tagExpression) {
+        expressions.push(new TokenWith<>(token, tagExpression));
+    }
+
+    private void pushOperatorAt(Token token, Operator operator) {
+        operators.push(new TokenWith<>(token, operator));
+    }
+
+    private ParseStatus consumeRemainingOperators() {
+        while (!operators.isEmpty()) {
+            TokenWith<Operator> tokenWithWithOperator = operators.pop();
+            Operator operator = tokenWithWithOperator.element();
+            if (LeftParenthesis.equals(operator)) {
+                return missingClosingParenthesis(tokenWithWithOperator.token(), operator.representation());
+            }
+            ParseStatus parseStatus = operator.createAndAddExpressionTo(expressions, tokenWithWithOperator.token());
+            if (parseStatus.isError()) {
+                return parseStatus;
+            }
+        }
+        return success();
+    }
+
+    private ParseStatus ensureOnlySingleExpressionRemains() {
+        if (expressions.size() == 1) {
+            return success();
+        }
+        if (expressions.isEmpty()) {
+            return emptyTagExpression();
+        }
+        TokenWith<TagExpression> rhs = expressions.pop();
+        TokenWith<TagExpression> lhs = expressions.pop();
+        return ParseStatus.missingOperatorBetween(lhs, rhs);
+    }
 }

@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.ServiceLoader;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
-
 import org.apiguardian.api.API;
 
 /**
@@ -32,30 +29,19 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "1.11")
 public class ServiceLoaderUtils {
 
-	private ServiceLoaderUtils() {
-		/* no-op */
-	}
+    private ServiceLoaderUtils() {
+        /* no-op */
+    }
 
-	/**
-	 * Filters the supplied service loader using the supplied predicate.
-	 *
-	 * @param <T> the type of the service
-	 * @param serviceLoader the service loader to be filtered
-	 * @param providerPredicate the predicate to filter the loaded services
-	 * @return a stream of loaded services that match the predicate
-	 */
-	public static <T> Stream<T> filter(ServiceLoader<T> serviceLoader,
-			Predicate<? super Class<? extends T>> providerPredicate) {
-
-		Preconditions.notNull(serviceLoader, "serviceLoader must not be null");
-		Preconditions.notNull(providerPredicate, "providerPredicate must not be null");
-
-		// @formatter:off
-		return serviceLoader
-				.stream()
-				.filter(provider -> providerPredicate.test(provider.type()))
-				.map(ServiceLoader.Provider::get);
-		// @formatter:on
-	}
-
+    /**
+     * Filters the supplied service loader using the supplied predicate.
+     *
+     * @param <T> the type of the service
+     * @param serviceLoader the service loader to be filtered
+     * @param providerPredicate the predicate to filter the loaded services
+     * @return a stream of loaded services that match the predicate
+     */
+    public static <T> Stream<T> filter(ServiceLoader<T> serviceLoader, Predicate<? super Class<? extends T>> providerPredicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

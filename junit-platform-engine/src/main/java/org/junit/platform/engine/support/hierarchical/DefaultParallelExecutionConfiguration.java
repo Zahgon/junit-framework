@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.hierarchical;
 
 import java.util.concurrent.ForkJoinPool;
@@ -18,50 +17,54 @@ import java.util.function.Predicate;
  */
 class DefaultParallelExecutionConfiguration implements ParallelExecutionConfiguration {
 
-	private final int parallelism;
-	private final int minimumRunnable;
-	private final int maxPoolSize;
-	private final int corePoolSize;
-	private final int keepAliveSeconds;
-	private final Predicate<? super ForkJoinPool> saturate;
+    private final int parallelism;
 
-	DefaultParallelExecutionConfiguration(int parallelism, int minimumRunnable, int maxPoolSize, int corePoolSize,
-			int keepAliveSeconds, Predicate<? super ForkJoinPool> saturate) {
-		this.parallelism = parallelism;
-		this.minimumRunnable = minimumRunnable;
-		this.maxPoolSize = maxPoolSize;
-		this.corePoolSize = corePoolSize;
-		this.keepAliveSeconds = keepAliveSeconds;
-		this.saturate = saturate;
-	}
+    private final int minimumRunnable;
 
-	@Override
-	public int getParallelism() {
-		return parallelism;
-	}
+    private final int maxPoolSize;
 
-	@Override
-	public int getMinimumRunnable() {
-		return minimumRunnable;
-	}
+    private final int corePoolSize;
 
-	@Override
-	public int getMaxPoolSize() {
-		return maxPoolSize;
-	}
+    private final int keepAliveSeconds;
 
-	@Override
-	public int getCorePoolSize() {
-		return corePoolSize;
-	}
+    private final Predicate<? super ForkJoinPool> saturate;
 
-	@Override
-	public int getKeepAliveSeconds() {
-		return keepAliveSeconds;
-	}
+    DefaultParallelExecutionConfiguration(int parallelism, int minimumRunnable, int maxPoolSize, int corePoolSize, int keepAliveSeconds, Predicate<? super ForkJoinPool> saturate) {
+        this.parallelism = parallelism;
+        this.minimumRunnable = minimumRunnable;
+        this.maxPoolSize = maxPoolSize;
+        this.corePoolSize = corePoolSize;
+        this.keepAliveSeconds = keepAliveSeconds;
+        this.saturate = saturate;
+    }
 
-	@Override
-	public Predicate<? super ForkJoinPool> getSaturatePredicate() {
-		return saturate;
-	}
+    @Override
+    public int getParallelism() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getMinimumRunnable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getMaxPoolSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getCorePoolSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int getKeepAliveSeconds() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Predicate<? super ForkJoinPool> getSaturatePredicate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

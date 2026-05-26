@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.discovery;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.junit.jupiter.api.MethodDescriptor;
 import org.junit.jupiter.api.MethodOrdererContext;
 import org.junit.jupiter.engine.config.JupiterConfiguration;
@@ -25,36 +23,35 @@ import org.junit.platform.commons.util.ToStringBuilder;
  */
 class DefaultMethodOrdererContext implements MethodOrdererContext {
 
-	private final Class<?> testClass;
-	private final List<? extends MethodDescriptor> methodDescriptors;
-	private final JupiterConfiguration configuration;
+    private final Class<?> testClass;
 
-	DefaultMethodOrdererContext(Class<?> testClass, List<? extends MethodDescriptor> methodDescriptors,
-			JupiterConfiguration configuration) {
+    private final List<? extends MethodDescriptor> methodDescriptors;
 
-		this.testClass = testClass;
-		this.methodDescriptors = methodDescriptors;
-		this.configuration = configuration;
-	}
+    private final JupiterConfiguration configuration;
 
-	@Override
-	public final Class<?> getTestClass() {
-		return this.testClass;
-	}
+    DefaultMethodOrdererContext(Class<?> testClass, List<? extends MethodDescriptor> methodDescriptors, JupiterConfiguration configuration) {
+        this.testClass = testClass;
+        this.methodDescriptors = methodDescriptors;
+        this.configuration = configuration;
+    }
 
-	@Override
-	public List<? extends MethodDescriptor> getMethodDescriptors() {
-		return this.methodDescriptors;
-	}
+    @Override
+    public final Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<String> getConfigurationParameter(String key) {
-		return this.configuration.getRawConfigurationParameter(key);
-	}
+    @Override
+    public List<? extends MethodDescriptor> getMethodDescriptors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this).append("methodDescriptors", methodDescriptors).toString();
-	}
+    @Override
+    public Optional<String> getConfigurationParameter(String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

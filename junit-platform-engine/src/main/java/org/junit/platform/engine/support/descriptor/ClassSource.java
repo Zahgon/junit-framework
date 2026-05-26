@@ -7,16 +7,13 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.support.descriptor;
 
 import static org.apiguardian.api.API.Status.STABLE;
-
 import java.io.Serial;
 import java.net.URI;
 import java.util.Objects;
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.PreconditionViolationException;
@@ -45,184 +42,155 @@ import org.junit.platform.engine.TestSource;
 @API(status = STABLE, since = "1.0")
 public final class ClassSource implements TestSource {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * {@link URI} {@linkplain URI#getScheme() scheme} for class sources: {@value}
-	 *
-	 * @since 1.8
-	 */
-	@API(status = STABLE, since = "1.8")
-	public static final String CLASS_SCHEME = "class";
+    /**
+     * {@link URI} {@linkplain URI#getScheme() scheme} for class sources: {@value}
+     *
+     * @since 1.8
+     */
+    @API(status = STABLE, since = "1.8")
+    public static final String CLASS_SCHEME = "class";
 
-	/**
-	 * Create a new {@code ClassSource} using the supplied class name.
-	 *
-	 * @param className the class name; must not be {@code null} or blank
-	 */
-	public static ClassSource from(String className) {
-		return new ClassSource(className);
-	}
+    /**
+     * Create a new {@code ClassSource} using the supplied class name.
+     *
+     * @param className the class name; must not be {@code null} or blank
+     */
+    public static ClassSource from(String className) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@code ClassSource} using the supplied class name and
-	 * {@linkplain FilePosition file position}.
-	 *
-	 * @param className the class name; must not be {@code null} or blank
-	 * @param filePosition the position in the source file; may be {@code null}
-	 */
-	public static ClassSource from(String className, @Nullable FilePosition filePosition) {
-		return new ClassSource(className, filePosition);
-	}
+    /**
+     * Create a new {@code ClassSource} using the supplied class name and
+     * {@linkplain FilePosition file position}.
+     *
+     * @param className the class name; must not be {@code null} or blank
+     * @param filePosition the position in the source file; may be {@code null}
+     */
+    public static ClassSource from(String className, @Nullable FilePosition filePosition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@code ClassSource} using the supplied {@linkplain Class class}.
-	 *
-	 * @param javaClass the Java class; must not be {@code null}
-	 */
-	public static ClassSource from(Class<?> javaClass) {
-		return new ClassSource(javaClass);
-	}
+    /**
+     * Create a new {@code ClassSource} using the supplied {@linkplain Class class}.
+     *
+     * @param javaClass the Java class; must not be {@code null}
+     */
+    public static ClassSource from(Class<?> javaClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@code ClassSource} using the supplied {@linkplain Class class}
-	 * and {@linkplain FilePosition file position}.
-	 *
-	 * @param javaClass the Java class; must not be {@code null}
-	 * @param filePosition the position in the Java source file; may be {@code null}
-	 */
-	public static ClassSource from(Class<?> javaClass, FilePosition filePosition) {
-		return new ClassSource(javaClass, filePosition);
-	}
+    /**
+     * Create a new {@code ClassSource} using the supplied {@linkplain Class class}
+     * and {@linkplain FilePosition file position}.
+     *
+     * @param javaClass the Java class; must not be {@code null}
+     * @param filePosition the position in the Java source file; may be {@code null}
+     */
+    public static ClassSource from(Class<?> javaClass, FilePosition filePosition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Create a new {@code ClassSource} from the supplied {@link URI}.
-	 *
-	 * <p>URIs should be formatted as {@code class:fully.qualified.class.Name}.
-	 * The {@linkplain URI#getQuery() query} component of the {@code URI}, if
-	 * present, will be used to retrieve the {@link FilePosition} via
-	 * {@link FilePosition#fromQuery(String)}. For example, line 42 and column
-	 * 13 can be referenced in class {@code org.example.MyType} via the following
-	 * URI: {@code class:com.example.MyType?line=42&column=13}. The URI fragment,
-	 * if present, will be ignored.
-	 *
-	 * @param uri the {@code URI} for the class source; never {@code null}
-	 * @return a new {@code ClassSource}; never {@code null}
-	 * @throws PreconditionViolationException if the supplied {@code URI} is
-	 * {@code null}, if the scheme of the supplied {@code URI} is not equal
-	 * to the {@link #CLASS_SCHEME}, or if the specified class name is empty
-	 * @since 1.8
-	 * @see #CLASS_SCHEME
-	 */
-	@API(status = STABLE, since = "1.8")
-	public static ClassSource from(URI uri) {
-		Preconditions.notNull(uri, "URI must not be null");
-		Preconditions.condition(CLASS_SCHEME.equals(uri.getScheme()),
-			() -> "URI [" + uri + "] must have [" + CLASS_SCHEME + "] scheme");
+    /**
+     * Create a new {@code ClassSource} from the supplied {@link URI}.
+     *
+     * <p>URIs should be formatted as {@code class:fully.qualified.class.Name}.
+     * The {@linkplain URI#getQuery() query} component of the {@code URI}, if
+     * present, will be used to retrieve the {@link FilePosition} via
+     * {@link FilePosition#fromQuery(String)}. For example, line 42 and column
+     * 13 can be referenced in class {@code org.example.MyType} via the following
+     * URI: {@code class:com.example.MyType?line=42&column=13}. The URI fragment,
+     * if present, will be ignored.
+     *
+     * @param uri the {@code URI} for the class source; never {@code null}
+     * @return a new {@code ClassSource}; never {@code null}
+     * @throws PreconditionViolationException if the supplied {@code URI} is
+     * {@code null}, if the scheme of the supplied {@code URI} is not equal
+     * to the {@link #CLASS_SCHEME}, or if the specified class name is empty
+     * @since 1.8
+     * @see #CLASS_SCHEME
+     */
+    @API(status = STABLE, since = "1.8")
+    public static ClassSource from(URI uri) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		String className = uri.getSchemeSpecificPart();
-		FilePosition filePosition = null;
-		int indexOfQuery = className.indexOf('?');
-		if (indexOfQuery >= 0) {
-			filePosition = FilePosition.fromQuery(className.substring(indexOfQuery + 1)).orElse(null);
-			className = className.substring(0, indexOfQuery);
-		}
+    private final String className;
 
-		return ClassSource.from(className, filePosition);
-	}
+    @Nullable
+    private final FilePosition filePosition;
 
-	private final String className;
+    @Nullable
+    private Class<?> javaClass;
 
-	private final @Nullable FilePosition filePosition;
+    private ClassSource(String className) {
+        this(className, null);
+    }
 
-	private @Nullable Class<?> javaClass;
+    private ClassSource(String className, @Nullable FilePosition filePosition) {
+        this.className = Preconditions.notBlank(className, "Class name must not be null or blank");
+        this.filePosition = filePosition;
+    }
 
-	private ClassSource(String className) {
-		this(className, null);
-	}
+    private ClassSource(Class<?> javaClass) {
+        this(javaClass, null);
+    }
 
-	private ClassSource(String className, @Nullable FilePosition filePosition) {
-		this.className = Preconditions.notBlank(className, "Class name must not be null or blank");
-		this.filePosition = filePosition;
-	}
+    private ClassSource(Class<?> javaClass, @Nullable FilePosition filePosition) {
+        this.javaClass = Preconditions.notNull(javaClass, "Class must not be null");
+        this.className = this.javaClass.getName();
+        this.filePosition = filePosition;
+    }
 
-	private ClassSource(Class<?> javaClass) {
-		this(javaClass, null);
-	}
+    /**
+     * Get the class name of this source.
+     *
+     * @see #getJavaClass()
+     * @see #getPosition()
+     */
+    public String getClassName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private ClassSource(Class<?> javaClass, @Nullable FilePosition filePosition) {
-		this.javaClass = Preconditions.notNull(javaClass, "Class must not be null");
-		this.className = this.javaClass.getName();
-		this.filePosition = filePosition;
-	}
+    /**
+     * Get the {@linkplain Class Java class} of this source.
+     *
+     * <p>If the {@link Class} was not provided, but only the name, this method
+     * attempts to lazily load the {@link Class} based on its name and throws a
+     * {@link PreconditionViolationException} if the class cannot be loaded.
+     *
+     * @see #getClassName()
+     * @see #getPosition()
+     */
+    public Class<?> getJavaClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the class name of this source.
-	 *
-	 * @see #getJavaClass()
-	 * @see #getPosition()
-	 */
-	public String getClassName() {
-		return this.className;
-	}
+    /**
+     * Get the {@linkplain FilePosition position} in the source file for
+     * the associated {@linkplain #getClassName class}, if available.
+     *
+     * @see #getClassName()
+     * @see #getJavaClass()
+     */
+    public Optional<FilePosition> getPosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the {@linkplain Class Java class} of this source.
-	 *
-	 * <p>If the {@link Class} was not provided, but only the name, this method
-	 * attempts to lazily load the {@link Class} based on its name and throws a
-	 * {@link PreconditionViolationException} if the class cannot be loaded.
-	 *
-	 * @see #getClassName()
-	 * @see #getPosition()
-	 */
-	public Class<?> getJavaClass() {
-		if (this.javaClass == null) {
-			// @formatter:off
-			this.javaClass = ReflectionSupport.tryToLoadClass(this.className).getNonNullOrThrow(
-				cause -> new PreconditionViolationException("Could not load class with name: " + this.className, cause));
-			// @formatter:on
-		}
-		return this.javaClass;
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Get the {@linkplain FilePosition position} in the source file for
-	 * the associated {@linkplain #getClassName class}, if available.
-	 *
-	 * @see #getClassName()
-	 * @see #getJavaClass()
-	 */
-	public Optional<FilePosition> getPosition() {
-		return Optional.ofNullable(this.filePosition);
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		ClassSource that = (ClassSource) o;
-		return Objects.equals(this.className, that.className) && Objects.equals(this.filePosition, that.filePosition);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.className, this.filePosition);
-	}
-
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("className", this.className)
-				.append("filePosition", this.filePosition)
-				.toString();
-		// @formatter:on
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

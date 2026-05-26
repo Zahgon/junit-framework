@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.extension;
 
 import java.util.List;
-
 import org.junit.jupiter.api.extension.Extension;
 import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
 
@@ -22,22 +20,22 @@ import org.junit.jupiter.api.extension.TestTemplateInvocationContext;
  */
 class RepeatedTestInvocationContext implements TestTemplateInvocationContext {
 
-	private final DefaultRepetitionInfo repetitionInfo;
-	private final RepeatedTestDisplayNameFormatter formatter;
+    private final DefaultRepetitionInfo repetitionInfo;
 
-	RepeatedTestInvocationContext(DefaultRepetitionInfo repetitionInfo, RepeatedTestDisplayNameFormatter formatter) {
-		this.repetitionInfo = repetitionInfo;
-		this.formatter = formatter;
-	}
+    private final RepeatedTestDisplayNameFormatter formatter;
 
-	@Override
-	public String getDisplayName(int invocationIndex) {
-		return this.formatter.format(this.repetitionInfo.currentRepetition(), this.repetitionInfo.totalRepetitions());
-	}
+    RepeatedTestInvocationContext(DefaultRepetitionInfo repetitionInfo, RepeatedTestDisplayNameFormatter formatter) {
+        this.repetitionInfo = repetitionInfo;
+        this.formatter = formatter;
+    }
 
-	@Override
-	public List<Extension> getAdditionalExtensions() {
-		return List.of(new RepetitionExtension(this.repetitionInfo));
-	}
+    @Override
+    public String getDisplayName(int invocationIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public List<Extension> getAdditionalExtensions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

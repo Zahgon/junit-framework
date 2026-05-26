@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.descriptor;
 
 import org.apiguardian.api.API;
@@ -17,22 +16,11 @@ import org.junit.runner.Description;
 @API(status = API.Status.INTERNAL, since = "5.8")
 public class DescriptionUtils {
 
-	private DescriptionUtils() {
-	}
+    private DescriptionUtils() {
+    }
 
-	public static @Nullable String getMethodName(Description description) {
-		String displayName = description.getDisplayName();
-		int i = displayName.indexOf('(');
-		if (i >= 0) {
-			int j = displayName.lastIndexOf('(');
-			if (i == j) {
-				char lastChar = displayName.charAt(displayName.length() - 1);
-				if (lastChar == ')') {
-					return displayName.substring(0, i);
-				}
-			}
-		}
-		return description.getMethodName();
-	}
-
+    @Nullable
+    public static String getMethodName(Description description) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

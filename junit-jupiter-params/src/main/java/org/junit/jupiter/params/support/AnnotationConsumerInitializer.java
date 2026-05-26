@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params.support;
 
 import static java.util.Collections.emptyList;
@@ -16,7 +15,6 @@ import static org.junit.platform.commons.support.AnnotationSupport.findAnnotatio
 import static org.junit.platform.commons.support.AnnotationSupport.findRepeatableAnnotations;
 import static org.junit.platform.commons.support.HierarchyTraversalMode.BOTTOM_UP;
 import static org.junit.platform.commons.support.ReflectionSupport.findMethods;
-
 import java.lang.annotation.Annotation;
 import java.lang.annotation.Repeatable;
 import java.lang.reflect.AnnotatedElement;
@@ -24,7 +22,6 @@ import java.lang.reflect.Method;
 import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.JUnitException;
 
@@ -37,80 +34,60 @@ import org.junit.platform.commons.JUnitException;
 @API(status = INTERNAL, since = "5.0")
 public final class AnnotationConsumerInitializer {
 
-	private static final List<MethodSignature> methodSignatures = List.of( //
-		new MethodSignature("accept", 1, 0), //
-		new MethodSignature("provideArguments", 3, 2), //
-		new MethodSignature("provideArguments", 2, 1), //
-		new MethodSignature("convert", 3, 2));
+    private static final List<MethodSignature> methodSignatures = //
+    List.//
+    of(//
+    new MethodSignature("accept", 1, 0), //
+    new MethodSignature("provideArguments", 3, 2), //
+    new MethodSignature("provideArguments", 2, 1), new MethodSignature("convert", 3, 2));
 
-	private static final Predicate<Method> consumesAnnotation = methodSignatures.stream() //
-			.map(signature -> (Predicate<Method>) signature::matches) //
-			.reduce(method -> false, Predicate::or);
+    private static final Predicate<Method> consumesAnnotation = //
+    methodSignatures.stream().map(//
+    signature -> (Predicate<Method>) signature::matches).reduce(method -> false, Predicate::or);
 
-	private AnnotationConsumerInitializer() {
-		/* no-op */
-	}
+    private AnnotationConsumerInitializer() {
+        /* no-op */
+    }
 
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public static <T> T initialize(AnnotatedElement annotatedElement, T annotationConsumerInstance) {
-		if (annotationConsumerInstance instanceof AnnotationConsumer consumer) {
-			Class<? extends Annotation> annotationType = findConsumedAnnotationType(annotationConsumerInstance);
-			List<? extends Annotation> annotations = findAnnotations(annotatedElement, annotationType);
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public static <T> T initialize(AnnotatedElement annotatedElement, T annotationConsumerInstance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			if (annotations.isEmpty()) {
-				throw new JUnitException(annotationConsumerInstance.getClass().getName()
-						+ " must be used with an annotation of type " + annotationType.getName());
-			}
+    private static <T extends Annotation> List<T> findAnnotations(AnnotatedElement annotatedElement, Class<T> annotationType) {
+        return annotationType.isAnnotationPresent(Repeatable.class) ? findRepeatableAnnotations(annotatedElement, annotationType) : findAnnotation(annotatedElement, annotationType).map(Collections::singletonList).orElse(emptyList());
+    }
 
-			annotations.forEach(annotation -> initializeAnnotationConsumer(consumer, annotation));
-		}
-		return annotationConsumerInstance;
-	}
+    private static <T> Class<? extends Annotation> findConsumedAnnotationType(T annotationConsumerInstance) {
+        Method method = findMethods(annotationConsumerInstance.getClass(), consumesAnnotation, BOTTOM_UP).get(0);
+        return getAnnotationType(method);
+    }
 
-	private static <T extends Annotation> List<T> findAnnotations(AnnotatedElement annotatedElement,
-			Class<T> annotationType) {
+    @SuppressWarnings("unchecked")
+    private static Class<? extends Annotation> getAnnotationType(Method method) {
+        int annotationIndex = //
+        methodSignatures.stream().filter(//
+        signature -> signature.matches(method)).//
+        findFirst().map(//
+        MethodSignature::annotationParameterIndex).orElse(0);
+        return (Class<? extends Annotation>) method.getParameterTypes()[annotationIndex];
+    }
 
-		return annotationType.isAnnotationPresent(Repeatable.class)
-				? findRepeatableAnnotations(annotatedElement, annotationType)
-				: findAnnotation(annotatedElement, annotationType).map(Collections::singletonList).orElse(emptyList());
-	}
+    private static <A extends Annotation> void initializeAnnotationConsumer(AnnotationConsumer<A> instance, A annotation) {
+        try {
+            instance.accept(annotation);
+        } catch (Exception ex) {
+            throw new JUnitException("Failed to initialize AnnotationConsumer: " + instance, ex);
+        }
+    }
 
-	private static <T> Class<? extends Annotation> findConsumedAnnotationType(T annotationConsumerInstance) {
-		Method method = findMethods(annotationConsumerInstance.getClass(), consumesAnnotation, BOTTOM_UP).get(0);
-		return getAnnotationType(method);
-	}
+    /**
+     * Annotation-consuming method signature.
+     */
+    private record MethodSignature(String methodName, int parameterCount, int annotationParameterIndex) {
 
-	@SuppressWarnings("unchecked")
-	private static Class<? extends Annotation> getAnnotationType(Method method) {
-		int annotationIndex = methodSignatures.stream() //
-				.filter(signature -> signature.matches(method)) //
-				.findFirst() //
-				.map(MethodSignature::annotationParameterIndex) //
-				.orElse(0);
-
-		return (Class<? extends Annotation>) method.getParameterTypes()[annotationIndex];
-	}
-
-	private static <A extends Annotation> void initializeAnnotationConsumer(AnnotationConsumer<A> instance,
-			A annotation) {
-		try {
-			instance.accept(annotation);
-		}
-		catch (Exception ex) {
-			throw new JUnitException("Failed to initialize AnnotationConsumer: " + instance, ex);
-		}
-	}
-
-	/**
-	 * Annotation-consuming method signature.
-	 */
-	private record MethodSignature(String methodName, int parameterCount, int annotationParameterIndex) {
-
-		boolean matches(Method method) {
-			return method.getName().equals(methodName) //
-					&& method.getParameterCount() == parameterCount //
-					&& method.getParameterTypes()[annotationParameterIndex].isAnnotation();
-		}
-	}
-
+        boolean matches(Method method) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

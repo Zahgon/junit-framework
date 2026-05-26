@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.config;
 
 import java.util.Optional;
 import java.util.function.Supplier;
-
 import org.junit.platform.commons.function.Try;
 import org.junit.platform.commons.logging.Logger;
 import org.junit.platform.commons.logging.LoggerFactory;
@@ -24,51 +22,40 @@ import org.junit.platform.engine.ConfigurationParameters;
  */
 class InstantiatingConfigurationParameterConverter<T> implements ConfigurationParameterConverter<T> {
 
-	private static final Logger logger = LoggerFactory.getLogger(InstantiatingConfigurationParameterConverter.class);
+    private static final Logger logger = LoggerFactory.getLogger(InstantiatingConfigurationParameterConverter.class);
 
-	private final Class<T> clazz;
-	private final String name;
+    private final Class<T> clazz;
 
-	InstantiatingConfigurationParameterConverter(Class<T> clazz, String name) {
-		this.clazz = clazz;
-		this.name = name;
-	}
+    private final String name;
 
-	@Override
-	public Optional<T> get(ConfigurationParameters configurationParameters, String key) {
-		return supply(configurationParameters, key).get();
-	}
+    InstantiatingConfigurationParameterConverter(Class<T> clazz, String name) {
+        this.clazz = clazz;
+        this.name = name;
+    }
 
-	Supplier<Optional<T>> supply(ConfigurationParameters configurationParameters, String key) {
-		// @formatter:off
-		return configurationParameters.get(key)
-				.map(String::strip)
-				.filter(className -> !className.isEmpty())
-				.map(className -> newInstanceSupplier(className, key))
-				.orElse(Optional::empty);
-		// @formatter:on
-	}
+    @Override
+    public Optional<T> get(ConfigurationParameters configurationParameters, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Supplier<Optional<T>> newInstanceSupplier(String className, String key) {
-		Try<Class<?>> clazz = ReflectionSupport.tryToLoadClass(className);
-		// @formatter:off
-		return () -> clazz.andThenTry(ReflectionSupport::newInstance)
-				.andThenTry(this.clazz::cast)
-				.ifSuccess(generator -> logSuccessMessage(className, key))
-				.ifFailure(cause -> logFailureMessage(className, key, cause))
-				.toOptional();
-		// @formatter:on
-	}
+    Supplier<Optional<T>> supply(ConfigurationParameters configurationParameters, String key) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void logFailureMessage(String className, String key, Exception cause) {
-		logger.warn(cause, () -> """
-				Failed to load default %s class '%s' set via the '%s' configuration parameter. \
-				Falling back to default behavior.""".formatted(this.name, className, key));
-	}
+    private Supplier<Optional<T>> newInstanceSupplier(String className, String key) {
+        Try<Class<?>> clazz = ReflectionSupport.tryToLoadClass(className);
+        // @formatter:off
+        return () -> clazz.andThenTry(ReflectionSupport::newInstance).andThenTry(this.clazz::cast).ifSuccess(generator -> logSuccessMessage(className, key)).ifFailure(cause -> logFailureMessage(className, key, cause)).toOptional();
+        // @formatter:on
+    }
 
-	private void logSuccessMessage(String className, String key) {
-		logger.config(() -> "Using default %s '%s' set via the '%s' configuration parameter.".formatted(this.name,
-			className, key));
-	}
+    private void logFailureMessage(String className, String key, Exception cause) {
+        logger.warn(cause, () -> """
+            Failed to load default %s class '%s' set via the '%s' configuration parameter. \
+            Falling back to default behavior.""".formatted(this.name, className, key));
+    }
 
+    private void logSuccessMessage(String className, String key) {
+        logger.config(() -> "Using default %s '%s' set via the '%s' configuration parameter.".formatted(this.name, className, key));
+    }
 }

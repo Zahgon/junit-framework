@@ -7,107 +7,94 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import static org.junit.platform.console.command.ExitCode.NO_TESTS_FOUND;
 import static org.junit.platform.console.command.ExitCode.SUCCESS;
 import static org.junit.platform.console.command.ExitCode.TEST_FAILED;
-
 import java.io.PrintWriter;
 import java.nio.file.Path;
 import java.util.Optional;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.console.options.TestConsoleOutputOptions;
 import org.junit.platform.console.options.TestConsoleOutputOptionsMixin;
 import org.junit.platform.console.options.TestDiscoveryOptions;
 import org.junit.platform.console.options.TestDiscoveryOptionsMixin;
 import org.junit.platform.launcher.listeners.TestExecutionSummary;
-
 import picocli.CommandLine;
 import picocli.CommandLine.ArgGroup;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 import picocli.CommandLine.Option;
 
-@Command(//
-		name = "execute", //
-		description = "Execute tests" //
-)
+@//
+Command(//
+name = "execute", //
+description = "Execute tests")
 class ExecuteTestsCommand extends BaseCommand<TestExecutionSummary> implements CommandLine.IExitCodeGenerator {
-	private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
 
-	@Mixin
-	TestDiscoveryOptionsMixin discoveryOptions;
+    private final ConsoleTestExecutor.Factory consoleTestExecutorFactory;
 
-	@Mixin
-	TestConsoleOutputOptionsMixin testOutputOptions;
+    @Mixin
+    TestDiscoveryOptionsMixin discoveryOptions;
 
-	@ArgGroup(validate = false, order = 6, heading = "%n@|bold REPORTING|@%n%n")
-	ReportingOptions reportingOptions;
+    @Mixin
+    TestConsoleOutputOptionsMixin testOutputOptions;
 
-	ExecuteTestsCommand(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
-		this.consoleTestExecutorFactory = consoleTestExecutorFactory;
-	}
+    @ArgGroup(validate = false, order = 6, heading = "%n@|bold REPORTING|@%n%n")
+    ReportingOptions reportingOptions;
 
-	@Override
-	protected TestExecutionSummary execute(PrintWriter out) {
-		return consoleTestExecutorFactory.create(toTestDiscoveryOptions(), toTestConsoleOutputOptions()) //
-				.execute(out, getReportsDir(), isFailFast());
-	}
+    ExecuteTestsCommand(ConsoleTestExecutor.Factory consoleTestExecutorFactory) {
+        this.consoleTestExecutorFactory = consoleTestExecutorFactory;
+    }
 
-	Optional<Path> getReportsDir() {
-		return getReportingOptions().flatMap(ReportingOptions::getReportsDir);
-	}
+    @Override
+    protected TestExecutionSummary execute(PrintWriter out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	boolean isFailFast() {
-		return getReportingOptions().map(options -> options.failFast).orElse(false);
-	}
+    Optional<Path> getReportsDir() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private Optional<ReportingOptions> getReportingOptions() {
-		return Optional.ofNullable(reportingOptions);
-	}
+    boolean isFailFast() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	TestDiscoveryOptions toTestDiscoveryOptions() {
-		return this.discoveryOptions == null //
-				? new TestDiscoveryOptions() //
-				: this.discoveryOptions.toTestDiscoveryOptions();
-	}
+    private Optional<ReportingOptions> getReportingOptions() {
+        return Optional.ofNullable(reportingOptions);
+    }
 
-	TestConsoleOutputOptions toTestConsoleOutputOptions() {
-		TestConsoleOutputOptions testOutputOptions = this.testOutputOptions.toTestConsoleOutputOptions();
-		testOutputOptions.setAnsiColorOutputDisabled(this.ansiColorOption.isDisableAnsiColors());
-		return testOutputOptions;
-	}
+    TestDiscoveryOptions toTestDiscoveryOptions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int getExitCode() {
-		TestExecutionSummary executionResult = commandSpec.commandLine().getExecutionResult();
-		boolean failIfNoTests = getReportingOptions().map(it -> it.failIfNoTests).orElse(false);
-		if (failIfNoTests && executionResult.getTestsFoundCount() == 0) {
-			return NO_TESTS_FOUND;
-		}
-		return executionResult.getTotalFailureCount() == 0 ? SUCCESS : TEST_FAILED;
-	}
+    TestConsoleOutputOptions toTestConsoleOutputOptions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static class ReportingOptions {
+    @Override
+    public int getExitCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Option(names = "--fail-if-no-tests", description = "Fail and return exit status code 2 if no tests are found.")
-		private boolean failIfNoTests;
+    static class ReportingOptions {
 
-		/**
-		 * @since 6.0
-		 */
-		@Option(names = "--fail-fast", description = "Stops test execution after the first failed test.")
-		private boolean failFast;
+        @Option(names = "--fail-if-no-tests", description = "Fail and return exit status code 2 if no tests are found.")
+        private boolean failIfNoTests;
 
-		@Option(names = "--reports-dir", paramLabel = "DIR", description = "Enable report output into a specified local directory (will be created if it does not exist).")
-		private @Nullable Path reportsDir;
+        /**
+         * @since 6.0
+         */
+        @Option(names = "--fail-fast", description = "Stops test execution after the first failed test.")
+        private boolean failFast;
 
-		Optional<Path> getReportsDir() {
-			return Optional.ofNullable(reportsDir);
-		}
-	}
+        @Option(names = "--reports-dir", paramLabel = "DIR", description = "Enable report output into a specified local directory (will be created if it does not exist).")
+        @Nullable
+        private Path reportsDir;
 
+        Optional<Path> getReportsDir() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

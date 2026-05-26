@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import static java.util.Collections.emptyList;
@@ -19,14 +18,12 @@ import static org.junit.platform.commons.support.HierarchyTraversalMode.BOTTOM_U
 import static org.junit.platform.commons.support.HierarchyTraversalMode.TOP_DOWN;
 import static org.junit.platform.commons.support.ReflectionSupport.findFields;
 import static org.junit.platform.commons.util.ReflectionUtils.isRecordClass;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
-
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.platform.commons.JUnitException;
@@ -35,145 +32,135 @@ import org.junit.platform.commons.util.ReflectionUtils;
 
 class ParameterizedClassContext implements ParameterizedDeclarationContext<ParameterizedClassInvocationContext> {
 
-	private final Class<?> testClass;
-	private final ParameterizedClass annotation;
-	private final TestInstance.Lifecycle testInstanceLifecycle;
-	private final ResolverFacade resolverFacade;
-	private final InjectionType injectionType;
-	private final List<ArgumentSetLifecycleMethod> beforeMethods;
-	private final List<ArgumentSetLifecycleMethod> afterMethods;
+    private final Class<?> testClass;
 
-	ParameterizedClassContext(Class<?> testClass, ParameterizedClass annotation,
-			TestInstance.Lifecycle testInstanceLifecycle) {
-		this.testClass = testClass;
-		this.annotation = annotation;
-		this.testInstanceLifecycle = testInstanceLifecycle;
+    private final ParameterizedClass annotation;
 
-		List<Field> fields = findParameterAnnotatedFields(testClass);
-		if (fields.isEmpty()) {
-			this.resolverFacade = ResolverFacade.create(ReflectionUtils.getDeclaredConstructor(testClass), annotation);
-			this.injectionType = InjectionType.CONSTRUCTOR;
-		}
-		else {
-			this.resolverFacade = ResolverFacade.create(testClass, fields);
-			this.injectionType = InjectionType.FIELDS;
-		}
+    private final TestInstance.Lifecycle testInstanceLifecycle;
 
-		this.beforeMethods = findLifecycleMethodsAndAssertStaticAndNonPrivate(testClass, TOP_DOWN,
-			BeforeParameterizedClassInvocation.class, BeforeParameterizedClassInvocation::injectArguments,
-			this.resolverFacade);
+    private final ResolverFacade resolverFacade;
 
-		// Make a local copy since findAnnotatedMethods() returns an immutable list.
-		this.afterMethods = new ArrayList<>(findLifecycleMethodsAndAssertStaticAndNonPrivate(testClass, BOTTOM_UP,
-			AfterParameterizedClassInvocation.class, AfterParameterizedClassInvocation::injectArguments,
-			this.resolverFacade));
+    private final InjectionType injectionType;
 
-		// Since the bottom-up ordering of afterMethods will later be reversed when the
-		// AfterParameterizedClassInvocationMethodInvoker extensions are executed within
-		// ClassTemplateInvocationTestDescriptor, we have to reverse them to put them
-		// in top-down order before we register them as extensions.
-		reverse(afterMethods);
-	}
+    private final List<ArgumentSetLifecycleMethod> beforeMethods;
 
-	private static List<Field> findParameterAnnotatedFields(Class<?> clazz) {
-		if (isRecordClass(clazz)) {
-			return emptyList();
-		}
-		return findFields(clazz, it -> isAnnotated(it, Parameter.class), BOTTOM_UP);
-	}
+    private final List<ArgumentSetLifecycleMethod> afterMethods;
 
-	@Override
-	public Class<?> getTestClass() {
-		return this.testClass;
-	}
+    ParameterizedClassContext(Class<?> testClass, ParameterizedClass annotation, TestInstance.Lifecycle testInstanceLifecycle) {
+        this.testClass = testClass;
+        this.annotation = annotation;
+        this.testInstanceLifecycle = testInstanceLifecycle;
+        List<Field> fields = findParameterAnnotatedFields(testClass);
+        if (fields.isEmpty()) {
+            this.resolverFacade = ResolverFacade.create(ReflectionUtils.getDeclaredConstructor(testClass), annotation);
+            this.injectionType = InjectionType.CONSTRUCTOR;
+        } else {
+            this.resolverFacade = ResolverFacade.create(testClass, fields);
+            this.injectionType = InjectionType.FIELDS;
+        }
+        this.beforeMethods = findLifecycleMethodsAndAssertStaticAndNonPrivate(testClass, TOP_DOWN, BeforeParameterizedClassInvocation.class, BeforeParameterizedClassInvocation::injectArguments, this.resolverFacade);
+        // Make a local copy since findAnnotatedMethods() returns an immutable list.
+        this.afterMethods = new ArrayList<>(findLifecycleMethodsAndAssertStaticAndNonPrivate(testClass, BOTTOM_UP, AfterParameterizedClassInvocation.class, AfterParameterizedClassInvocation::injectArguments, this.resolverFacade));
+        // Since the bottom-up ordering of afterMethods will later be reversed when the
+        // AfterParameterizedClassInvocationMethodInvoker extensions are executed within
+        // ClassTemplateInvocationTestDescriptor, we have to reverse them to put them
+        // in top-down order before we register them as extensions.
+        reverse(afterMethods);
+    }
 
-	@Override
-	public ParameterizedClass getAnnotation() {
-		return this.annotation;
-	}
+    private static List<Field> findParameterAnnotatedFields(Class<?> clazz) {
+        if (isRecordClass(clazz)) {
+            return emptyList();
+        }
+        return findFields(clazz, it -> isAnnotated(it, Parameter.class), BOTTOM_UP);
+    }
 
-	@Override
-	public Class<?> getAnnotatedElement() {
-		return this.testClass;
-	}
+    @Override
+    public Class<?> getTestClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String getDisplayNamePattern() {
-		return this.annotation.name();
-	}
+    @Override
+    public ParameterizedClass getAnnotation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean quoteTextArguments() {
-		return this.annotation.quoteTextArguments();
-	}
+    @Override
+    public Class<?> getAnnotatedElement() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isAutoClosingArguments() {
-		return this.annotation.autoCloseArguments();
-	}
+    @Override
+    public String getDisplayNamePattern() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean isAllowingZeroInvocations() {
-		return this.annotation.allowZeroInvocations();
-	}
+    @Override
+    public boolean quoteTextArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ArgumentCountValidationMode getArgumentCountValidationMode() {
-		return this.annotation.argumentCountValidation();
-	}
+    @Override
+    public boolean isAutoClosingArguments() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ResolverFacade getResolverFacade() {
-		return this.resolverFacade;
-	}
+    @Override
+    public boolean isAllowingZeroInvocations() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public ParameterizedClassInvocationContext createInvocationContext(ParameterizedInvocationNameFormatter formatter,
-			Arguments arguments, int invocationIndex) {
+    @Override
+    public ArgumentCountValidationMode getArgumentCountValidationMode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return new ParameterizedClassInvocationContext(this, formatter, arguments, invocationIndex);
-	}
+    @Override
+    public ResolverFacade getResolverFacade() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	TestInstance.Lifecycle getTestInstanceLifecycle() {
-		return testInstanceLifecycle;
-	}
+    @Override
+    public ParameterizedClassInvocationContext createInvocationContext(ParameterizedInvocationNameFormatter formatter, Arguments arguments, int invocationIndex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	InjectionType getInjectionType() {
-		return injectionType;
-	}
+    TestInstance.Lifecycle getTestInstanceLifecycle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	List<ArgumentSetLifecycleMethod> getBeforeMethods() {
-		return beforeMethods;
-	}
+    InjectionType getInjectionType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	List<ArgumentSetLifecycleMethod> getAfterMethods() {
-		return afterMethods;
-	}
+    List<ArgumentSetLifecycleMethod> getBeforeMethods() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static <A extends Annotation> List<ArgumentSetLifecycleMethod> findLifecycleMethodsAndAssertStaticAndNonPrivate(
-			Class<?> testClass, HierarchyTraversalMode traversalMode, Class<A> annotationType,
-			Predicate<A> injectArgumentsPredicate, ResolverFacade resolverFacade) {
+    List<ArgumentSetLifecycleMethod> getAfterMethods() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		List<Method> methods = findAnnotatedMethods(testClass, annotationType, traversalMode);
+    private static <A extends Annotation> List<ArgumentSetLifecycleMethod> findLifecycleMethodsAndAssertStaticAndNonPrivate(Class<?> testClass, HierarchyTraversalMode traversalMode, Class<A> annotationType, Predicate<A> injectArgumentsPredicate, ResolverFacade resolverFacade) {
+        List<Method> methods = findAnnotatedMethods(testClass, annotationType, traversalMode);
+        return //
+        methods.stream().map(method -> {
+            A annotation = getAnnotation(method, annotationType);
+            if (injectArgumentsPredicate.test(annotation)) {
+                return new ArgumentSetLifecycleMethod(method, resolverFacade.createLifecycleMethodParameterResolver(method, annotation));
+            }
+            return new ArgumentSetLifecycleMethod(method);
+        }).//
+        toList();
+    }
 
-		return methods.stream() //
-				.map(method -> {
-					A annotation = getAnnotation(method, annotationType);
-					if (injectArgumentsPredicate.test(annotation)) {
-						return new ArgumentSetLifecycleMethod(method,
-							resolverFacade.createLifecycleMethodParameterResolver(method, annotation));
-					}
-					return new ArgumentSetLifecycleMethod(method);
-				}) //
-				.toList();
-	}
+    private static <A extends Annotation> A getAnnotation(Method method, Class<A> annotationType) {
+        return //
+        findAnnotation(method, annotationType).orElseThrow(() -> new JUnitException("Method not annotated with @" + annotationType.getSimpleName()));
+    }
 
-	private static <A extends Annotation> A getAnnotation(Method method, Class<A> annotationType) {
-		return findAnnotation(method, annotationType) //
-				.orElseThrow(() -> new JUnitException("Method not annotated with @" + annotationType.getSimpleName()));
-	}
+    enum InjectionType {
 
-	enum InjectionType {
-		CONSTRUCTOR, FIELDS
-	}
+        CONSTRUCTOR, FIELDS
+    }
 }

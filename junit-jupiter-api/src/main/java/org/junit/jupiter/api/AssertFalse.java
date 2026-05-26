@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api;
 
 import static org.junit.jupiter.api.AssertionFailureBuilder.assertionFailure;
-
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
-
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.annotation.Contract;
 
@@ -26,48 +23,43 @@ import org.junit.platform.commons.annotation.Contract;
  */
 class AssertFalse {
 
-	private AssertFalse() {
-		/* no-op */
-	}
+    private AssertFalse() {
+        /* no-op */
+    }
 
-	@Contract("true -> fail")
-	static void assertFalse(boolean condition) {
-		assertFalse(condition, (String) null);
-	}
+    @Contract("true -> fail")
+    static void assertFalse(boolean condition) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("true, _ -> fail")
-	static void assertFalse(boolean condition, @Nullable String message) {
-		if (condition) {
-			failNotFalse(message);
-		}
-	}
+    @Contract("true, _ -> fail")
+    static void assertFalse(boolean condition, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Contract("true, _ -> fail")
-	static void assertFalse(boolean condition, Supplier<@Nullable String> messageSupplier) {
-		if (condition) {
-			failNotFalse(messageSupplier);
-		}
-	}
+    @Contract("true, _ -> fail")
+    static void assertFalse(boolean condition, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertFalse(BooleanSupplier booleanSupplier) {
-		assertFalse(booleanSupplier.getAsBoolean(), (String) null);
-	}
+    static void assertFalse(BooleanSupplier booleanSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertFalse(BooleanSupplier booleanSupplier, @Nullable String message) {
-		assertFalse(booleanSupplier.getAsBoolean(), message);
-	}
+    static void assertFalse(BooleanSupplier booleanSupplier, @Nullable String message) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static void assertFalse(BooleanSupplier booleanSupplier, Supplier<@Nullable String> messageSupplier) {
-		assertFalse(booleanSupplier.getAsBoolean(), messageSupplier);
-	}
+    static void assertFalse(BooleanSupplier booleanSupplier, Supplier<@Nullable String> messageSupplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void failNotFalse(@Nullable Object messageOrSupplier) {
-		assertionFailure() //
-				.message(messageOrSupplier) //
-				.expected(false) //
-				.actual(true) //
-				.trimStacktrace(Assertions.class) //
-				.buildAndThrow();
-	}
-
+    private static void failNotFalse(@Nullable Object messageOrSupplier) {
+        //
+        assertionFailure().message(//
+        messageOrSupplier).expected(//
+        false).actual(//
+        true).trimStacktrace(//
+        Assertions.class).buildAndThrow();
+    }
 }

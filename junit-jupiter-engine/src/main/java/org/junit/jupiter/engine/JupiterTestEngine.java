@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.Constants;
 import org.junit.jupiter.engine.config.CachingJupiterConfiguration;
@@ -43,66 +40,52 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
 @API(status = INTERNAL, since = "5.0")
 public final class JupiterTestEngine extends HierarchicalTestEngine<JupiterEngineExecutionContext> {
 
-	@Override
-	public String getId() {
-		return JupiterEngineDescriptor.ENGINE_ID;
-	}
+    @Override
+    public String getId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Returns {@code org.junit.jupiter} as the group ID.
-	 */
-	@Override
-	public Optional<String> getGroupId() {
-		return Optional.of("org.junit.jupiter");
-	}
+    /**
+     * Returns {@code org.junit.jupiter} as the group ID.
+     */
+    @Override
+    public Optional<String> getGroupId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * Returns {@code junit-jupiter-engine} as the artifact ID.
-	 */
-	@Override
-	public Optional<String> getArtifactId() {
-		return Optional.of("junit-jupiter-engine");
-	}
+    /**
+     * Returns {@code junit-jupiter-engine} as the artifact ID.
+     */
+    @Override
+    public Optional<String> getArtifactId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public TestDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
-		DiscoveryIssueReporter issueReporter = DiscoveryIssueReporter.deduplicating(
-			DiscoveryIssueReporter.forwarding(discoveryRequest.getDiscoveryListener(), uniqueId));
-		JupiterConfiguration configuration = new CachingJupiterConfiguration(
-			new DefaultJupiterConfiguration(discoveryRequest.getConfigurationParameters(),
-				discoveryRequest.getOutputDirectoryCreator(), issueReporter));
-		JupiterEngineDescriptor engineDescriptor = new JupiterEngineDescriptor(uniqueId, configuration);
-		DiscoverySelectorResolver.resolveSelectors(discoveryRequest, engineDescriptor, issueReporter);
-		return engineDescriptor;
-	}
+    @Override
+    public TestDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected HierarchicalTestExecutorService createExecutorService(ExecutionRequest request) {
-		JupiterConfiguration configuration = getJupiterConfiguration(request);
-		if (configuration.isParallelExecutionEnabled()) {
-			return ParallelHierarchicalTestExecutorServiceFactory.create(new PrefixedConfigurationParameters(
-				request.getConfigurationParameters(), Constants.PARALLEL_CONFIG_PREFIX));
-		}
-		return super.createExecutorService(request);
-	}
+    @Override
+    protected HierarchicalTestExecutorService createExecutorService(ExecutionRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	protected JupiterEngineExecutionContext createExecutionContext(ExecutionRequest request) {
-		return new JupiterEngineExecutionContext(request.getEngineExecutionListener(), getJupiterConfiguration(request),
-			new LauncherStoreFacade(request.getStore()));
-	}
+    @Override
+    protected JupiterEngineExecutionContext createExecutionContext(ExecutionRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	/**
-	 * @since 5.4
-	 */
-	@Override
-	protected ThrowableCollector.Factory createThrowableCollectorFactory(ExecutionRequest request) {
-		return JupiterThrowableCollectorFactory::createThrowableCollector;
-	}
+    /**
+     * @since 5.4
+     */
+    @Override
+    protected ThrowableCollector.Factory createThrowableCollectorFactory(ExecutionRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private JupiterConfiguration getJupiterConfiguration(ExecutionRequest request) {
-		JupiterEngineDescriptor engineDescriptor = (JupiterEngineDescriptor) request.getRootTestDescriptor();
-		return engineDescriptor.getConfiguration();
-	}
-
+    private JupiterConfiguration getJupiterConfiguration(ExecutionRequest request) {
+        JupiterEngineDescriptor engineDescriptor = (JupiterEngineDescriptor) request.getRootTestDescriptor();
+        return engineDescriptor.getConfiguration();
+    }
 }

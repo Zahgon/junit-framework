@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.engine.descriptor;
 
 import static org.junit.platform.commons.util.CollectionUtils.forEachInReverseOrder;
-
 import org.junit.jupiter.api.extension.Extension;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.engine.execution.JupiterEngineExecutionContext;
@@ -23,40 +21,20 @@ import org.junit.platform.engine.support.hierarchical.ThrowableCollector;
  */
 class CallbackSupport {
 
-	static <T extends Extension> void invokeBeforeCallbacks(Class<T> type, JupiterEngineExecutionContext context,
-			CallbackInvoker<T> callbackInvoker) {
+    static <T extends Extension> void invokeBeforeCallbacks(Class<T> type, JupiterEngineExecutionContext context, CallbackInvoker<T> callbackInvoker) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		ExtensionRegistry registry = context.getExtensionRegistry();
-		ExtensionContext extensionContext = context.getExtensionContext();
-		ThrowableCollector throwableCollector = context.getThrowableCollector();
+    static <T extends Extension> void invokeAfterCallbacks(Class<T> type, JupiterEngineExecutionContext context, CallbackInvoker<T> callbackInvoker) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		for (T callback : registry.getExtensions(type)) {
-			throwableCollector.execute(() -> callbackInvoker.invoke(callback, extensionContext));
-			if (throwableCollector.isNotEmpty()) {
-				break;
-			}
-		}
-	}
+    @FunctionalInterface
+    protected interface CallbackInvoker<T extends Extension> {
 
-	static <T extends Extension> void invokeAfterCallbacks(Class<T> type, JupiterEngineExecutionContext context,
-			CallbackInvoker<T> callbackInvoker) {
+        void invoke(T t, ExtensionContext context) throws Throwable;
+    }
 
-		ExtensionRegistry registry = context.getExtensionRegistry();
-		ExtensionContext extensionContext = context.getExtensionContext();
-		ThrowableCollector throwableCollector = context.getThrowableCollector();
-
-		forEachInReverseOrder(registry.getExtensions(type), //
-			callback -> throwableCollector.execute(() -> callbackInvoker.invoke(callback, extensionContext)));
-	}
-
-	@FunctionalInterface
-	protected interface CallbackInvoker<T extends Extension> {
-
-		void invoke(T t, ExtensionContext context) throws Throwable;
-
-	}
-
-	private CallbackSupport() {
-	}
-
+    private CallbackSupport() {
+    }
 }

@@ -7,14 +7,11 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.suite.engine;
 
 import static java.util.Collections.emptyList;
-
 import java.util.LinkedHashSet;
 import java.util.Set;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.CancellationToken;
 import org.junit.platform.engine.EngineExecutionListener;
@@ -35,36 +32,28 @@ import org.junit.platform.launcher.listeners.TestExecutionSummary;
  */
 class SuiteLauncher {
 
-	private final EngineExecutionOrchestrator executionOrchestrator = new EngineExecutionOrchestrator();
-	private final EngineDiscoveryOrchestrator discoveryOrchestrator;
+    private final EngineExecutionOrchestrator executionOrchestrator = new EngineExecutionOrchestrator();
 
-	static SuiteLauncher create() {
-		Set<TestEngine> engines = new LinkedHashSet<>();
-		new ServiceLoaderTestEngineRegistry().loadTestEngines().forEach(engines::add);
-		return new SuiteLauncher(engines);
-	}
+    private final EngineDiscoveryOrchestrator discoveryOrchestrator;
 
-	private SuiteLauncher(Set<TestEngine> testEngines) {
-		Preconditions.condition(hasTestEngineOtherThanSuiteEngine(testEngines),
-			() -> "Cannot create SuiteLauncher without at least one other TestEngine; "
-					+ "consider adding an engine implementation JAR to the classpath");
-		this.discoveryOrchestrator = new EngineDiscoveryOrchestrator(testEngines, emptyList());
-	}
+    static SuiteLauncher create() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private boolean hasTestEngineOtherThanSuiteEngine(Set<TestEngine> testEngines) {
-		return testEngines.stream().anyMatch(testEngine -> !SuiteEngineDescriptor.ENGINE_ID.equals(testEngine.getId()));
-	}
+    private SuiteLauncher(Set<TestEngine> testEngines) {
+        Preconditions.condition(hasTestEngineOtherThanSuiteEngine(testEngines), () -> "Cannot create SuiteLauncher without at least one other TestEngine; " + "consider adding an engine implementation JAR to the classpath");
+        this.discoveryOrchestrator = new EngineDiscoveryOrchestrator(testEngines, emptyList());
+    }
 
-	LauncherDiscoveryResult discover(LauncherDiscoveryRequest discoveryRequest, UniqueId parentId) {
-		return discoveryOrchestrator.discover(discoveryRequest, parentId);
-	}
+    private boolean hasTestEngineOtherThanSuiteEngine(Set<TestEngine> testEngines) {
+        return testEngines.stream().anyMatch(testEngine -> !SuiteEngineDescriptor.ENGINE_ID.equals(testEngine.getId()));
+    }
 
-	TestExecutionSummary execute(LauncherDiscoveryResult discoveryResult, EngineExecutionListener executionListener,
-			NamespacedHierarchicalStore<Namespace> requestLevelStore, CancellationToken cancellationToken) {
-		SummaryGeneratingListener listener = new SummaryGeneratingListener();
-		executionOrchestrator.execute(discoveryResult, executionListener, listener, requestLevelStore,
-			cancellationToken);
-		return listener.getSummary();
-	}
+    LauncherDiscoveryResult discover(LauncherDiscoveryRequest discoveryRequest, UniqueId parentId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    TestExecutionSummary execute(LauncherDiscoveryResult discoveryResult, EngineExecutionListener executionListener, NamespacedHierarchicalStore<Namespace> requestLevelStore, CancellationToken cancellationToken) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

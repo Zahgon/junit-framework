@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules;
 
 import static org.apiguardian.api.API.Status.DEPRECATED;
-
 import org.apiguardian.api.API;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.BeforeEachCallback;
@@ -44,19 +42,18 @@ import org.junit.rules.ExternalResource;
 @Deprecated(since = "6.0", forRemoval = true)
 public class ExternalResourceSupport implements BeforeEachCallback, AfterEachCallback {
 
-	private final TestRuleSupport support = new TestRuleSupport(ExternalResourceAdapter::new, ExternalResource.class);
+    private final TestRuleSupport support = new TestRuleSupport(ExternalResourceAdapter::new, ExternalResource.class);
 
-	public ExternalResourceSupport() {
-	}
+    public ExternalResourceSupport() {
+    }
 
-	@Override
-	public void beforeEach(ExtensionContext context) throws Exception {
-		this.support.beforeEach(context);
-	}
+    @Override
+    public void beforeEach(ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void afterEach(ExtensionContext context) throws Exception {
-		this.support.afterEach(context);
-	}
-
+    @Override
+    public void afterEach(ExtensionContext context) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

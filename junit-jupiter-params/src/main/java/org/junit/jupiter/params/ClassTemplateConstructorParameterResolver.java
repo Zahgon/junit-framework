@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.params;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Executable;
-
 import org.junit.jupiter.api.extension.ExtensionContext;
 
 /**
@@ -20,19 +18,15 @@ import org.junit.jupiter.api.extension.ExtensionContext;
  */
 class ClassTemplateConstructorParameterResolver extends ParameterizedInvocationParameterResolver {
 
-	private final Class<?> classTemplateClass;
+    private final Class<?> classTemplateClass;
 
-	ClassTemplateConstructorParameterResolver(ParameterizedClassContext classContext, EvaluatedArgumentSet arguments,
-			int invocationIndex, ResolutionCache resolutionCache) {
-		super(classContext.getResolverFacade(), arguments, invocationIndex, resolutionCache);
-		this.classTemplateClass = classContext.getAnnotatedElement();
-	}
+    ClassTemplateConstructorParameterResolver(ParameterizedClassContext classContext, EvaluatedArgumentSet arguments, int invocationIndex, ResolutionCache resolutionCache) {
+        super(classContext.getResolverFacade(), arguments, invocationIndex, resolutionCache);
+        this.classTemplateClass = classContext.getAnnotatedElement();
+    }
 
-	@Override
-	protected boolean isSupportedOnConstructorOrMethod(Executable declaringExecutable,
-			ExtensionContext extensionContext) {
-		return declaringExecutable instanceof Constructor //
-				&& this.classTemplateClass.equals(declaringExecutable.getDeclaringClass());
-	}
-
+    @Override
+    protected boolean isSupportedOnConstructorOrMethod(Executable declaringExecutable, ExtensionContext extensionContext) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

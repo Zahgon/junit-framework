@@ -7,7 +7,6 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static java.util.stream.Collectors.collectingAndThen;
@@ -15,7 +14,6 @@ import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toCollection;
 import static org.apiguardian.api.API.Status.INTERNAL;
 import static org.apiguardian.api.API.Status.MAINTAINED;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -27,7 +25,6 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.StringUtils;
@@ -47,147 +44,121 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
 @API(status = MAINTAINED, since = "1.13.3")
 public final class IterationSelector implements DiscoverySelector {
 
-	private final DiscoverySelector parentSelector;
-	private final SortedSet<Integer> iterationIndices;
+    private final DiscoverySelector parentSelector;
 
-	IterationSelector(DiscoverySelector parentSelector, int... iterationIndices) {
-		this.parentSelector = parentSelector;
-		this.iterationIndices = toSortedSet(iterationIndices);
-	}
+    private final SortedSet<Integer> iterationIndices;
 
-	private SortedSet<Integer> toSortedSet(int[] iterationIndices) {
-		return Arrays.stream(iterationIndices) //
-				.boxed() //
-				.collect(collectingAndThen(toCollection(TreeSet::new), Collections::unmodifiableSortedSet));
-	}
+    IterationSelector(DiscoverySelector parentSelector, int... iterationIndices) {
+        this.parentSelector = parentSelector;
+        this.iterationIndices = toSortedSet(iterationIndices);
+    }
 
-	/**
-	 * Get the selected parent {@link DiscoverySelector}.
-	 */
-	public DiscoverySelector getParentSelector() {
-		return this.parentSelector;
-	}
+    private SortedSet<Integer> toSortedSet(int[] iterationIndices) {
+        return //
+        Arrays.stream(iterationIndices).//
+        boxed().collect(collectingAndThen(toCollection(TreeSet::new), Collections::unmodifiableSortedSet));
+    }
 
-	/**
-	 * Get the selected iteration indices.
-	 */
-	public SortedSet<Integer> getIterationIndices() {
-		return this.iterationIndices;
-	}
+    /**
+     * Get the selected parent {@link DiscoverySelector}.
+     */
+    public DiscoverySelector getParentSelector() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		IterationSelector that = (IterationSelector) o;
-		return this.parentSelector.equals(that.parentSelector) && this.iterationIndices.equals(that.iterationIndices);
-	}
+    /**
+     * Get the selected iteration indices.
+     */
+    public SortedSet<Integer> getIterationIndices() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.parentSelector, this.iterationIndices);
-	}
+    @Override
+    public boolean equals(Object o) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		// @formatter:off
-		return new ToStringBuilder(this)
-				.append("parentSelector", this.parentSelector)
-				.append("iterationIndices", this.iterationIndices)
-				.toString();
-		// @formatter:on
-	}
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public Optional<DiscoverySelectorIdentifier> toIdentifier() {
-		return this.parentSelector.toIdentifier().map(parentSelectorString -> DiscoverySelectorIdentifier.create( //
-			IdentifierParser.PREFIX, //
-			"%s[%s]".formatted(parentSelectorString, formatIterationIndicesAsRanges())) //
-		);
-	}
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String formatIterationIndicesAsRanges() {
+    @Override
+    public Optional<DiscoverySelectorIdentifier> toIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		class Range {
-			final int start;
-			int end;
+    private String formatIterationIndicesAsRanges() {
+        class Range {
 
-			Range(int start) {
-				this.start = start;
-				this.end = start;
-			}
-		}
+            final int start;
 
-		List<Range> ranges = new ArrayList<>();
-		Range current = new Range(this.iterationIndices.first());
-		ranges.add(current);
-		for (int n : this.iterationIndices.tailSet(current.start + 1)) {
-			if (n == current.end + 1) {
-				current.end = n;
-			}
-			else {
-				current = new Range(n);
-				ranges.add(current);
-			}
-		}
-		return ranges.stream() //
-				.map(range -> {
-					if (range.start == range.end) {
-						return String.valueOf(range.start);
-					}
-					if (range.start == range.end - 1) {
-						return range.start + "," + range.end;
-					}
-					return range.start + ".." + range.end;
-				}) //
-				.collect(joining(","));
-	}
+            int end;
 
-	/**
-	 * The {@link DiscoverySelectorIdentifierParser} for
-	 * {@link IterationSelector IterationSelectors}.
-	 */
-	@API(status = INTERNAL, since = "1.11")
-	public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
+            Range(int start) {
+                this.start = start;
+                this.end = start;
+            }
+        }
+        List<Range> ranges = new ArrayList<>();
+        Range current = new Range(this.iterationIndices.first());
+        ranges.add(current);
+        for (int n : this.iterationIndices.tailSet(current.start + 1)) {
+            if (n == current.end + 1) {
+                current.end = n;
+            } else {
+                current = new Range(n);
+                ranges.add(current);
+            }
+        }
+        return //
+        ranges.stream().map(range -> {
+            if (range.start == range.end) {
+                return String.valueOf(range.start);
+            }
+            if (range.start == range.end - 1) {
+                return range.start + "," + range.end;
+            }
+            return range.start + ".." + range.end;
+        }).//
+        collect(joining(","));
+    }
 
-		public static final String PREFIX = "iteration";
+    /**
+     * The {@link DiscoverySelectorIdentifierParser} for
+     * {@link IterationSelector IterationSelectors}.
+     */
+    @API(status = INTERNAL, since = "1.11")
+    public static class IdentifierParser implements DiscoverySelectorIdentifierParser {
 
-		private static final Pattern PATTERN = Pattern.compile(
-			"(?<parentIdentifier>.+)\\[(?<indices>(\\d+)(\\.\\.\\d+)?(\\s*,\\s*(\\d+)(\\.\\.\\d+)?)*)]");
+        public static final String PREFIX = "iteration";
 
-		public IdentifierParser() {
-		}
+        private static final Pattern PATTERN = Pattern.compile("(?<parentIdentifier>.+)\\[(?<indices>(\\d+)(\\.\\.\\d+)?(\\s*,\\s*(\\d+)(\\.\\.\\d+)?)*)]");
 
-		@Override
-		public String getPrefix() {
-			return PREFIX;
-		}
+        public IdentifierParser() {
+        }
 
-		@Override
-		public Optional<IterationSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
-			Matcher matcher = PATTERN.matcher(identifier.getValue());
-			Preconditions.condition(matcher.matches(), "Invalid format: must be IDENTIFIER[INDEX(,INDEX)*]");
-			return context.parse(matcher.group("parentIdentifier")) //
-					.map(parent -> {
-						int[] iterationIndices = Arrays.stream(matcher.group("indices").split(",")) //
-								.flatMapToInt(this::parseIndexDefinition) //
-								.toArray();
-						return DiscoverySelectors.selectIteration(parent, iterationIndices);
-					});
-		}
+        @Override
+        public String getPrefix() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private IntStream parseIndexDefinition(String value) {
-			return StringUtils.splitIntoTwo("..", value).map( //
-				index -> IntStream.of(Integer.parseInt(index)), //
-				(firstIndex, lastIndex) -> IntStream.rangeClosed(Integer.parseInt(firstIndex),
-					Integer.parseInt(lastIndex))//
-			);
-		}
+        @Override
+        public Optional<IterationSelector> parse(DiscoverySelectorIdentifier identifier, Context context) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	}
-
+        private IntStream parseIndexDefinition(String value) {
+            return //
+            StringUtils.splitIntoTwo("..", value).//
+            map(//
+            index -> IntStream.of(Integer.parseInt(index)), (firstIndex, lastIndex) -> IntStream.rangeClosed(Integer.parseInt(firstIndex), //
+            Integer.parseInt(lastIndex)));
+        }
+    }
 }

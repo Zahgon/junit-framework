@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import java.lang.reflect.Method;
 import java.util.function.Predicate;
-
 import org.junit.Test;
 
 /**
@@ -20,11 +18,8 @@ import org.junit.Test;
  */
 class IsPotentialJUnit4TestMethod implements Predicate<Method> {
 
-	@Override
-	public boolean test(Method method) {
-		// Don't use AnnotationUtils.isAnnotated since JUnit 4 does not support
-		// meta-annotations
-		return method.isAnnotationPresent(Test.class);
-	}
-
+    @Override
+    public boolean test(Method method) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

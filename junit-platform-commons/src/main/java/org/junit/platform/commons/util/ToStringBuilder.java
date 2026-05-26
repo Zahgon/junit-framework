@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.commons.util;
 
 import static java.lang.String.join;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -34,36 +31,33 @@ import org.jspecify.annotations.Nullable;
 @API(status = INTERNAL, since = "1.0")
 public class ToStringBuilder {
 
-	private final String typeName;
+    private final String typeName;
 
-	private final List<String> values = new ArrayList<>();
+    private final List<String> values = new ArrayList<>();
 
-	public ToStringBuilder(Object obj) {
-		this(Preconditions.notNull(obj, "Object must not be null").getClass().getSimpleName());
-	}
+    public ToStringBuilder(Object obj) {
+        this(Preconditions.notNull(obj, "Object must not be null").getClass().getSimpleName());
+    }
 
-	public ToStringBuilder(Class<?> type) {
-		this(Preconditions.notNull(type, "Class must not be null").getSimpleName());
-	}
+    public ToStringBuilder(Class<?> type) {
+        this(Preconditions.notNull(type, "Class must not be null").getSimpleName());
+    }
 
-	@API(status = INTERNAL, since = "1.7")
-	public ToStringBuilder(String typeName) {
-		this.typeName = Preconditions.notNull(typeName, "Type name must not be null");
-	}
+    @API(status = INTERNAL, since = "1.7")
+    public ToStringBuilder(String typeName) {
+        this.typeName = Preconditions.notNull(typeName, "Type name must not be null");
+    }
 
-	public ToStringBuilder append(String name, @Nullable Object value) {
-		Preconditions.notBlank(name, "Name must not be null or blank");
-		this.values.add(name + " = " + toString(value));
-		return this;
-	}
+    public ToStringBuilder append(String name, @Nullable Object value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String toString(@Nullable Object obj) {
-		return (obj instanceof CharSequence) ? ("'" + obj + "'") : StringUtils.nullSafeToString(obj);
-	}
+    private String toString(@Nullable Object obj) {
+        return (obj instanceof CharSequence) ? ("'" + obj + "'") : StringUtils.nullSafeToString(obj);
+    }
 
-	@Override
-	public String toString() {
-		return this.typeName + " [" + join(", ", this.values) + "]";
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.suite.engine;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.StringUtils;
 import org.junit.platform.engine.DiscoverySelector;
@@ -32,81 +30,38 @@ import org.junit.platform.engine.discovery.UriSelector;
  */
 class AdditionalDiscoverySelectors {
 
-	static List<UriSelector> selectUris(String... uris) {
-		Preconditions.notNull(uris, "URI list must not be null");
-		Preconditions.containsNoNullElements(uris, "Individual URIs must not be null");
+    static List<UriSelector> selectUris(String... uris) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// @formatter:off
-		return uniqueStreamOf(uris)
-				.filter(StringUtils::isNotBlank)
-				.map(DiscoverySelectors::selectUri)
-				.toList();
-		// @formatter:on
-	}
+    static List<DirectorySelector> selectDirectories(String... paths) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static List<DirectorySelector> selectDirectories(String... paths) {
-		Preconditions.notNull(paths, "Directory paths must not be null");
-		Preconditions.containsNoNullElements(paths, "Individual directory paths must not be null");
+    static List<PackageSelector> selectPackages(String... packageNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// @formatter:off
-		return uniqueStreamOf(paths)
-				.filter(StringUtils::isNotBlank)
-				.map(DiscoverySelectors::selectDirectory)
-				.toList();
-		// @formatter:on
-	}
+    static List<ModuleSelector> selectModules(String... moduleNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static List<PackageSelector> selectPackages(String... packageNames) {
-		Preconditions.notNull(packageNames, "Package names must not be null");
-		Preconditions.containsNoNullElements(packageNames, "Individual package names must not be null");
+    static FileSelector selectFile(String path, int line, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		// @formatter:off
-		return uniqueStreamOf(packageNames)
-				.map(DiscoverySelectors::selectPackage)
-				.toList();
-		// @formatter:on
-	}
+    static ClasspathResourceSelector selectClasspathResource(String classpathResourceName, int line, int column) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static List<ModuleSelector> selectModules(String... moduleNames) {
-		Preconditions.notNull(moduleNames, "Module names must not be null");
-		Preconditions.containsNoNullElements(moduleNames, "Individual module names must not be null");
+    static List<? extends DiscoverySelector> parseIdentifiers(String[] identifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return DiscoverySelectors.selectModules(uniqueStreamOf(moduleNames).collect(Collectors.toSet()));
-	}
+    private static <T> Stream<T> uniqueStreamOf(T[] elements) {
+        return Arrays.stream(elements).distinct();
+    }
 
-	static FileSelector selectFile(String path, int line, int column) {
-		Preconditions.notBlank(path, "File path must not be null or blank");
-
-		if (line <= 0) {
-			return DiscoverySelectors.selectFile(path);
-		}
-		if (column <= 0) {
-			return DiscoverySelectors.selectFile(path, FilePosition.from(line));
-		}
-		return DiscoverySelectors.selectFile(path, FilePosition.from(line, column));
-	}
-
-	static ClasspathResourceSelector selectClasspathResource(String classpathResourceName, int line, int column) {
-		Preconditions.notBlank(classpathResourceName, "Classpath resource name must not be null or blank");
-
-		if (line <= 0) {
-			return DiscoverySelectors.selectClasspathResource(classpathResourceName);
-		}
-		if (column <= 0) {
-			return DiscoverySelectors.selectClasspathResource(classpathResourceName, FilePosition.from(line));
-		}
-		return DiscoverySelectors.selectClasspathResource(classpathResourceName, FilePosition.from(line, column));
-	}
-
-	static List<? extends DiscoverySelector> parseIdentifiers(String[] identifiers) {
-		return DiscoverySelectors.parseAll(identifiers).toList();
-	}
-
-	private static <T> Stream<T> uniqueStreamOf(T[] elements) {
-		return Arrays.stream(elements).distinct();
-	}
-
-	private AdditionalDiscoverySelectors() {
-	}
-
+    private AdditionalDiscoverySelectors() {
+    }
 }

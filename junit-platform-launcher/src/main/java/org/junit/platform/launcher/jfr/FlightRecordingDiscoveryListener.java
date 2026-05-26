@@ -7,20 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.jfr;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import jdk.jfr.Category;
 import jdk.jfr.Event;
 import jdk.jfr.Label;
 import jdk.jfr.Name;
 import jdk.jfr.StackTrace;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.platform.commons.util.ExceptionUtils;
@@ -41,113 +37,88 @@ import org.junit.platform.launcher.LauncherDiscoveryRequest;
 @API(status = INTERNAL, since = "6.0")
 class FlightRecordingDiscoveryListener implements LauncherDiscoveryListener {
 
-	private final Map<org.junit.platform.engine.UniqueId, EngineDiscoveryEvent> engineDiscoveryEvents = new HashMap<>();
-	private @Nullable LauncherDiscoveryEvent launcherDiscoveryEvent;
+    private final Map<org.junit.platform.engine.UniqueId, EngineDiscoveryEvent> engineDiscoveryEvents = new HashMap<>();
 
-	@Override
-	public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
-		var event = new LauncherDiscoveryEvent();
-		if (event.isEnabled()) {
-			event.begin();
-			this.launcherDiscoveryEvent = event;
-		}
-	}
+    @Nullable
+    private LauncherDiscoveryEvent launcherDiscoveryEvent;
 
-	@Override
-	public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
-		LauncherDiscoveryEvent event = this.launcherDiscoveryEvent;
-		this.launcherDiscoveryEvent = null;
-		if (event != null && event.shouldCommit()) {
-			event.selectors = request.getSelectorsByType(DiscoverySelector.class).size();
-			event.filters = request.getFiltersByType(DiscoveryFilter.class).size();
-			event.commit();
-		}
-	}
+    @Override
+    public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryStarted(org.junit.platform.engine.UniqueId engineId) {
-		var event = new EngineDiscoveryEvent();
-		if (event.isEnabled()) {
-			event.begin();
-			this.engineDiscoveryEvents.put(engineId, event);
-		}
-	}
+    @Override
+    public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryFinished(org.junit.platform.engine.UniqueId engineId, EngineDiscoveryResult result) {
-		EngineDiscoveryEvent event = this.engineDiscoveryEvents.remove(engineId);
-		if (event != null && event.shouldCommit()) {
-			event.uniqueId = engineId.toString();
-			event.result = result.getStatus().toString();
-			event.commit();
-		}
-	}
+    @Override
+    public void engineDiscoveryStarted(org.junit.platform.engine.UniqueId engineId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void issueEncountered(org.junit.platform.engine.UniqueId engineId, DiscoveryIssue issue) {
-		var event = new DiscoveryIssueEvent();
-		if (event.shouldCommit()) {
-			event.engineId = engineId.toString();
-			event.severity = issue.severity().name();
-			event.message = issue.message();
-			event.source = issue.source().map(Object::toString).orElse(null);
-			event.cause = issue.cause().map(ExceptionUtils::readStackTrace).orElse(null);
-			event.commit();
-		}
-	}
+    @Override
+    public void engineDiscoveryFinished(org.junit.platform.engine.UniqueId engineId, EngineDiscoveryResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Category({ "JUnit", "Discovery" })
-	@StackTrace(false)
-	abstract static class DiscoveryEvent extends Event {
-	}
+    @Override
+    public void issueEncountered(org.junit.platform.engine.UniqueId engineId, DiscoveryIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Label("Test Discovery")
-	@Name("org.junit.LauncherDiscovery")
-	static class LauncherDiscoveryEvent extends DiscoveryEvent {
+    @Category({ "JUnit", "Discovery" })
+    @StackTrace(false)
+    abstract static class DiscoveryEvent extends Event {
+    }
 
-		@Label("Number of selectors")
-		int selectors;
+    @Label("Test Discovery")
+    @Name("org.junit.LauncherDiscovery")
+    static class LauncherDiscoveryEvent extends DiscoveryEvent {
 
-		@Label("Number of filters")
-		int filters;
-	}
+        @Label("Number of selectors")
+        int selectors;
 
-	@Label("Engine Discovery")
-	@Name("org.junit.EngineDiscovery")
-	static class EngineDiscoveryEvent extends DiscoveryEvent {
+        @Label("Number of filters")
+        int filters;
+    }
 
-		@UniqueId
-		@Label("Unique Id")
-		@Nullable
-		String uniqueId;
+    @Label("Engine Discovery")
+    @Name("org.junit.EngineDiscovery")
+    static class EngineDiscoveryEvent extends DiscoveryEvent {
 
-		@Label("Result")
-		@Nullable
-		String result;
-	}
+        @UniqueId
+        @Label("Unique Id")
+        @Nullable
+        String uniqueId;
 
-	@Label("Discovery Issue")
-	@Name("org.junit.DiscoveryIssue")
-	static class DiscoveryIssueEvent extends DiscoveryEvent {
+        @Label("Result")
+        @Nullable
+        String result;
+    }
 
-		@Label("Engine Id")
-		@Nullable
-		String engineId;
+    @Label("Discovery Issue")
+    @Name("org.junit.DiscoveryIssue")
+    static class DiscoveryIssueEvent extends DiscoveryEvent {
 
-		@Label("Severity")
-		@Nullable
-		String severity;
+        @Label("Engine Id")
+        @Nullable
+        String engineId;
 
-		@Label("Message")
-		@Nullable
-		String message;
+        @Label("Severity")
+        @Nullable
+        String severity;
 
-		@Label("Source")
-		@Nullable
-		String source;
+        @Label("Message")
+        @Nullable
+        String message;
 
-		@Label("Cause")
-		@Nullable
-		String cause;
-	}
+        @Label("Source")
+        @Nullable
+        String source;
+
+        @Label("Cause")
+        @Nullable
+        String cause;
+    }
 }

@@ -7,14 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.api.io;
 
 import static java.nio.file.FileVisitResult.CONTINUE;
 import static java.nio.file.FileVisitResult.SKIP_SUBTREE;
 import static org.apiguardian.api.API.Status.EXPERIMENTAL;
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.Serial;
@@ -38,7 +36,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiConsumer;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.extension.AnnotatedElementContext;
@@ -70,405 +67,341 @@ import org.junit.platform.commons.util.Preconditions;
 @API(status = EXPERIMENTAL, since = "6.1")
 public interface TempDirDeletionStrategy {
 
-	/**
-	 * Delete the supplied temporary directory and all of its contents.
-	 *
-	 * <p>Depending on the used {@link TempDirFactory}, the supplied
-	 * {@link Path} may or may not be associated with the
-	 * {@linkplain java.nio.file.FileSystems#getDefault() default FileSystem}.
-	 *
-	 * @param tempDir the temporary directory to delete; never {@code null}
-	 * @param elementContext the context of the field or parameter where
-	 * {@code @TempDir} is declared; never {@code null}
-	 * @param extensionContext the current extension context; never {@code null}
-	 * @return a {@link DeletionResult}, potentially containing failures for
-	 * {@link Path Paths} that could not be deleted or no failures if deletion
-	 * was successful; never {@code null}
-	 * @throws IOException in case of general failures
-	 */
-	DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext)
-			throws IOException;
+    /**
+     * Delete the supplied temporary directory and all of its contents.
+     *
+     * <p>Depending on the used {@link TempDirFactory}, the supplied
+     * {@link Path} may or may not be associated with the
+     * {@linkplain java.nio.file.FileSystems#getDefault() default FileSystem}.
+     *
+     * @param tempDir the temporary directory to delete; never {@code null}
+     * @param elementContext the context of the field or parameter where
+     * {@code @TempDir} is declared; never {@code null}
+     * @param extensionContext the current extension context; never {@code null}
+     * @return a {@link DeletionResult}, potentially containing failures for
+     * {@link Path Paths} that could not be deleted or no failures if deletion
+     * was successful; never {@code null}
+     * @throws IOException in case of general failures
+     */
+    DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext) throws IOException;
 
-	/**
-	 * A {@link TempDirDeletionStrategy} that delegates to {@link Standard} but
-	 * suppresses deletion failures by logging a warning instead of propagating
-	 * them.
-	 */
-	final class IgnoreFailures implements TempDirDeletionStrategy {
+    /**
+     * A {@link TempDirDeletionStrategy} that delegates to {@link Standard} but
+     * suppresses deletion failures by logging a warning instead of propagating
+     * them.
+     */
+    final class IgnoreFailures implements TempDirDeletionStrategy {
 
-		private static final Logger logger = LoggerFactory.getLogger(IgnoreFailures.class);
-		private final TempDirDeletionStrategy delegate;
+        private static final Logger logger = LoggerFactory.getLogger(IgnoreFailures.class);
 
-		/**
-		 * Create a new {@code IgnoreFailures} strategy that delegates to
-		 * {@link Standard}.
-		 */
-		public IgnoreFailures() {
-			this(Standard.INSTANCE);
-		}
+        private final TempDirDeletionStrategy delegate;
 
-		IgnoreFailures(TempDirDeletionStrategy delegate) {
-			this.delegate = delegate;
-		}
+        /**
+         * Create a new {@code IgnoreFailures} strategy that delegates to
+         * {@link Standard}.
+         */
+        public IgnoreFailures() {
+            this(Standard.INSTANCE);
+        }
 
-		@Override
-		public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext,
-				ExtensionContext extensionContext) throws IOException {
+        IgnoreFailures(TempDirDeletionStrategy delegate) {
+            this.delegate = delegate;
+        }
 
-			var result = delegate.delete(tempDir, elementContext, extensionContext);
+        @Override
+        public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-			result.toException().ifPresent(ex -> logWarning(elementContext, ex));
+        private void logWarning(AnnotatedElementContext elementContext, DeletionException exception) {
+            logger.warn(exception, () -> "Failed to delete all temporary files for %s".formatted(descriptionFor(elementContext.getAnnotatedElement())));
+        }
 
-			return DeletionResult.builder(tempDir).build();
-		}
+        @API(status = INTERNAL, since = "6.1")
+        public static String descriptionFor(AnnotatedElement annotatedElement) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private void logWarning(AnnotatedElementContext elementContext, DeletionException exception) {
-			logger.warn(exception, () -> "Failed to delete all temporary files for %s".formatted(
-				descriptionFor(elementContext.getAnnotatedElement())));
-		}
+        private static String descriptionFor(Executable executable) {
+            boolean isConstructor = executable instanceof Constructor<?>;
+            String type = isConstructor ? "constructor" : "method";
+            String name = isConstructor ? executable.getDeclaringClass().getSimpleName() : executable.getName();
+            return "%s %s(%s)".formatted(type, name, ClassUtils.nullSafeToString(Class::getSimpleName, executable.getParameterTypes()));
+        }
+    }
 
-		@API(status = INTERNAL, since = "6.1")
-		public static String descriptionFor(AnnotatedElement annotatedElement) {
-			if (annotatedElement instanceof Field field) {
-				return "field " + field.getDeclaringClass().getSimpleName() + "." + field.getName();
-			}
-			if (annotatedElement instanceof Parameter parameter) {
-				Executable executable = parameter.getDeclaringExecutable();
-				return "parameter '" + parameter.getName() + "' in " + descriptionFor(executable);
-			}
-			throw new IllegalStateException("Unsupported AnnotatedElement type for @TempDir: " + annotatedElement);
-		}
+    /**
+     * Standard {@link TempDirDeletionStrategy} implementation that recursively
+     * deletes all files and directories within the temporary directory.
+     *
+     * <p>Symbolic and other types of links, such as junctions on Windows, are
+     * not followed. A warning is logged when deleting a link that targets a
+     * location outside the temporary directory.
+     *
+     * <p>If a file or directory cannot be deleted, its permissions are reset
+     * and deletion is attempted again. If deletion still fails, the path is
+     * scheduled for deletion on JVM exit via
+     * {@link java.io.File#deleteOnExit()}, if it belongs to the default file
+     * system.
+     */
+    final class Standard implements TempDirDeletionStrategy {
 
-		private static String descriptionFor(Executable executable) {
-			boolean isConstructor = executable instanceof Constructor<?>;
-			String type = isConstructor ? "constructor" : "method";
-			String name = isConstructor ? executable.getDeclaringClass().getSimpleName() : executable.getName();
-			return "%s %s(%s)".formatted(type, name,
-				ClassUtils.nullSafeToString(Class::getSimpleName, executable.getParameterTypes()));
-		}
-	}
+        /**
+         * The singleton instance of {@code Standard}.
+         */
+        public static final Standard INSTANCE = new Standard();
 
-	/**
-	 * Standard {@link TempDirDeletionStrategy} implementation that recursively
-	 * deletes all files and directories within the temporary directory.
-	 *
-	 * <p>Symbolic and other types of links, such as junctions on Windows, are
-	 * not followed. A warning is logged when deleting a link that targets a
-	 * location outside the temporary directory.
-	 *
-	 * <p>If a file or directory cannot be deleted, its permissions are reset
-	 * and deletion is attempted again. If deletion still fails, the path is
-	 * scheduled for deletion on JVM exit via
-	 * {@link java.io.File#deleteOnExit()}, if it belongs to the default file
-	 * system.
-	 */
-	final class Standard implements TempDirDeletionStrategy {
+        private static final Logger logger = LoggerFactory.getLogger(Standard.class);
 
-		/**
-		 * The singleton instance of {@code Standard}.
-		 */
-		public static final Standard INSTANCE = new Standard();
+        private Standard() {
+        }
 
-		private static final Logger logger = LoggerFactory.getLogger(Standard.class);
+        @Override
+        public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext, ExtensionContext extensionContext) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		private Standard() {
-		}
+        // package-private for testing
+        DeletionResult delete(Path tempDir, FileOperations fileOperations) throws IOException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		@Override
-		public DeletionResult delete(Path tempDir, AnnotatedElementContext elementContext,
-				ExtensionContext extensionContext) throws IOException {
+        private void delete(Path tempDir, FileOperations fileOperations, BiConsumer<Path, Exception> failureHandler) throws IOException {
+            Set<Path> retriedPaths = new HashSet<>();
+            Path rootRealPath = tempDir.toRealPath();
+            tryToResetPermissions(tempDir);
+            Files.walkFileTree(tempDir, new SimpleFileVisitor<>() {
 
-			return delete(tempDir, Files::delete);
-		}
+                @Override
+                public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
 
-		// package-private for testing
-		DeletionResult delete(Path tempDir, FileOperations fileOperations) throws IOException {
-			var result = DeletionResult.builder(tempDir);
-			delete(tempDir, fileOperations, (path, cause) -> {
-				result.addFailure(path, cause);
-				tryToDeleteOnExit(path);
-			});
-			return result.build();
-		}
+                @Override
+                public FileVisitResult visitFileFailed(Path file, IOException exc) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
 
-		private void delete(Path tempDir, FileOperations fileOperations, BiConsumer<Path, Exception> failureHandler)
-				throws IOException {
-			Set<Path> retriedPaths = new HashSet<>();
-			Path rootRealPath = tempDir.toRealPath();
+                @Override
+                public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
 
-			tryToResetPermissions(tempDir);
-			Files.walkFileTree(tempDir, new SimpleFileVisitor<>() {
+                @Override
+                public FileVisitResult postVisitDirectory(Path dir, @Nullable IOException exc) {
+                    throw new UnsupportedOperationException("STUB: not implemented");
+                }
 
-				@Override
-				public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
-					logger.trace(() -> "preVisitDirectory: " + dir);
-					if (isLinkWithTargetOutsideTempDir(dir)) {
-						warnAboutLinkWithTargetOutsideTempDir("link", dir);
-						delete(dir, fileOperations);
-						return SKIP_SUBTREE;
-					}
-					if (!dir.equals(tempDir)) {
-						tryToResetPermissions(dir);
-					}
-					return CONTINUE;
-				}
+                private boolean isLinkWithTargetOutsideTempDir(Path path) {
+                    // While `Files.walkFileTree` does not follow symbolic links, it may follow other links
+                    // such as "junctions" on Windows
+                    try {
+                        return !path.toRealPath().startsWith(rootRealPath);
+                    } catch (IOException e) {
+                        logger.trace(e, () -> "Failed to determine real path for " + path + "; assuming it is not a link");
+                        return false;
+                    }
+                }
 
-				@Override
-				public FileVisitResult visitFileFailed(Path file, IOException exc) {
-					logger.trace(exc, () -> "visitFileFailed: " + file);
-					if (exc instanceof NoSuchFileException && !Files.exists(file, LinkOption.NOFOLLOW_LINKS)) {
-						return CONTINUE;
-					}
-					// IOException includes `AccessDeniedException` thrown by non-readable or non-executable flags
-					resetPermissionsAndTryToDeleteAgain(file, exc);
-					return CONTINUE;
-				}
+                private void warnAboutLinkWithTargetOutsideTempDir(String linkType, Path file) throws IOException {
+                    Path realPath = file.toRealPath();
+                    logger.warn(() -> """
+                        Deleting %s from location inside of temp dir (%s) \
+                        to location outside of temp dir (%s) but not the target file/directory""".formatted(linkType, file, realPath));
+                }
 
-				@Override
-				public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) throws IOException {
-					logger.trace(() -> "visitFile: " + file);
-					if (Files.isSymbolicLink(file) && isLinkWithTargetOutsideTempDir(file)) {
-						warnAboutLinkWithTargetOutsideTempDir("symbolic link", file);
-					}
-					delete(file, fileOperations);
-					return CONTINUE;
-				}
+                private void delete(Path path, FileOperations fileOperations) {
+                    try {
+                        deleteWithLogging(path, fileOperations);
+                    } catch (NoSuchFileException ignore) {
+                        // ignore
+                    } catch (DirectoryNotEmptyException exception) {
+                        failureHandler.accept(path, exception);
+                    } catch (IOException exception) {
+                        // IOException includes `AccessDeniedException` thrown by non-readable or non-executable flags
+                        resetPermissionsAndTryToDeleteAgain(path, exception);
+                    }
+                }
 
-				@Override
-				public FileVisitResult postVisitDirectory(Path dir, @Nullable IOException exc) {
-					logger.trace(exc, () -> "postVisitDirectory: " + dir);
-					delete(dir, fileOperations);
-					return CONTINUE;
-				}
+                private void resetPermissionsAndTryToDeleteAgain(Path path, IOException exception) {
+                    boolean notYetRetried = retriedPaths.add(path);
+                    if (notYetRetried) {
+                        try {
+                            tryToResetPermissions(path);
+                            if (Files.isDirectory(path)) {
+                                Files.walkFileTree(path, this);
+                            } else {
+                                deleteWithLogging(path, fileOperations);
+                            }
+                        } catch (Exception suppressed) {
+                            exception.addSuppressed(suppressed);
+                            failureHandler.accept(path, exception);
+                        }
+                    } else {
+                        failureHandler.accept(path, exception);
+                    }
+                }
+            });
+        }
 
-				private boolean isLinkWithTargetOutsideTempDir(Path path) {
-					// While `Files.walkFileTree` does not follow symbolic links, it may follow other links
-					// such as "junctions" on Windows
-					try {
-						return !path.toRealPath().startsWith(rootRealPath);
-					}
-					catch (IOException e) {
-						logger.trace(e,
-							() -> "Failed to determine real path for " + path + "; assuming it is not a link");
-						return false;
-					}
-				}
+        private void deleteWithLogging(Path file, FileOperations fileOperations) throws IOException {
+            logger.trace(() -> "Attempting to delete " + file);
+            try {
+                fileOperations.delete(file);
+                logger.trace(() -> "Successfully deleted " + file);
+            } catch (IOException e) {
+                logger.trace(e, () -> "Failed to delete " + file);
+                throw e;
+            }
+        }
 
-				private void warnAboutLinkWithTargetOutsideTempDir(String linkType, Path file) throws IOException {
-					Path realPath = file.toRealPath();
-					logger.warn(() -> """
-							Deleting %s from location inside of temp dir (%s) \
-							to location outside of temp dir (%s) but not the target file/directory""".formatted(
-						linkType, file, realPath));
-				}
+        @SuppressWarnings("ResultOfMethodCallIgnored")
+        private static void tryToResetPermissions(Path path) {
+            File file;
+            try {
+                file = path.toFile();
+            } catch (UnsupportedOperationException ignore) {
+                // Might happen when the `TempDirFactory` uses a custom `FileSystem`
+                return;
+            }
+            file.setReadable(true);
+            file.setWritable(true);
+            if (Files.isDirectory(path)) {
+                file.setExecutable(true);
+            }
+            DosFileAttributeView dos = Files.getFileAttributeView(path, DosFileAttributeView.class);
+            if (dos != null) {
+                try {
+                    dos.setReadOnly(false);
+                } catch (IOException ignore) {
+                    // nothing we can do
+                }
+            }
+        }
 
-				private void delete(Path path, FileOperations fileOperations) {
-					try {
-						deleteWithLogging(path, fileOperations);
-					}
-					catch (NoSuchFileException ignore) {
-						// ignore
-					}
-					catch (DirectoryNotEmptyException exception) {
-						failureHandler.accept(path, exception);
-					}
-					catch (IOException exception) {
-						// IOException includes `AccessDeniedException` thrown by non-readable or non-executable flags
-						resetPermissionsAndTryToDeleteAgain(path, exception);
-					}
-				}
+        @SuppressWarnings("EmptyCatch")
+        private static void tryToDeleteOnExit(Path path) {
+            try {
+                if (FileSystems.getDefault().equals(path.getFileSystem())) {
+                    path.toFile().deleteOnExit();
+                }
+            } catch (UnsupportedOperationException ignore) {
+            }
+        }
 
-				private void resetPermissionsAndTryToDeleteAgain(Path path, IOException exception) {
-					boolean notYetRetried = retriedPaths.add(path);
-					if (notYetRetried) {
-						try {
-							tryToResetPermissions(path);
-							if (Files.isDirectory(path)) {
-								Files.walkFileTree(path, this);
-							}
-							else {
-								deleteWithLogging(path, fileOperations);
-							}
-						}
-						catch (Exception suppressed) {
-							exception.addSuppressed(suppressed);
-							failureHandler.accept(path, exception);
-						}
-					}
-					else {
-						failureHandler.accept(path, exception);
-					}
-				}
-			});
-		}
+        // For testing only
+        interface FileOperations {
 
-		private void deleteWithLogging(Path file, FileOperations fileOperations) throws IOException {
-			logger.trace(() -> "Attempting to delete " + file);
-			try {
-				fileOperations.delete(file);
-				logger.trace(() -> "Successfully deleted " + file);
-			}
-			catch (IOException e) {
-				logger.trace(e, () -> "Failed to delete " + file);
-				throw e;
-			}
-		}
+            void delete(Path path) throws IOException;
+        }
+    }
 
-		@SuppressWarnings("ResultOfMethodCallIgnored")
-		private static void tryToResetPermissions(Path path) {
-			File file;
-			try {
-				file = path.toFile();
-			}
-			catch (UnsupportedOperationException ignore) {
-				// Might happen when the `TempDirFactory` uses a custom `FileSystem`
-				return;
-			}
-			file.setReadable(true);
-			file.setWritable(true);
-			if (Files.isDirectory(path)) {
-				file.setExecutable(true);
-			}
-			DosFileAttributeView dos = Files.getFileAttributeView(path, DosFileAttributeView.class);
-			if (dos != null) {
-				try {
-					dos.setReadOnly(false);
-				}
-				catch (IOException ignore) {
-					// nothing we can do
-				}
-			}
-		}
+    /**
+     * Represents the result of a {@link TempDirDeletionStrategy#delete} operation,
+     * including any paths that could not be deleted.
+     */
+    sealed interface DeletionResult permits DefaultDeletionResult {
 
-		@SuppressWarnings("EmptyCatch")
-		private static void tryToDeleteOnExit(Path path) {
-			try {
-				if (FileSystems.getDefault().equals(path.getFileSystem())) {
-					path.toFile().deleteOnExit();
-				}
-			}
-			catch (UnsupportedOperationException ignore) {
-			}
-		}
+        /**
+         * Create a new {@link Builder} for the supplied root directory.
+         *
+         * @param rootDir the root temporary directory; never {@code null}
+         * @return a new {@code Builder}; never {@code null}
+         */
+        static Builder builder(Path rootDir) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-		// For testing only
-		interface FileOperations {
+        /**
+         * Return the root temporary directory of this deletion operation.
+         *
+         * @return the root directory; never {@code null}
+         */
+        Path rootDir();
 
-			void delete(Path path) throws IOException;
+        /**
+         * Return the list of failures that occurred during deletion.
+         *
+         * @return the list of failures; never {@code null}
+         */
+        List<DeletionFailure> failures();
 
-		}
-	}
+        /**
+         * Return {@code true} if the deletion was successful, i.e., no
+         * {@linkplain #failures() failures} were recorded.
+         */
+        default boolean isSuccessful() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
-	/**
-	 * Represents the result of a {@link TempDirDeletionStrategy#delete} operation,
-	 * including any paths that could not be deleted.
-	 */
-	sealed interface DeletionResult permits DefaultDeletionResult {
+        /**
+         * Convert this result to a {@link DeletionException} summarizing all
+         * failures.
+         *
+         * <p>Must only be called if {@link #isSuccessful()} returns
+         * {@code false}.
+         *
+         * @return an {@link DeletionException}, if the deletion
+         * {@linkplain #isSuccessful() was successful; otherwise, empty}; never
+         * {@code null}
+         */
+        Optional<DeletionException> toException();
 
-		/**
-		 * Create a new {@link Builder} for the supplied root directory.
-		 *
-		 * @param rootDir the root temporary directory; never {@code null}
-		 * @return a new {@code Builder}; never {@code null}
-		 */
-		static Builder builder(Path rootDir) {
-			return new DefaultDeletionResult.Builder(Preconditions.notNull(rootDir, "rootDir must not be null"));
-		}
+        /**
+         * Builder for {@link DeletionResult}.
+         */
+        sealed interface Builder permits DefaultDeletionResult.Builder {
 
-		/**
-		 * Return the root temporary directory of this deletion operation.
-		 *
-		 * @return the root directory; never {@code null}
-		 */
-		Path rootDir();
+            /**
+             * Record a failure for the supplied path.
+             *
+             * @param path the path that could not be deleted; never {@code null}
+             * @param cause the exception that caused the failure; never {@code null}
+             * @return this builder; never {@code null}
+             */
+            Builder addFailure(Path path, Exception cause);
 
-		/**
-		 * Return the list of failures that occurred during deletion.
-		 *
-		 * @return the list of failures; never {@code null}
-		 */
-		List<DeletionFailure> failures();
+            /**
+             * Build the {@link DeletionResult}.
+             *
+             * @return a new {@link DeletionResult}; never {@code null}
+             */
+            DeletionResult build();
+        }
+    }
 
-		/**
-		 * Return {@code true} if the deletion was successful, i.e., no
-		 * {@linkplain #failures() failures} were recorded.
-		 */
-		default boolean isSuccessful() {
-			return failures().isEmpty();
-		}
+    /**
+     * Represents a single failure that occurred while attempting to delete a
+     * path during a {@link TempDirDeletionStrategy#delete} operation.
+     */
+    sealed interface DeletionFailure permits DefaultDeletionResult.DefaultDeletionFailure {
 
-		/**
-		 * Convert this result to a {@link DeletionException} summarizing all
-		 * failures.
-		 *
-		 * <p>Must only be called if {@link #isSuccessful()} returns
-		 * {@code false}.
-		 *
-		 * @return an {@link DeletionException}, if the deletion
-		 * {@linkplain #isSuccessful() was successful; otherwise, empty}; never
-		 * {@code null}
-		 */
-		Optional<DeletionException> toException();
+        /**
+         * Return the path that could not be deleted.
+         *
+         * @return the path; never {@code null}
+         */
+        Path path();
 
-		/**
-		 * Builder for {@link DeletionResult}.
-		 */
-		sealed interface Builder permits DefaultDeletionResult.Builder {
+        /**
+         * Return the exception that caused the failure.
+         *
+         * @return the cause; never {@code null}
+         */
+        Exception cause();
+    }
 
-			/**
-			 * Record a failure for the supplied path.
-			 *
-			 * @param path the path that could not be deleted; never {@code null}
-			 * @param cause the exception that caused the failure; never {@code null}
-			 * @return this builder; never {@code null}
-			 */
-			Builder addFailure(Path path, Exception cause);
+    /**
+     * Exception thrown when one or more paths in a temporary directory could
+     * not be deleted by a {@link TempDirDeletionStrategy}.
+     */
+    final class DeletionException extends JUnitException {
 
-			/**
-			 * Build the {@link DeletionResult}.
-			 *
-			 * @return a new {@link DeletionResult}; never {@code null}
-			 */
-			DeletionResult build();
+        @Serial
+        private static final long serialVersionUID = 1L;
 
-		}
-
-	}
-
-	/**
-	 * Represents a single failure that occurred while attempting to delete a
-	 * path during a {@link TempDirDeletionStrategy#delete} operation.
-	 */
-	sealed interface DeletionFailure permits DefaultDeletionResult.DefaultDeletionFailure {
-
-		/**
-		 * Return the path that could not be deleted.
-		 *
-		 * @return the path; never {@code null}
-		 */
-		Path path();
-
-		/**
-		 * Return the exception that caused the failure.
-		 *
-		 * @return the cause; never {@code null}
-		 */
-		Exception cause();
-
-	}
-
-	/**
-	 * Exception thrown when one or more paths in a temporary directory could
-	 * not be deleted by a {@link TempDirDeletionStrategy}.
-	 */
-	final class DeletionException extends JUnitException {
-
-		@Serial
-		private static final long serialVersionUID = 1L;
-
-		DeletionException(String message) {
-			super(message, null, true, false);
-		}
-	}
-
+        DeletionException(String message) {
+            super(message, null, true, false);
+        }
+    }
 }

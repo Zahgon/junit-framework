@@ -7,21 +7,18 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.options;
 
 import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
-
 import picocli.CommandLine;
 
 class ClasspathEntriesConverter implements CommandLine.ITypeConverter<List<Path>> {
 
-	@Override
-	public List<Path> convert(String value) {
-		return Stream.of(value.split(File.pathSeparator)).map(Path::of).toList();
-	}
-
+    @Override
+    public List<Path> convert(String value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

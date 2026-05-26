@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.vintage.engine.discovery;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.support.scanning.ClassFilter;
 import org.junit.platform.engine.DiscoveryIssue;
@@ -29,39 +27,20 @@ import org.junit.vintage.engine.descriptor.VintageEngineDescriptor;
 @API(status = INTERNAL, since = "4.12")
 public class VintageDiscoverer {
 
-	private static final IsPotentialJUnit4TestClass isPotentialJUnit4TestClass = new IsPotentialJUnit4TestClass();
+    private static final IsPotentialJUnit4TestClass isPotentialJUnit4TestClass = new IsPotentialJUnit4TestClass();
 
-	// @formatter:off
-	private static final EngineDiscoveryRequestResolver<TestDescriptor> resolver = EngineDiscoveryRequestResolver.builder()
-			.addClassContainerSelectorResolver(isPotentialJUnit4TestClass)
-			.addSelectorResolver(context -> new ClassSelectorResolver(ClassFilter.of(context.getClassNameFilter(), isPotentialJUnit4TestClass)))
-			.addSelectorResolver(new MethodSelectorResolver())
-			.build();
-	// @formatter:on
+    // @formatter:off
+    private static final EngineDiscoveryRequestResolver<TestDescriptor> resolver = EngineDiscoveryRequestResolver.builder().addClassContainerSelectorResolver(isPotentialJUnit4TestClass).addSelectorResolver(context -> new ClassSelectorResolver(ClassFilter.of(context.getClassNameFilter(), isPotentialJUnit4TestClass))).addSelectorResolver(new MethodSelectorResolver()).build();
 
-	public VintageEngineDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
-		VintageEngineDescriptor engineDescriptor = new VintageEngineDescriptor(uniqueId);
-		resolver.resolve(discoveryRequest, engineDescriptor);
-		RunnerTestDescriptorPostProcessor postProcessor = new RunnerTestDescriptorPostProcessor();
-		for (TestDescriptor testDescriptor : engineDescriptor.getChildren()) {
-			RunnerTestDescriptor runnerTestDescriptor = (RunnerTestDescriptor) testDescriptor;
-			postProcessor.applyFiltersAndCreateDescendants(runnerTestDescriptor);
-		}
-		if (isDiscoveryIssueReportingEnabled(discoveryRequest) && !engineDescriptor.getChildren().isEmpty()) {
-			var issue = DiscoveryIssue.create(DiscoveryIssue.Severity.INFO, //
-				"The JUnit Vintage engine is deprecated and should only be " //
-						+ "used temporarily while migrating tests to JUnit Jupiter or another testing " //
-						+ "framework with native JUnit Platform support.");
-			discoveryRequest.getDiscoveryListener().issueEncountered(uniqueId, issue);
-		}
-		return engineDescriptor;
-	}
+    // @formatter:on
+    public VintageEngineDescriptor discover(EngineDiscoveryRequest discoveryRequest, UniqueId uniqueId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@SuppressWarnings("deprecation")
-	private static boolean isDiscoveryIssueReportingEnabled(EngineDiscoveryRequest discoveryRequest) {
-		return discoveryRequest.getConfigurationParameters() //
-				.getBoolean(Constants.DISCOVERY_ISSUE_REPORTING_ENABLED_PROPERTY_NAME) //
-				.orElse(true);
-	}
-
+    @SuppressWarnings("deprecation")
+    private static boolean isDiscoveryIssueReportingEnabled(EngineDiscoveryRequest discoveryRequest) {
+        return //
+        discoveryRequest.getConfigurationParameters().getBoolean(//
+        Constants.DISCOVERY_ISSUE_REPORTING_ENABLED_PROPERTY_NAME).orElse(true);
+    }
 }

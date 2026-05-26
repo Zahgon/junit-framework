@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.listeners.discovery;
 
 import static org.junit.platform.commons.util.CollectionUtils.forEachInReverseOrder;
-
 import java.util.List;
-
 import org.junit.platform.engine.DiscoveryIssue;
 import org.junit.platform.engine.DiscoverySelector;
 import org.junit.platform.engine.SelectorResolutionResult;
@@ -28,40 +25,39 @@ import org.junit.platform.launcher.LauncherDiscoveryRequest;
  */
 class CompositeLauncherDiscoveryListener implements LauncherDiscoveryListener {
 
-	private final List<LauncherDiscoveryListener> listeners;
+    private final List<LauncherDiscoveryListener> listeners;
 
-	CompositeLauncherDiscoveryListener(List<LauncherDiscoveryListener> listeners) {
-		this.listeners = List.copyOf(listeners);
-	}
+    CompositeLauncherDiscoveryListener(List<LauncherDiscoveryListener> listeners) {
+        this.listeners = List.copyOf(listeners);
+    }
 
-	@Override
-	public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
-		listeners.forEach(delegate -> delegate.launcherDiscoveryStarted(request));
-	}
+    @Override
+    public void launcherDiscoveryStarted(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
-		forEachInReverseOrder(listeners, delegate -> delegate.launcherDiscoveryFinished(request));
-	}
+    @Override
+    public void launcherDiscoveryFinished(LauncherDiscoveryRequest request) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryStarted(UniqueId engineId) {
-		listeners.forEach(delegate -> delegate.engineDiscoveryStarted(engineId));
-	}
+    @Override
+    public void engineDiscoveryStarted(UniqueId engineId) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
-		forEachInReverseOrder(listeners, delegate -> delegate.engineDiscoveryFinished(engineId, result));
-	}
+    @Override
+    public void engineDiscoveryFinished(UniqueId engineId, EngineDiscoveryResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
-		listeners.forEach(delegate -> delegate.selectorProcessed(engineId, selector, result));
-	}
+    @Override
+    public void selectorProcessed(UniqueId engineId, DiscoverySelector selector, SelectorResolutionResult result) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
-		listeners.forEach(delegate -> delegate.issueEncountered(engineId, issue));
-	}
-
+    @Override
+    public void issueEncountered(UniqueId engineId, DiscoveryIssue issue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

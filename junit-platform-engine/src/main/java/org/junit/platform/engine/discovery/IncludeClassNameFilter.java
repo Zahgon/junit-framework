@@ -7,15 +7,12 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static org.junit.platform.engine.FilterResult.excluded;
 import static org.junit.platform.engine.FilterResult.included;
-
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
-
 import org.junit.platform.engine.FilterResult;
 
 /**
@@ -29,34 +26,30 @@ import org.junit.platform.engine.FilterResult;
  */
 class IncludeClassNameFilter extends AbstractClassNameFilter {
 
-	IncludeClassNameFilter(String... patterns) {
-		super(patterns);
-	}
+    IncludeClassNameFilter(String... patterns) {
+        super(patterns);
+    }
 
-	@Override
-	public FilterResult apply(String className) {
-		return findMatchingPattern(className) //
-				.map(pattern -> included(formatInclusionReason(className, pattern))) //
-				.orElseGet(() -> excluded(formatExclusionReason(className)));
-	}
+    @Override
+    public FilterResult apply(String className) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String formatInclusionReason(String className, Pattern pattern) {
-		return "Class name [%s] matches included pattern: '%s'".formatted(className, pattern);
-	}
+    private String formatInclusionReason(String className, Pattern pattern) {
+        return "Class name [%s] matches included pattern: '%s'".formatted(className, pattern);
+    }
 
-	private String formatExclusionReason(String className) {
-		return "Class name [%s] does not match any included pattern: %s".formatted(className, this.patternDescription);
-	}
+    private String formatExclusionReason(String className) {
+        return "Class name [%s] does not match any included pattern: %s".formatted(className, this.patternDescription);
+    }
 
-	@Override
-	public Predicate<String> toPredicate() {
-		return className -> findMatchingPattern(className).isPresent();
-	}
+    @Override
+    public Predicate<String> toPredicate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public String toString() {
-		return "%s that includes class names that match one of the following regular expressions: %s".formatted(
-			getClass().getSimpleName(), this.patternDescription);
-	}
-
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

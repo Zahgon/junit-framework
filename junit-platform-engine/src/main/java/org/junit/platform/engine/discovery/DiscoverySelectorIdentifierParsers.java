@@ -7,19 +7,16 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.engine.discovery;
 
 import static java.util.Collections.unmodifiableMap;
 import static java.util.Objects.requireNonNull;
-
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ServiceLoader;
 import java.util.stream.Stream;
-
 import org.junit.platform.commons.util.ClassLoaderUtils;
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.DiscoverySelector;
@@ -33,57 +30,39 @@ import org.junit.platform.engine.DiscoverySelectorIdentifier;
  */
 class DiscoverySelectorIdentifierParsers {
 
-	static Stream<? extends DiscoverySelector> parseAll(String... identifiers) {
-		Preconditions.notNull(identifiers, "identifiers must not be null");
-		return Stream.of(identifiers) //
-				.map(DiscoverySelectorIdentifierParsers::parse) //
-				.flatMap(Optional::stream);
-	}
+    static Stream<? extends DiscoverySelector> parseAll(String... identifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Stream<? extends DiscoverySelector> parseAll(Collection<DiscoverySelectorIdentifier> identifiers) {
-		Preconditions.notNull(identifiers, "identifiers must not be null");
-		return identifiers.stream() //
-				.map(DiscoverySelectorIdentifierParsers::parse) //
-				.flatMap(Optional::stream);
-	}
+    static Stream<? extends DiscoverySelector> parseAll(Collection<DiscoverySelectorIdentifier> identifiers) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Optional<? extends DiscoverySelector> parse(String identifier) {
-		Preconditions.notNull(identifier, "identifier must not be null");
-		return parse(DiscoverySelectorIdentifier.parse(identifier));
-	}
+    static Optional<? extends DiscoverySelector> parse(String identifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	static Optional<? extends DiscoverySelector> parse(DiscoverySelectorIdentifier identifier) {
-		Preconditions.notNull(identifier, "identifier must not be null");
-		DiscoverySelectorIdentifierParser parser = Preconditions.notNull(
-			Singleton.INSTANCE.parsersByPrefix.get(identifier.getPrefix()),
-			"No parser for prefix: " + identifier.getPrefix());
+    static Optional<? extends DiscoverySelector> parse(DiscoverySelectorIdentifier identifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		return parser.parse(identifier, DiscoverySelectorIdentifierParsers::parse);
-	}
+    private enum Singleton {
 
-	private enum Singleton {
+        INSTANCE;
 
-		INSTANCE;
+        private final Map<String, DiscoverySelectorIdentifierParser> parsersByPrefix;
 
-		private final Map<String, DiscoverySelectorIdentifierParser> parsersByPrefix;
+        Singleton() {
+            Map<String, DiscoverySelectorIdentifierParser> parsersByPrefix = new HashMap<>();
+            Iterable<DiscoverySelectorIdentifierParser> loadedParsers = ServiceLoader.load(DiscoverySelectorIdentifierParser.class, ClassLoaderUtils.getDefaultClassLoader());
+            for (DiscoverySelectorIdentifierParser parser : loadedParsers) {
+                DiscoverySelectorIdentifierParser previous = parsersByPrefix.put(parser.getPrefix(), parser);
+                Preconditions.condition(previous == null, () -> "Duplicate parser for prefix: [%s]; candidate a: [%s]; candidate b: [%s]".formatted(parser.getPrefix(), requireNonNull(previous).getClass().getName(), parser.getClass().getName()));
+            }
+            this.parsersByPrefix = unmodifiableMap(parsersByPrefix);
+        }
+    }
 
-		Singleton() {
-			Map<String, DiscoverySelectorIdentifierParser> parsersByPrefix = new HashMap<>();
-			Iterable<DiscoverySelectorIdentifierParser> loadedParsers = ServiceLoader.load(
-				DiscoverySelectorIdentifierParser.class, ClassLoaderUtils.getDefaultClassLoader());
-			for (DiscoverySelectorIdentifierParser parser : loadedParsers) {
-				DiscoverySelectorIdentifierParser previous = parsersByPrefix.put(parser.getPrefix(), parser);
-				Preconditions.condition(previous == null,
-					() -> "Duplicate parser for prefix: [%s]; candidate a: [%s]; candidate b: [%s]".formatted(
-						parser.getPrefix(), requireNonNull(previous).getClass().getName(),
-						parser.getClass().getName()));
-			}
-			this.parsersByPrefix = unmodifiableMap(parsersByPrefix);
-		}
-
-	}
-
-	private DiscoverySelectorIdentifierParsers() {
-	}
-
+    private DiscoverySelectorIdentifierParsers() {
+    }
 }

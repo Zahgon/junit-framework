@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.jfr;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 import org.junit.platform.commons.support.ReflectionSupport;
 import org.junit.platform.launcher.Launcher;
@@ -24,18 +22,15 @@ import org.junit.platform.launcher.Launcher;
 @API(status = INTERNAL, since = "6.0")
 public class JfrUtils {
 
-	public static void registerListeners(Launcher launcher) {
-		if (isJfrAvailable()) {
-			launcher.registerLauncherDiscoveryListeners(new FlightRecordingDiscoveryListener());
-			launcher.registerTestExecutionListeners(new FlightRecordingExecutionListener());
-		}
-	}
+    public static void registerListeners(Launcher launcher) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static boolean isJfrAvailable() {
-		return System.getProperty("org.graalvm.nativeimage.imagecode") == null //
-				&& ReflectionSupport.tryToLoadClass("jdk.jfr.FlightRecorder").toOptional().isPresent();
-	}
+    private static boolean isJfrAvailable() {
+        return //
+        System.getProperty("org.graalvm.nativeimage.imagecode") == null && ReflectionSupport.tryToLoadClass("jdk.jfr.FlightRecorder").toOptional().isPresent();
+    }
 
-	private JfrUtils() {
-	}
+    private JfrUtils() {
+    }
 }

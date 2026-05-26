@@ -7,12 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.launcher.listeners;
 
 import static java.lang.String.join;
 import static java.util.Collections.synchronizedList;
-
 import java.io.PrintWriter;
 import java.io.Serial;
 import java.time.Duration;
@@ -24,7 +22,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
-
 import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.engine.UniqueId;
 import org.junit.platform.launcher.TestIdentifier;
@@ -37,272 +34,236 @@ import org.junit.platform.launcher.TestPlan;
  */
 class MutableTestExecutionSummary implements TestExecutionSummary {
 
-	private static final String TAB = "  ";
-	private static final String DOUBLE_TAB = TAB + TAB;
-	private static final int DEFAULT_MAX_STACKTRACE_LINES = 10;
+    private static final String TAB = "  ";
 
-	private static final String CAUSED_BY = "Caused by: ";
-	private static final String SUPPRESSED = "Suppressed: ";
-	private static final String CIRCULAR = "Circular reference: ";
+    private static final String DOUBLE_TAB = TAB + TAB;
 
-	final AtomicLong containersFound = new AtomicLong();
-	final AtomicLong containersStarted = new AtomicLong();
-	final AtomicLong containersSkipped = new AtomicLong();
-	final AtomicLong containersAborted = new AtomicLong();
-	final AtomicLong containersSucceeded = new AtomicLong();
-	final AtomicLong containersFailed = new AtomicLong();
+    private static final int DEFAULT_MAX_STACKTRACE_LINES = 10;
 
-	final AtomicLong testsFound = new AtomicLong();
-	final AtomicLong testsStarted = new AtomicLong();
-	final AtomicLong testsSkipped = new AtomicLong();
-	final AtomicLong testsAborted = new AtomicLong();
-	final AtomicLong testsSucceeded = new AtomicLong();
-	final AtomicLong testsFailed = new AtomicLong();
+    private static final String CAUSED_BY = "Caused by: ";
 
-	private final TestPlan testPlan;
-	private final List<Failure> failures = synchronizedList(new ArrayList<>());
-	private final Map<UniqueId, String> descriptions = new ConcurrentHashMap<>();
-	private final long timeStarted;
-	private final long timeStartedNanos;
-	long timeFinished;
-	long timeFinishedNanos;
+    private static final String SUPPRESSED = "Suppressed: ";
 
-	MutableTestExecutionSummary(TestPlan testPlan) {
-		this.testPlan = testPlan;
-		this.containersFound.set(testPlan.countTestIdentifiers(TestIdentifier::isContainer));
-		this.testsFound.set(testPlan.countTestIdentifiers(TestIdentifier::isTest));
-		this.timeStarted = System.currentTimeMillis();
-		this.timeStartedNanos = System.nanoTime();
-	}
+    private static final String CIRCULAR = "Circular reference: ";
 
-	void addFailure(TestIdentifier testIdentifier, Throwable throwable) {
-		this.failures.add(new DefaultFailure(testIdentifier, throwable));
-		this.descriptions.put(testIdentifier.getUniqueIdObject(), describeTest(testIdentifier));
-	}
+    final AtomicLong containersFound = new AtomicLong();
 
-	@Override
-	public long getTimeStarted() {
-		return this.timeStarted;
-	}
+    final AtomicLong containersStarted = new AtomicLong();
 
-	@Override
-	public long getTimeFinished() {
-		return this.timeFinished;
-	}
+    final AtomicLong containersSkipped = new AtomicLong();
 
-	@Override
-	public long getTotalFailureCount() {
-		return getTestsFailedCount() + getContainersFailedCount();
-	}
+    final AtomicLong containersAborted = new AtomicLong();
 
-	@Override
-	public long getContainersFoundCount() {
-		return this.containersFound.get();
-	}
+    final AtomicLong containersSucceeded = new AtomicLong();
 
-	@Override
-	public long getContainersStartedCount() {
-		return this.containersStarted.get();
-	}
+    final AtomicLong containersFailed = new AtomicLong();
 
-	@Override
-	public long getContainersSkippedCount() {
-		return this.containersSkipped.get();
-	}
+    final AtomicLong testsFound = new AtomicLong();
 
-	@Override
-	public long getContainersAbortedCount() {
-		return this.containersAborted.get();
-	}
+    final AtomicLong testsStarted = new AtomicLong();
 
-	@Override
-	public long getContainersSucceededCount() {
-		return this.containersSucceeded.get();
-	}
+    final AtomicLong testsSkipped = new AtomicLong();
 
-	@Override
-	public long getContainersFailedCount() {
-		return this.containersFailed.get();
-	}
+    final AtomicLong testsAborted = new AtomicLong();
 
-	@Override
-	public long getTestsFoundCount() {
-		return this.testsFound.get();
-	}
+    final AtomicLong testsSucceeded = new AtomicLong();
 
-	@Override
-	public long getTestsStartedCount() {
-		return this.testsStarted.get();
-	}
+    final AtomicLong testsFailed = new AtomicLong();
 
-	@Override
-	public long getTestsSkippedCount() {
-		return this.testsSkipped.get();
-	}
+    private final TestPlan testPlan;
 
-	@Override
-	public long getTestsAbortedCount() {
-		return this.testsAborted.get();
-	}
+    private final List<Failure> failures = synchronizedList(new ArrayList<>());
 
-	@Override
-	public long getTestsSucceededCount() {
-		return this.testsSucceeded.get();
-	}
+    private final Map<UniqueId, String> descriptions = new ConcurrentHashMap<>();
 
-	@Override
-	public long getTestsFailedCount() {
-		return this.testsFailed.get();
-	}
+    private final long timeStarted;
 
-	@Override
-	public void printTo(PrintWriter writer) {
-		// @formatter:off
-		writer.printf("%nTest run finished after %d ms%n"
+    private final long timeStartedNanos;
 
-			+ "[%10d containers found      ]%n"
-			+ "[%10d containers skipped    ]%n"
-			+ "[%10d containers started    ]%n"
-			+ "[%10d containers aborted    ]%n"
-			+ "[%10d containers successful ]%n"
-			+ "[%10d containers failed     ]%n"
+    long timeFinished;
 
-			+ "[%10d tests found           ]%n"
-			+ "[%10d tests skipped         ]%n"
-			+ "[%10d tests started         ]%n"
-			+ "[%10d tests aborted         ]%n"
-			+ "[%10d tests successful      ]%n"
-			+ "[%10d tests failed          ]%n"
-			+ "%n",
+    long timeFinishedNanos;
 
-			Duration.ofNanos(this.timeFinishedNanos - this.timeStartedNanos).toMillis(),
+    MutableTestExecutionSummary(TestPlan testPlan) {
+        this.testPlan = testPlan;
+        this.containersFound.set(testPlan.countTestIdentifiers(TestIdentifier::isContainer));
+        this.testsFound.set(testPlan.countTestIdentifiers(TestIdentifier::isTest));
+        this.timeStarted = System.currentTimeMillis();
+        this.timeStartedNanos = System.nanoTime();
+    }
 
-			getContainersFoundCount(),
-			getContainersSkippedCount(),
-			getContainersStartedCount(),
-			getContainersAbortedCount(),
-			getContainersSucceededCount(),
-			getContainersFailedCount(),
+    void addFailure(TestIdentifier testIdentifier, Throwable throwable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-			getTestsFoundCount(),
-			getTestsSkippedCount(),
-			getTestsStartedCount(),
-			getTestsAbortedCount(),
-			getTestsSucceededCount(),
-			getTestsFailedCount()
-		);
-		// @formatter:on
+    @Override
+    public long getTimeStarted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		writer.flush();
-	}
+    @Override
+    public long getTimeFinished() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void printFailuresTo(PrintWriter writer) {
-		printFailuresTo(writer, DEFAULT_MAX_STACKTRACE_LINES);
-	}
+    @Override
+    public long getTotalFailureCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public void printFailuresTo(PrintWriter writer, int maxStackTraceLines) {
-		Preconditions.notNull(writer, "PrintWriter must not be null");
-		Preconditions.condition(maxStackTraceLines >= 0, "maxStackTraceLines must be a positive number");
+    @Override
+    public long getContainersFoundCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		if (getTotalFailureCount() > 0) {
-			writer.printf("%nFailures (%d):%n", getTotalFailureCount());
-			this.failures.forEach(failure -> {
-				var testIdentifier = failure.getTestIdentifier();
-				writer.printf("%s%s%n", TAB, descriptions.get(testIdentifier.getUniqueIdObject()));
-				printSource(writer, testIdentifier);
-				writer.printf("%s=> %s%n", DOUBLE_TAB, failure.getException());
-				printStackTrace(writer, failure.getException(), maxStackTraceLines);
-			});
-			writer.flush();
-		}
-	}
+    @Override
+    public long getContainersStartedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	@Override
-	public List<Failure> getFailures() {
-		return Collections.unmodifiableList(failures);
-	}
+    @Override
+    public long getContainersSkippedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private String describeTest(TestIdentifier testIdentifier) {
-		List<String> descriptionParts = new ArrayList<>();
-		collectTestDescription(testIdentifier, descriptionParts);
-		return join(":", descriptionParts);
-	}
+    @Override
+    public long getContainersAbortedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private void collectTestDescription(TestIdentifier identifier, List<String> descriptionParts) {
-		descriptionParts.add(0, identifier.getDisplayName());
-		this.testPlan.getParent(identifier).ifPresent(parent -> collectTestDescription(parent, descriptionParts));
-	}
+    @Override
+    public long getContainersSucceededCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void printSource(PrintWriter writer, TestIdentifier testIdentifier) {
-		testIdentifier.getSource().ifPresent(source -> writer.printf("%s%s%n", DOUBLE_TAB, source));
-	}
+    @Override
+    public long getContainersFailedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void printStackTrace(PrintWriter writer, Throwable throwable, int max) {
-		if (throwable.getCause() != null
-				|| (throwable.getSuppressed() != null && throwable.getSuppressed().length > 0)) {
-			max = max / 2;
-		}
-		printStackTrace(writer, new StackTraceElement[] {}, throwable, "", DOUBLE_TAB + " ", new HashSet<>(), max);
-		writer.flush();
-	}
+    @Override
+    public long getTestsFoundCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static void printStackTrace(PrintWriter writer, StackTraceElement[] parentTrace, Throwable throwable,
-			String caption, String indentation, Set<Throwable> seenThrowables, int max) {
-		if (seenThrowables.contains(throwable)) {
-			writer.printf("%s%s[%s%s]%n", indentation, TAB, CIRCULAR, throwable);
-			return;
-		}
-		seenThrowables.add(throwable);
+    @Override
+    public long getTestsStartedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		StackTraceElement[] trace = throwable.getStackTrace();
-		if (parentTrace.length > 0) {
-			writer.printf("%s%s%s%n", indentation, caption, throwable);
-		}
-		int duplicates = numberOfCommonFrames(trace, parentTrace);
-		int numDistinctFrames = trace.length - duplicates;
-		int numDisplayLines = Math.min(numDistinctFrames, max);
-		for (int i = 0; i < numDisplayLines; i++) {
-			writer.printf("%s%s%s%n", indentation, TAB, trace[i]);
-		}
-		if (trace.length > max || duplicates != 0) {
-			writer.printf("%s%s%s%n", indentation, TAB, "[...]");
-		}
+    @Override
+    public long getTestsSkippedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		for (Throwable suppressed : throwable.getSuppressed()) {
-			printStackTrace(writer, trace, suppressed, SUPPRESSED, indentation + TAB, seenThrowables, max);
-		}
-		if (throwable.getCause() != null) {
-			printStackTrace(writer, trace, throwable.getCause(), CAUSED_BY, indentation, seenThrowables, max);
-		}
-	}
+    @Override
+    public long getTestsAbortedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private static int numberOfCommonFrames(StackTraceElement[] currentTrace, StackTraceElement[] parentTrace) {
-		int currentIndex = currentTrace.length - 1;
-		for (int parentIndex = parentTrace.length - 1; currentIndex >= 0
-				&& parentIndex >= 0; currentIndex--, parentIndex--) {
-			if (!currentTrace[currentIndex].equals(parentTrace[parentIndex])) {
-				break;
-			}
-		}
-		return currentTrace.length - 1 - currentIndex;
-	}
+    @Override
+    public long getTestsSucceededCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private record DefaultFailure(TestIdentifier testIdentifier, Throwable exception) implements Failure {
+    @Override
+    public long getTestsFailedCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Serial
-		private static final long serialVersionUID = 1L;
+    @Override
+    public void printTo(PrintWriter writer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public TestIdentifier getTestIdentifier() {
-			return testIdentifier;
-		}
+    @Override
+    public void printFailuresTo(PrintWriter writer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-		@Override
-		public Throwable getException() {
-			return exception;
-		}
-	}
+    @Override
+    public void printFailuresTo(PrintWriter writer, int maxStackTraceLines) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public List<Failure> getFailures() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private String describeTest(TestIdentifier testIdentifier) {
+        List<String> descriptionParts = new ArrayList<>();
+        collectTestDescription(testIdentifier, descriptionParts);
+        return join(":", descriptionParts);
+    }
+
+    private void collectTestDescription(TestIdentifier identifier, List<String> descriptionParts) {
+        descriptionParts.add(0, identifier.getDisplayName());
+        this.testPlan.getParent(identifier).ifPresent(parent -> collectTestDescription(parent, descriptionParts));
+    }
+
+    private static void printSource(PrintWriter writer, TestIdentifier testIdentifier) {
+        testIdentifier.getSource().ifPresent(source -> writer.printf("%s%s%n", DOUBLE_TAB, source));
+    }
+
+    private static void printStackTrace(PrintWriter writer, Throwable throwable, int max) {
+        if (throwable.getCause() != null || (throwable.getSuppressed() != null && throwable.getSuppressed().length > 0)) {
+            max = max / 2;
+        }
+        printStackTrace(writer, new StackTraceElement[] {}, throwable, "", DOUBLE_TAB + " ", new HashSet<>(), max);
+        writer.flush();
+    }
+
+    private static void printStackTrace(PrintWriter writer, StackTraceElement[] parentTrace, Throwable throwable, String caption, String indentation, Set<Throwable> seenThrowables, int max) {
+        if (seenThrowables.contains(throwable)) {
+            writer.printf("%s%s[%s%s]%n", indentation, TAB, CIRCULAR, throwable);
+            return;
+        }
+        seenThrowables.add(throwable);
+        StackTraceElement[] trace = throwable.getStackTrace();
+        if (parentTrace.length > 0) {
+            writer.printf("%s%s%s%n", indentation, caption, throwable);
+        }
+        int duplicates = numberOfCommonFrames(trace, parentTrace);
+        int numDistinctFrames = trace.length - duplicates;
+        int numDisplayLines = Math.min(numDistinctFrames, max);
+        for (int i = 0; i < numDisplayLines; i++) {
+            writer.printf("%s%s%s%n", indentation, TAB, trace[i]);
+        }
+        if (trace.length > max || duplicates != 0) {
+            writer.printf("%s%s%s%n", indentation, TAB, "[...]");
+        }
+        for (Throwable suppressed : throwable.getSuppressed()) {
+            printStackTrace(writer, trace, suppressed, SUPPRESSED, indentation + TAB, seenThrowables, max);
+        }
+        if (throwable.getCause() != null) {
+            printStackTrace(writer, trace, throwable.getCause(), CAUSED_BY, indentation, seenThrowables, max);
+        }
+    }
+
+    private static int numberOfCommonFrames(StackTraceElement[] currentTrace, StackTraceElement[] parentTrace) {
+        int currentIndex = currentTrace.length - 1;
+        for (int parentIndex = parentTrace.length - 1; currentIndex >= 0 && parentIndex >= 0; currentIndex--, parentIndex--) {
+            if (!currentTrace[currentIndex].equals(parentTrace[parentIndex])) {
+                break;
+            }
+        }
+        return currentTrace.length - 1 - currentIndex;
+    }
+
+    private record DefaultFailure(TestIdentifier testIdentifier, Throwable exception) implements Failure {
+
+        @Serial
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public TestIdentifier getTestIdentifier() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        @Override
+        public Throwable getException() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

@@ -7,13 +7,10 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.platform.console.command;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import java.util.Optional;
-
 import org.apiguardian.api.API;
 import org.jspecify.annotations.Nullable;
 
@@ -22,29 +19,30 @@ import org.jspecify.annotations.Nullable;
  */
 @API(status = INTERNAL, since = "1.10")
 public class CommandResult<T> {
-	public static <T> CommandResult<T> success() {
-		return create(ExitCode.SUCCESS, null);
-	}
 
-	public static <T> CommandResult<T> create(int exitCode, @Nullable T value) {
-		return new CommandResult<>(exitCode, value);
-	}
+    public static <T> CommandResult<T> success() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final int exitCode;
+    public static <T> CommandResult<T> create(int exitCode, @Nullable T value) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	private final @Nullable T value;
+    private final int exitCode;
 
-	private CommandResult(int exitCode, @Nullable T value) {
-		this.exitCode = exitCode;
-		this.value = value;
-	}
+    @Nullable
+    private final T value;
 
-	public int getExitCode() {
-		return this.exitCode;
-	}
+    private CommandResult(int exitCode, @Nullable T value) {
+        this.exitCode = exitCode;
+        this.value = value;
+    }
 
-	public Optional<T> getValue() {
-		return Optional.ofNullable(this.value);
-	}
+    public int getExitCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public Optional<T> getValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

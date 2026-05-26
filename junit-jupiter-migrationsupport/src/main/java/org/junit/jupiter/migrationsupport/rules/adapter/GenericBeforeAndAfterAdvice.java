@@ -7,11 +7,9 @@
  *
  * https://www.eclipse.org/legal/epl-v20.html
  */
-
 package org.junit.jupiter.migrationsupport.rules.adapter;
 
 import static org.apiguardian.api.API.Status.INTERNAL;
-
 import org.apiguardian.api.API;
 
 /**
@@ -20,13 +18,15 @@ import org.apiguardian.api.API;
 @API(status = INTERNAL, since = "5.0")
 public interface GenericBeforeAndAfterAdvice {
 
-	default void before() {
-	}
+    default void before() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	default void handleTestExecutionException(Throwable cause) throws Throwable {
-	}
+    default void handleTestExecutionException(Throwable cause) throws Throwable {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-	default void after() {
-	}
-
+    default void after() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
