@@ -32,7 +32,6 @@ import org.junit.jupiter.api.extension.ParameterResolver;
 import org.junit.jupiter.engine.extension.ExtensionRegistry;
 import org.junit.platform.commons.logging.Logger;
 import org.junit.platform.commons.logging.LoggerFactory;
-import org.junit.platform.commons.util.Preconditions;
 import org.junit.platform.commons.util.StringUtils;
 import org.junit.platform.commons.util.UnrecoverableExceptions;
 
@@ -60,7 +59,7 @@ public class ParameterResolutionUtils {
 	 * @return the array of Objects to be used as parameters in the executable
 	 * invocation; never {@code null} though potentially empty
 	 */
-	public static @Nullable Object[] resolveParameters(Method method, Optional<Object> target,
+	public static @Nullable Object[] resolveParameters(Method method, @Nullable Object target,
 			ExtensionContext extensionContext, ExtensionRegistry extensionRegistry) {
 
 		return resolveParameters(method, target, Optional.empty(), __ -> extensionContext, extensionRegistry,
@@ -86,12 +85,12 @@ public class ParameterResolutionUtils {
 	 * @return the array of Objects to be used as parameters in the executable
 	 * invocation; never {@code null} though potentially empty
 	 */
-	public static @Nullable Object[] resolveParameters(Executable executable, Optional<Object> target,
+	public static @Nullable Object[] resolveParameters(Executable executable, @Nullable Object target,
 			Optional<Object> outerInstance, ExtensionContext extensionContext, ExtensionRegistry extensionRegistry) {
 		return resolveParameters(executable, target, outerInstance, __ -> extensionContext, extensionRegistry);
 	}
 
-	public static @Nullable Object[] resolveParameters(Executable executable, Optional<Object> target,
+	public static @Nullable Object[] resolveParameters(Executable executable, @Nullable Object target,
 			Optional<Object> outerInstance, ExtensionContextSupplier extensionContext,
 			ExtensionRegistry extensionRegistry) {
 
@@ -99,11 +98,9 @@ public class ParameterResolutionUtils {
 			executable.getParameters());
 	}
 
-	private static @Nullable Object[] resolveParameters(Executable executable, Optional<Object> target,
+	private static @Nullable Object[] resolveParameters(Executable executable, @Nullable Object target,
 			Optional<Object> outerInstance, ExtensionContextSupplier extensionContext,
 			ExtensionRegistry extensionRegistry, Parameter[] parameters) {
-
-		Preconditions.notNull(target, "target must not be null");
 
 		@Nullable
 		Object[] values = new Object[parameters.length];

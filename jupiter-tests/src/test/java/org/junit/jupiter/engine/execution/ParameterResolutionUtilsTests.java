@@ -89,7 +89,7 @@ class ParameterResolutionUtilsTests {
 			ConstructorInjectionTestCase.class);
 
 		Exception exception = assertThrows(ParameterResolutionException.class,
-			() -> ParameterResolutionUtils.resolveParameters(constructor, Optional.empty(), Optional.empty(),
+			() -> ParameterResolutionUtils.resolveParameters(constructor, null, Optional.empty(),
 				extensionContext, extensionRegistry));
 
 		assertThat(exception.getMessage())//
@@ -353,7 +353,7 @@ class ParameterResolutionUtilsTests {
 
 	private <T> @Nullable Object[] resolveConstructorParameters(Class<T> clazz, @Nullable Object outerInstance) {
 		Constructor<T> constructor = ReflectionUtils.getDeclaredConstructor(clazz);
-		return ParameterResolutionUtils.resolveParameters(constructor, Optional.empty(),
+		return ParameterResolutionUtils.resolveParameters(constructor, null,
 			Optional.ofNullable(outerInstance), extensionContext, extensionRegistry);
 	}
 

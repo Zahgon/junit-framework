@@ -43,7 +43,7 @@ class ConstructorInvocation<T> implements Invocation<T>, ReflectiveInvocationCon
 	}
 
 	@Override
-	public List<Object> getArguments() {
+	public List<@Nullable Object> getArguments() {
 		return unmodifiableList(Arrays.asList(this.arguments));
 	}
 

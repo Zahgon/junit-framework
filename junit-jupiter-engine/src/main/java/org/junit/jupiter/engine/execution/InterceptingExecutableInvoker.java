@@ -60,7 +60,7 @@ public class InterceptingExecutableInvoker {
 			ReflectiveInterceptorCall<Constructor<T>, T> interceptorCall) {
 
 		@Nullable
-		Object[] arguments = resolveParameters(constructor, Optional.empty(), outerInstance, extensionContext,
+		Object[] arguments = resolveParameters(constructor, null, outerInstance, extensionContext,
 			extensionRegistry);
 		ConstructorInvocation<T> invocation = new ConstructorInvocation<>(constructor, arguments);
 		return invoke(invocation, invocation, extensionContext, extensionRegistry, interceptorCall);
@@ -89,9 +89,11 @@ public class InterceptingExecutableInvoker {
 			ExtensionContext extensionContext, ExtensionRegistry extensionRegistry,
 			ReflectiveInterceptorCall<Method, T> interceptorCall) {
 
+		// TODO: This line suggests that we might want to invoke a method on the contents of an optional
+		// That is probably a mistake, or left over functionality
 		@SuppressWarnings({ "unchecked", "rawtypes" })
-		Optional<Object> optionalTarget = (target instanceof Optional optional ? optional
-				: Optional.ofNullable(target));
+		Object optionalTarget = (target instanceof Optional optional ? optional.orElse(null) : target);
+
 		@Nullable
 		Object[] arguments = resolveParameters(method, optionalTarget, extensionContext, extensionRegistry);
 		MethodInvocation<T> invocation = new MethodInvocation<>(method, optionalTarget, arguments);
